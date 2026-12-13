@@ -15,8 +15,10 @@ PROFILES = {
 
 def launch(args, out, port, key):
     overlay = args.overlay.resolve(strict=True)
-    verify(overlay)
-    optimized = args.arm == "B"
+    tree = "T" in args.arm
+    routes = "R" in args.arm
+    verify(overlay, tree=tree or routes)
+    optimized = args.arm != "A"
     profile = args.profile_k or max(256, args.context)
     large = profile == 512
     extra, kv = PROFILES[profile]
@@ -31,6 +33,12 @@ def launch(args, out, port, key):
         VLLM_WORKER_MULTIPROC_METHOD="spawn", VLLM_NO_USAGE_STATS="1",
         OMP_NUM_THREADS="2", HF_HUB_OFFLINE="1",
     )
+    if tree or routes:
+        settings.update(Q4_SM86_LIBRARY=str(overlay / "libsm86.so"),
+                        Q4_SM86_ROUTES=str(int(routes)), HYBRID_TREE=str(int(tree)))
+    if tree:
+        # Only the Triton GDN path restores sibling-specific recurrent state.
+        settings.update(VLLM_GDN_DECODE_KERNEL="triton", Q4_TREE_REPORT=str(out))
     env = {k: v for k, v in os.environ.items()
            if not k.startswith(("HYBRID_", "Q4_", "VLLM_SM75_"))}
     env.update(settings)

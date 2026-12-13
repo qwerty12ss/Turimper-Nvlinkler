@@ -1,0 +1,46 @@
+{
+  "vllm/model_executor/layers/mamba/ops/causal_conv1d.py": [
+    "e0561add6ebfe68827dfe3c1506e9960d1427d86a74f7dd52528c5f48d6db7e8",
+    "7f95f46614cc1363757a2134d1e449df83e9ba9ff67b3ee7459fa5bae16cbf67"
+  ],
+  "vllm/models/qwen4_exp/common/ops/ple.py": [
+    "7ba7049f04e5566449ee7088c04b80067a618f35630d8b0db32ffa16e038de6a",
+    "831e7b18d12f51e789e4ce67ccc68270ca049316835325621c324ef95511d00a"
+  ],
+  "vllm/models/qwen4_exp/nvidia/model.py": [
+    "863968ec5b6ddb9b68fe045c7377aa70b1f22d45db020618ee9a381d8c75eca2",
+    "72a2e403c79e55114f42c908b3734d18db619a527c147cdd51938456cebd1633"
+  ],
+  "vllm/models/qwen4_exp/nvidia/ops/qsa.py": [
+    "6e08a5d207df7adb83e4a0e4c148949ce74a29aac4f27d5fc29dcd46b83778f1",
+    "0c6ab0288c25cfc0838d670f1a516229d84e27e742ac5c5c7f27bd77d66dbff9"
+  ],
+  "vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py": [
+    "569131f32bafec1857c31f81a1d1efafa56a1e3885e0819d6c2247b9d478fb61",
+    "b0c9a86d7292ad7ed8056099a58302e1c7860bde1898e122a1b2c90449cc7d62"
+  ],
+  "vllm/models/qwen4_exp/nvidia/qsa_indexer.py": [
+    "f97e05170af42a9ce3687b2ca457675fe1b6fa153e3829b8cdb9da44b2ad18c7",
+    "8601d87bcd9eff1b2cab97c3f71060c0d55b42a62f6b1c438f7911fa03abed68"
+  ],
+  "vllm/third_party/flash_linear_attention/ops/fused_sigmoid_gating.py": [
+    "13b794d372434d32110268da80f49f8bcf2e7ed03d18607cd92ffcc543b140ae",
+    "031ec41a37d4e9d6ee6a2ddc620e670b015ca74409d831be66dcd3aecd965343"
+  ],
+  "vllm/v1/worker/gpu/model_runner.py": [
+    "ae10e8e0e2a4a3fb956bd1a741e8460e8b6059e6db35521ba38a8b5d1462f7af",
+    "8bbe814d7c017475fa71f51aa38d04c8a98a08e84df0eff10fcd5c3f5896a01f"
+  ],
+  "vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py": [
+    "d24ab17fc975f73b472af65d9191283e578b0fa2ff9c7698886107f504d010b7",
+    "bde061e6ddb1e02a252b83ffcb3b872613bc14e10c2b9e7dab2647e961decea3"
+  ],
+  "vllm/v1/worker/gpu/spec_decode/rejection_sampler.py": [
+    "b3cc62ebe4e011477ba110a34267fc224b6915d0760b3d75039ccb6a81081315",
+    "bafb7a8a952dd92a8bb764d0724c671dd758bdb2269fa13a60619f6234bfa97d"
+  ],
+  "vllm/model_executor/layers/fused_moe/experts/marlin_moe.py": [
+    "29e04ba6bf91193c6cb0c25708c6d18ebc7628490e070d02998fee9b8a503c42",
+    "888f351e30d1530a7234c22764cbd6d3eaceff17285e76eccf3b6cccf468d1b7"
+  ]
+}

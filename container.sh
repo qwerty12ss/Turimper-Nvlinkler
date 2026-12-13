@@ -10,8 +10,9 @@ case "${1:-}" in
     exec docker run "${args[@]}" "$image" ./build.sh
     ;;
   build-sm86)
+    shift
     exec docker run "${args[@]}" --network none "$image" -ec \
-      'exec python3 -m ampere.build --dest .build/sm86'
+      'exec python3 -m ampere.build "$@"' bash "$@"
     ;;
   test|run|test-sm86|run-sm86)
     mode=$1
@@ -20,7 +21,7 @@ case "${1:-}" in
     if [[ "$mode" == *-sm86 ]]; then
         args+=(-e CUDA_DEVICE_ORDER=PCI_BUS_ID -e CUDA_VISIBLE_DEVICES=0,1)
         if [[ "$mode" == test-sm86 ]]; then
-            exec docker run "${args[@]}" "$image" -ec 'exec python3 -m ampere.test'
+            exec docker run "${args[@]}" "$image" -ec 'exec python3 -m ampere.test "$@"' bash "$@"
         fi
         set -- --backend sm86 "$@"
     fi
@@ -36,6 +37,7 @@ case "${1:-}" in
   *)
     echo "Usage: ./container.sh build[-sm86] | test[-sm86] | run[-sm86] --context K --arm A|B [--repeat N]" >&2
     echo "K = 256 or 512 on SM75, 128, 256 or 512 on SM86" >&2
+    echo "SM86 experimental: build-sm86 --tree, test-sm86 --tree, run-sm86 --arm T|R|TR --context K" >&2
     exit 2
     ;;
 esac

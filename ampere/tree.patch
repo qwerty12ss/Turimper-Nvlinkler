@@ -1,0 +1,478 @@
+--- a/vllm/model_executor/layers/mamba/ops/causal_conv1d.py
++++ b/vllm/model_executor/layers/mamba/ops/causal_conv1d.py
+@@ -775,6 +775,7 @@
+     conv_state_ptr,
+     conv_state_indices_ptr,
+     num_accepted_tokens_ptr,
++    branch,
+     query_start_loc_ptr,  # (batch + 1)
+     o_ptr,  # (batch, dim, seqlen)
+     # Matrix dimensions
+@@ -950,6 +951,10 @@
+     mask = (idx_tokens < state_len)[:, None] & (idx_feats < dim)[None, :]
+     tl.store(conv_state_ptrs_target, new_conv_state, mask)
+ 
++    if branch is not None:
++        original_col0=col0
++        tl.debug_barrier()
++
+     # STEP 3: init accumulator
+     if HAS_BIAS:
+         bias = bias_ptr + idx_feats
+@@ -995,6 +1000,15 @@
+ 
+     for idx_token in tl.range(seqlen):
+         acc = acc_preload
++        if branch is not None:
++            # old rows before the root, then one row per node in the new state.
++            depth=tl.load(branch+idx_token*16+9)
++            a0=tl.load(branch+idx_token*16+tl.maximum(0,depth-3))
++            a1=tl.load(branch+idx_token*16+tl.maximum(0,depth-2))
++            a2=tl.load(branch+idx_token*16+tl.maximum(0,depth-1))
++            col0=tl.where(depth==0,original_col0,tl.load(conv_states_base+tl.where(depth<3,tl.maximum(0,depth-1),2+a0)*stride_conv_state_tok,mask_w,0.0))
++            col1=tl.load(conv_states_base+tl.where(depth<2,depth,2+a1)*stride_conv_state_tok,mask_w,0.0)
++            col2=tl.load(conv_states_base+tl.where(depth<1,1,2+a2)*stride_conv_state_tok,mask_w,0.0)
+ 
+         matrix_w = w_col0
+         matrix_x = col0
+@@ -1248,6 +1262,12 @@
+             triton.cdiv(dim, META["BLOCK_N"]),
+         )
+ 
++    import wide
++    branch=None
++    if num_accepted_tokens is not None and wide.active(x.shape[0]):
++        assert width==4 and batch==1 and query_start_loc is not None
++        wide.history(conv_state,conv_state_indices,2)
++        branch=wide.tree
+     _causal_conv1d_update_kernel[grid](
+         # Pointers to matrices
+         x,
+@@ -1256,6 +1276,7 @@
+         conv_state,
+         conv_state_indices,
+         num_accepted_tokens,
++        branch,
+         query_start_loc,
+         out,
+         # Matrix dimensions
+--- a/vllm/models/qwen4_exp/common/ops/ple.py
++++ b/vllm/models/qwen4_exp/common/ops/ple.py
+@@ -25,6 +25,7 @@
+     input_ids_ptr,
+     qsl_ptr,
+     ctx_ptr,
++    branch,
+     multipliers_ptr,
+     sizes_ptr,
+     offsets_ptr,
+@@ -60,6 +61,8 @@
+     req = tl.minimum(p_lo - 1, num_reqs - 1).to(tl.int64)
+     request_start = tl.load(qsl_ptr + req, mask=token_mask, other=0)
+     chunk_pos = token_offsets - request_start
++    if branch is not None:
++        chunk_pos=tl.load(branch+token_offsets*16+9,token_mask,0)
+ 
+     # Initialize every head with the current-token term.
+     current_token = tl.load(input_ids_ptr + token_offsets, mask=token_mask, other=0).to(
+@@ -78,8 +81,11 @@
+     for shift in tl.static_range(1, NGRAM_CONTEXT_LEN + 1):
+         in_step = chunk_pos >= shift
+         ctx_col = NGRAM_CONTEXT_LEN - shift + chunk_pos
++        source=token_offsets-shift
++        if branch is not None:
++            source=tl.load(branch+token_offsets*16+chunk_pos-shift,token_mask & in_step,0)
+         step_token = tl.load(
+-            input_ids_ptr + token_offsets - shift,
++            input_ids_ptr + source,
+             mask=token_mask & in_step,
+             other=0,
+         )
+@@ -129,10 +135,12 @@
+     ctx_len = ngram_context.shape[1]
+     BLOCK_T = 8
+     launch_pdl = current_platform.is_arch_support_pdl()
++    import wide
+     _ple_ngram_ids_kernel[(triton.cdiv(num_tokens, BLOCK_T),)](
+         input_ids,
+         query_start_loc,
+         ngram_context,
++        wide.tree if wide.active(num_tokens) else None,
+         layer_multipliers,
+         ngram_heads_vocab_sizes,
+         ngram_heads_offsets,
+@@ -288,6 +296,7 @@
+     w_ptr,
+     residual_ptr,
+     outer_residual_ptr,
++    branch,
+     state_idx_ptr,
+     qsl_ptr,
+     num_acc_ptr,
+@@ -372,6 +381,8 @@
+ 
+     # state[sid, w, c] may be a strided view into a shared pool.
+     base_state = state_ptr + sid_safe * state_bs
++    if branch is not None:
++        j=tl.load(branch+t*16+9)
+     acc = tl.zeros([BLOCK_C], tl.float32)
+     for k in tl.static_range(0, KERNEL_SIZE):
+         h = j + DILATION * k
+@@ -382,6 +393,8 @@
+             other=0.0,
+         )
+         input_t = q_start + h - STATE_LEN
++        if branch is not None:
++            input_t=tl.load(branch+t*16+h-STATE_LEN,mask=~from_state,other=0)
+         input_t = tl.load(
+             token_idx_ptr + input_t,
+             mask=has_token_map & out_ok & (~from_state),
+@@ -601,12 +614,19 @@
+ 
+     # Constexpr flags eliminate accesses to optional None arguments. Without a
+     # token map, state_indices is an unused but device-resident placeholder.
++    import wide
++    branch=None
++    if mode=="spec" and wide.active(T):
++        assert num_reqs==1
++        branch=wide.tree
++        wide.history(conv_state,state_indices,state_len-1)
+     _ple_conv_kernel[(T, triton.cdiv(C, BLOCK_C))](
+         inputs,
+         conv_state,
+         conv_weights,
+         residual,
+         outer_residual,
++        branch,
+         state_indices,
+         query_start_loc,
+         num_accepted_tokens,
+--- a/vllm/models/qwen4_exp/nvidia/model.py
++++ b/vllm/models/qwen4_exp/nvidia/model.py
+@@ -700,6 +700,10 @@
+             hidden_states = intermediate_tensors["hidden_states"]
+ 
+         full_num_tokens = positions.shape[-1]
++        import wide
++        if wide.active(full_num_tokens):
++            wide.start()
++            positions = positions[..., :1] + wide.tree[:, 9].to(positions.dtype)
+         dflash_boundaries = getattr(self, "_dflash_aux_boundaries", ())
+         dflash_next_mix = getattr(self, "_dflash_next_mix", False)
+         aux_hidden_states: list[torch.Tensor] = []
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa.py
+@@ -401,6 +401,7 @@
+     query_start_loc_ptr,
+     logical_positions_ptr,
+     compressed_slots_ptr,
++    branch,
+     pooled_ptr,
+     first_positions_ptr,
+     stride_raw_row,
+@@ -441,6 +442,9 @@
+         query_start_loc_ptr + safe_request + 1, mask=valid_request, other=0
+     )
+     chunk_start_position = end_position - (row - query_row_start)
++    if branch is not None:
++        end_position=chunk_start_position+tl.load(branch+row*16+9)
++        compressed_slot=0
+     compressor_state_block = tl.load(
+         compressor_state_table_ptr + safe_request * stride_compressor_state_table_req,
+         mask=valid_request,
+@@ -465,6 +469,8 @@
+         position = end_position - (COMPRESS_RATIO - 1 - group_offset)
+         use_raw = position >= chunk_start_position
+         raw_row = query_row_start + position - chunk_start_position
++        if branch is not None:
++            raw_row=tl.load(branch+row*16+raw_row,mask=use_raw,other=0)
+         raw_values = tl.load(
+             raw_keys_ptr + raw_row * stride_raw_row + dims * stride_raw_dim,
+             mask=valid_row
+@@ -500,6 +506,8 @@
+     if LOAD_ROPE_POSITIONS:
+         first_from_raw = first_position >= chunk_start_position
+         raw_first_row = query_row_start + first_position - chunk_start_position
++        if branch is not None:
++            raw_first_row=tl.load(branch+row*16+raw_first_row,mask=first_from_raw,other=0)
+         raw_position_values = tl.load(
+             raw_positions_ptr
+             + raw_first_row * stride_raw_positions_row
+@@ -1168,6 +1176,7 @@
+         load_rope_positions = False
+     else:
+         load_rope_positions = True
++    import wide
+     _compress_qsa_groups_kernel[(rows,)](
+         raw_keys,
+         raw_positions,
+@@ -1178,6 +1187,7 @@
+         query_start_loc,
+         logical_positions,
+         compressed_slots,
++        wide.tree if wide.active(rows) else None,
+         pooled,
+         first_positions,
+         raw_keys.stride(0),
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+@@ -227,6 +227,7 @@
+     query_positions_ptr,
+     visible_blocks_ptr,
+     output_ptr,
++    branch,
+     stride_blocks_row,
+     stride_blocks_column,
+     stride_output_row,
+@@ -262,6 +263,11 @@
+         & (tail_offset < COMPRESS_RATIO - 1)
+     )
+     token = tl.where(is_expanded, expanded, tail_start + tail_offset)
++    if branch is not None:
++        base=tl.load(query_positions_ptr)
++        local=token-base
++        physical=tl.load(branch+row*16+local,mask=(local>=0)&(local<=query_position-base),other=-1)
++        token=tl.where(local>=0,tl.where(physical>=0,base+physical,-1),token)
+     valid = (columns < OUTPUT_WIDTH) & (is_expanded | is_tail) & (token >= 0)
+     tl.store(
+         output_ptr + row * stride_output_row + columns * stride_output_column,
+@@ -536,11 +542,13 @@
+     assert out.shape == (block_indices.shape[0], output_width + 1)
+     column_block = 256
+     grid = (block_indices.shape[0], triton.cdiv(output_width, column_block))
++    import wide
+     _expand_qsa_indices_kernel[grid](
+         block_indices,
+         query_positions,
+         visible_blocks,
+         out,
++        wide.tree if wide.active(query_positions.numel()) else None,
+         *block_indices.stride(),
+         *out.stride(),
+         BLOCK_TOPK=block_topk,
+@@ -670,6 +678,9 @@
+         STAGES=2,
+         num_warps=num_warps,
+     )
++    import wide
++    if wide.active(decode_query_len):
++        wide.overlay(q, logits)
+     _topk(
+         logits,
+         visible_blocks,
+--- a/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
++++ b/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
+@@ -274,6 +274,8 @@
+ 
+         raw_metadata, compressed_metadata = metadata
+         num_tokens = raw_metadata.num_actual_tokens
++        import wide
++        tree_verification=wide.active(num_tokens)
+         projected_qk = projected_qk[:num_tokens]
+         positions = positions[..., :num_tokens]
+ 
+@@ -382,11 +384,18 @@
+                 first_positions,
+                 compressed_keys,
+             )
+-            qsa_store_cache_rows(
+-                compressed_key_cache,
+-                compressed_metadata.slot_mapping,
+-                compressed_keys,
+-            )
++            if tree_verification:
++                assert self.compress_ratio==4 and not self.skip_topk
++                wide.candidates(compressed_keys,raw_key_state_cache.kv_cache,raw_metadata.slot_mapping,
++                                compressed_key_cache,compressed_metadata.slot_mapping,
++                                compressed_metadata.logical_positions)
++                wide.paged("kv",attn.kv_cache.transpose(1,2),slot_mapping[:num_tokens])
++            else:
++                qsa_store_cache_rows(
++                    compressed_key_cache,
++                    compressed_metadata.slot_mapping,
++                    compressed_keys,
++                )
+             qsa_store_cache_rows(
+                 raw_key_cache,
+                 raw_metadata.slot_mapping,
+@@ -417,6 +426,10 @@
+         num_decode_tokens = compressed_metadata.num_decode_tokens
+         decode_query_len = compressed_metadata.decode_query_len
+         visible_blocks = compressed_metadata.visible_blocks[:num_tokens]
++        query_positions=compressed_metadata.logical_positions[:num_tokens]
++        if tree_verification:
++            query_positions=query_positions[:1]+wide.tree[:,9]
++            visible_blocks=((query_positions+1)//4).to(visible_blocks.dtype)
+         block_indices = torch.empty(
+             num_tokens,
+             self.token_topk // self.compress_ratio,
+@@ -461,7 +474,7 @@
+             )
+         expand_qsa_block_indices(
+             block_indices,
+-            compressed_metadata.logical_positions[:num_tokens],
++            query_positions,
+             visible_blocks,
+             self.compress_ratio,
+             self.token_topk,
+--- a/vllm/third_party/flash_linear_attention/ops/fused_sigmoid_gating.py
++++ b/vllm/third_party/flash_linear_attention/ops/fused_sigmoid_gating.py
+@@ -44,6 +44,7 @@
+     cu_seqlens,
+     ssm_state_indices,
+     num_accepted_tokens,
++    branch,
+     scale,
+     N: tl.int64,  # num of sequences
+     T: tl.int64,  # num of tokens
+@@ -127,6 +128,14 @@
+         b_h += tl.load(p_h0, mask=mask_h, other=0).to(tl.float32)
+ 
+     for i_t in range(0, T):
++        if branch is not None:
++            # Earlier siblings have already written the state of our parent.
++            parent = tl.load(branch+i_t*16+8)
++            if (i_t>0) & (parent != i_t-1):
++                tl.debug_barrier()
++                previous = tl.load(ssm_state_indices+i_n*stride_indices_seq+parent).to(tl.int64)
++                saved = ht + previous*stride_final_state_token + i_hv*V*K + o_v[:,None]*K + o_k[None,:]
++                b_h = tl.load(saved,mask=mask_h,other=0.,volatile=True).to(tl.float32)
+         b_q = tl.load(p_q, mask=mask_k, other=0).to(tl.float32)
+         b_k = tl.load(p_k, mask=mask_k, other=0).to(tl.float32)
+         b_v = tl.load(p_v, mask=mask_v, other=0).to(tl.float32)
+@@ -263,6 +272,12 @@
+     else:
+         stride_indices_seq, stride_indices_tok = ssm_state_indices.stride()
+ 
++    import wide
++    branch = None
++    if wide.active(T) and num_accepted_tokens is not None:
++        assert B==1 and N==1 and inplace_final_state
++        wide.recurrent(initial_state,ssm_state_indices)
++        branch=wide.tree
+     grid = (NK, NV, N * HV)
+     fused_sigmoid_gating_delta_rule_update_kernel[grid](
+         A_log=A_log,
+@@ -280,6 +295,7 @@
+         cu_seqlens=cu_seqlens,
+         ssm_state_indices=ssm_state_indices,
+         num_accepted_tokens=num_accepted_tokens,
++        branch=branch,
+         scale=scale,
+         N=N,
+         T=T,
+--- a/vllm/v1/worker/gpu/model_runner.py
++++ b/vllm/v1/worker/gpu/model_runner.py
+@@ -17,6 +17,7 @@
+ """
+ 
+ import functools
++import wide
+ import gc
+ import time
+ from collections.abc import Iterable
+@@ -442,6 +443,10 @@
+                     )
+         time_after_load = time.perf_counter()
+ 
++        if wide.enabled:
++            if not self.use_tp_greedy_verify:
++                raise RuntimeError("SM86 tree requires TP2 greedy verification")
++            wide.init()
+         self.model_memory_usage = m.consumed_memory
+         logger.info(
+             "Model loading took %s GiB memory and %.6f seconds",
+@@ -1266,6 +1271,8 @@
+             self.pooling_runner.on_requests_finished(finished_req_ids)
+         if self.speculator is not None and finished_req_ids:
+             self.speculator.on_requests_finished(finished_req_ids)
++            if wide.enabled:
++                wide.flush_stats()
+         preempted_req_ids = scheduler_output.preempted_req_ids
+         if preempted_req_ids:
+             finished_req_ids = finished_req_ids.union(preempted_req_ids)
+@@ -1729,6 +1736,8 @@
+             result = self.rejection_sampler.verify_greedy_ids(target_ids, input_batch)
+             return result, result.num_sampled, result.num_rejected
+ 
++        if wide.enabled and input_batch.num_draft_tokens:
++            raise RuntimeError("Tree verification requires a single unconstrained greedy request")
+         shard_metadata = None
+         global_input_batch = input_batch
+         if self.batch_sharder is not None:
+@@ -2299,6 +2308,9 @@
+         sampler_output, num_sampled, num_rejected = self.sample(
+             hidden_states, input_batch, grammar_output
+         )
++        if wide.enabled and input_batch.num_draft_tokens:
++            draft_hidden_states = wide.gather(draft_hidden_states)
++            aux_hidden_states = wide.gather(aux_hidden_states)
+ 
+         if self.pp_handler is not None:
+             # Broadcast to non-last PP ranks (handles spec decode multi-token).
+--- a/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py
++++ b/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py
+@@ -260,6 +260,10 @@
+         )
+         unary_logits = unary_logits.view_as(candidate_ids)
+         scores = self._score_candidates(candidate_ids, unary_logits, hidden_states)
++        import wide
++        if wide.enabled:
++            wide.propose(candidate_ids,scores,self.draft_tokens)
++            return
+         self.candidate_sampler.sample(
+             candidate_ids,
+             scores,
+--- a/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py
++++ b/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py
+@@ -233,11 +233,15 @@
+         output_width = self.num_speculative_steps + 1
+         sampled = target_ids.new_empty((1, output_width))
+         counts = torch.empty(1, dtype=torch.int32, device=target_ids.device)
+-        _verify_greedy_ids_kernel[(1,)](
+-            target_ids, input_batch.input_ids, input_batch.logits_indices,
+-            sampled, counts, target_ids.numel(), output_width,
+-            triton.next_power_of_2(output_width), num_warps=1,
+-        )
++        import wide
++        if wide.enabled:
++            wide.verify(target_ids, input_batch, sampled, counts)
++        else:
++            _verify_greedy_ids_kernel[(1,)](
++                target_ids, input_batch.input_ids, input_batch.logits_indices,
++                sampled, counts, target_ids.numel(), output_width,
++                triton.next_power_of_2(output_width), num_warps=1,
++            )
+         counts, rejected = get_num_sampled_and_rejected(
+             counts, input_batch.seq_lens, input_batch.cu_num_logits,
+             input_batch.idx_mapping, self.sampler.req_states.prefill_len.gpu,
+--- a/vllm/model_executor/layers/fused_moe/experts/marlin_moe.py
++++ b/vllm/model_executor/layers/fused_moe/experts/marlin_moe.py
+@@ -310,13 +310,20 @@
+         if M * topk / E / block_size_m < 0.9:
+             break
+ 
+-    sorted_token_ids, expert_ids, num_tokens_post_padded = moe_align_block_size(
+-        topk_ids,
+-        block_size_m,
+-        global_num_experts,
+-        expert_map,
+-        ignore_invalid_experts=True,
+-    )
++    from ampere import routes
++    if (routes.enabled and M == 8 and E == global_num_experts == 256
++            and K == 2048 and topk == block_size_m == 8 and expert_map is None
++            and topk_ids.shape == (8, 8) and topk_ids.is_contiguous()
++            and topk_ids.dtype in (torch.int32, torch.int64)):
++        sorted_token_ids, expert_ids, num_tokens_post_padded = routes.align(topk_ids)
++    else:
++        sorted_token_ids, expert_ids, num_tokens_post_padded = moe_align_block_size(
++            topk_ids,
++            block_size_m,
++            global_num_experts,
++            expert_map,
++            ignore_invalid_experts=True,
++        )
+ 
+     assert activation is not None
+     moe_output = _fused_marlin_moe(

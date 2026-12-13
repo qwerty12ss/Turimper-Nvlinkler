@@ -121,15 +121,20 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for field in ("target", "draft", "image", "corpus", "task"):
         p.add_argument("--" + field, required=True, type=lambda s: Path(s).resolve(strict=True))
-    p.add_argument("--arm", choices=["A", "B"], default="B")
+    p.add_argument("--arm", choices=["A", "B", "T", "R", "TR"], default="B")
     p.add_argument("--backend", choices=["sm75", "sm86"], default="sm75")
-    p.add_argument("--overlay", type=Path, default=ROOT / ".build" / "sm86")
+    p.add_argument("--overlay", type=Path)
     p.add_argument("--profile-k", type=int, choices=[256, 512],
                    help="SM86 server profile for the given or a shorter prompt")
     p.add_argument("--context", type=int, required=True)
     p.add_argument("--repeat", type=int, default=1)
     p.add_argument("--prepare-only", action="store_true")
     args = p.parse_args()
+    experimental = args.arm in {"T", "R", "TR"}
+    if experimental and args.backend != "sm86":
+        p.error("T, R and TR are SM86-only experiments")
+    if args.overlay is None:
+        args.overlay = ROOT / ".build" / ("sm86-tree" if experimental else "sm86")
     contexts = (128, 256, 512) if args.backend == "sm86" else tuple(PROFILES)
     if args.context not in contexts:
         p.error(f"Choose --context from {list(contexts)} for {args.backend}")

@@ -2,6 +2,7 @@
 import argparse
 import os
 from pathlib import Path
+import runpy
 import sys
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -88,15 +89,75 @@ def attention():
         print(f"QSA FP8, rows={n}, max absolute difference {diff}")
 
 
+def routing():
+    from .routes import align
+    from vllm.model_executor.layers.fused_moe.moe_align_block_size import moe_align_block_size
+
+    torch.manual_seed(331)
+    samples = [torch.zeros(64), torch.arange(64) * 4, torch.arange(64) % 8,
+               torch.arange(64) // 9, torch.full((64,), 255)]
+    samples.extend(torch.randint(0, e, (64,)) for e in (2, 8, 32, 256) for _ in range(8))
+    for dtype in (torch.int32, torch.int64):
+        for sample in samples:
+            ids = sample.reshape(8, 8).to(device="cuda", dtype=dtype)
+            rows, experts, size = align(ids)
+            expected = []
+            for expert in sorted(set(sample.tolist())):
+                indices = (sample == expert).nonzero().flatten().tolist()
+                indices += [64] * (-len(indices) % 8)
+                expected.extend((expert, indices[i:i+8]) for i in range(0, len(indices), 8))
+            n = size.item()
+            assert n == len(expected) * 8
+            assert list(zip(experts[:n//8].tolist(), rows[:n].view(-1, 8).tolist())) == expected
+
+    # Compare under graph replay, including the padding used by the Marlin GEMMs.
+    ids = torch.rand(8, 256, device="cuda").topk(8).indices.int()
+    def reference():
+        return moe_align_block_size(ids, 8, 256, ignore_invalid_experts=True)
+    def candidate():
+        return align(ids)
+    with torch.cuda.stream(torch.cuda.Stream()):
+        timings = []
+        for fn in (reference, candidate):
+            fn()
+            graph = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(graph):
+                result = fn()
+            graph.replay()
+            torch.cuda.synchronize()
+            import triton
+            timings.append(1000 * triton.testing.do_bench(graph.replay, warmup=20, rep=100,
+                                                          return_mode="median"))
+            assert result[2].item() == ids.unique().numel() * 8
+    print(f"Marlin alignment {2*len(samples)} cases, stock {timings[0]:.3f} us, "
+          f"experimental {timings[1]:.3f} us")
+
+
+def tree_tests(overlay):
+    from .paths import verify_paths
+    os.environ["Q4_SM86_LIBRARY"] = str(overlay / "libsm86.so")
+    os.environ["HYBRID_TREE"] = "1"
+    import wide
+    wide.enabled = True
+    runpy.run_path(str(Path(__file__).resolve().parents[1] / "tree_unit.py"))
+    verify_paths()
+    routing()
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--overlay", type=Path, default=Path(".build/sm86"))
-    overlay = parser.parse_args().overlay.resolve(strict=True)
-    verify(overlay)
+    parser.add_argument("--overlay", type=Path)
+    parser.add_argument("--tree", action="store_true")
+    args = parser.parse_args()
+    default = Path(".build") / ("sm86-tree" if args.tree else "sm86")
+    overlay = (args.overlay or default).resolve(strict=True)
+    verify(overlay, tree=args.tree)
     check()
     sys.path.insert(0, str(overlay))
     rejection()
     candidates()
     attention()
+    if args.tree:
+        tree_tests(overlay)

@@ -1,4 +1,4 @@
-"""Single-request SM75 TP2 tree verification. Keep selection and commit on GPU."""
+"""Single-request TP2 tree verification for SM75 and the SM86 experiment."""
 from pathlib import Path
 import ctypes as ct
 import os
@@ -23,7 +23,10 @@ def init():
     tree[:,:8]=steps
     path=steps.int()
     stats=torch.zeros(20,dtype=torch.int32,device="cuda")
-    library=ct.CDLL(str(Path((Path(__file__).parent/'runtime').read_text().strip())/'libtree75.so'))
+    if os.getenv("Q4_SM86_LIBRARY"):
+        library=ct.CDLL(os.environ["Q4_SM86_LIBRARY"])
+    else:
+        library=ct.CDLL(str(Path((Path(__file__).parent/'runtime').read_text().strip())/'libtree75.so'))
     ptr=ct.c_void_p
     library.propose_tree.argtypes=[ptr]*5
     library.walk_tree.argtypes=[ptr]*8
@@ -62,8 +65,10 @@ def register(kind,dest,offsets,columns,stride=1,src=None):
     bindings[(kind,len(bindings))]=(descriptor,src,dest,offsets)
 
 def start():
+    global tables
     if torch.cuda.is_current_stream_capturing():
         bindings.clear()
+        tables = None
 
 def recurrent(state,indices):
     assert state.dtype==torch.float32 and state[0].is_contiguous()
@@ -121,6 +126,23 @@ def report():
     a=stats.tolist()
     return dict(disagreement=a[0],windows=a[1],accepted=a[2],side=a[3],side_windows=a[4],
                 branched=a[5],mean_depth=a[6]/max(a[1],1),max_width=a[7:12],accepted_hist=a[12:])
+
+def flush_stats():
+    """Write one per-rank snapshot after a request, outside CUDA graph replay."""
+    if not os.getenv("Q4_TREE_REPORT") or stats is None:
+        return
+    import json
+    from vllm.distributed import get_tensor_model_parallel_rank
+    snapshot = report()
+    if not snapshot["windows"]:
+        return
+    folder = Path(os.environ["Q4_TREE_REPORT"])
+    tag = (folder / "current").read_text().strip()
+    dest = folder / f"{tag}.tree{get_tensor_model_parallel_rank()}.json"
+    temp = dest.with_suffix(".tmp")
+    temp.write_text(json.dumps(snapshot))
+    temp.replace(dest)
+    reset()
 
 # Each of eight nodes may close a different group of four. Score only the
 # groups ending in this window here. The existing WMMA index covers history.

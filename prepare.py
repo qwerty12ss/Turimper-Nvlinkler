@@ -65,9 +65,9 @@ def patched(data, diff):
     return "".join(result + lines[cursor:]).encode()
 
 
-def patch_files(pkg, manifest):
-    hashes = json.loads((manifest / "vllm.json").read_text())
-    parts = re.split(r"(?m)^--- a/(.+)\n\+\+\+ b/.+\n", (manifest / "vllm.patch").read_text())
+def patch_files(pkg, manifest, stem="vllm"):
+    hashes = json.loads((manifest / f"{stem}.json").read_text())
+    parts = re.split(r"(?m)^--- a/(.+)\n\+\+\+ b/.+\n", (manifest / f"{stem}.patch").read_text())
     diffs = dict(zip(parts[1::2], parts[2::2]))
     if set(diffs) != set(hashes):
         raise ValueError("Patch manifest mismatch")
