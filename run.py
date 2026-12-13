@@ -76,10 +76,15 @@ def measure(session, base, messages, expected, k, out, tag):
     (out / f"{tag}.txt").write_text(text)
     if finish != "stop" or not text.strip() or len(tokens) != usage["completion_tokens"] or offered <= 0:
         raise RuntimeError(f"Incomplete generation, finish={finish}, tokens={len(tokens)}, draft={offered}")
-    return dict(prompt=n, image=image, generated=len(tokens), finish=finish,
+    result = dict(prompt=n, image=image, generated=len(tokens), finish=finish,
                 request_sha256=hashlib.sha256(body).hexdigest(), output_ids_sha256=digest(tokens),
                 prefill_tps=n/pp, decode_tps=(len(tokens)-1)/dt, ttft_s=first, wall_s=wall,
                 acceptance_pct=100*accepted/offered)
+    drafts = delta.get("spec_decode_num_drafts_total", 0)
+    if drafts:
+        result.update(draft_windows=int(drafts), tokens_per_window=1 + accepted / drafts,
+                      window_ms=1000 * dt / drafts)
+    return result
 
 
 def audit(out, tag, proc, args):
@@ -117,10 +122,19 @@ def main():
     for field in ("target", "draft", "image", "corpus", "task"):
         p.add_argument("--" + field, required=True, type=lambda s: Path(s).resolve(strict=True))
     p.add_argument("--arm", choices=["A", "B"], default="B")
-    p.add_argument("--context", type=int, choices=PROFILES, required=True)
+    p.add_argument("--backend", choices=["sm75", "sm86"], default="sm75")
+    p.add_argument("--overlay", type=Path, default=ROOT / ".build" / "sm86")
+    p.add_argument("--profile-k", type=int, choices=[256, 512],
+                   help="SM86 server profile for the given or a shorter prompt")
+    p.add_argument("--context", type=int, required=True)
     p.add_argument("--repeat", type=int, default=1)
     p.add_argument("--prepare-only", action="store_true")
     args = p.parse_args()
+    contexts = (128, 256, 512) if args.backend == "sm86" else tuple(PROFILES)
+    if args.context not in contexts:
+        p.error(f"Choose --context from {list(contexts)} for {args.backend}")
+    if args.profile_k and (args.backend != "sm86" or args.profile_k < args.context):
+        p.error("--profile-k requires SM86 and must cover --context")
     if args.repeat < 1:
         p.error("repeat must be positive")
     os.umask(0o077)
@@ -128,8 +142,12 @@ def main():
     print("Input prepared", args.context * 1024, "tokens including 1024 image tokens", flush=True)
     if args.prepare_only:
         return
-    if not (ROOT / "runtime").is_file() or (ROOT / "runtime").read_text().strip() != str(ROOT / ".build"):
-        p.error("Run build.sh from this checkout first")
+    if args.backend == "sm86":
+        from ampere.launch import launch as start_engine
+    else:
+        if not (ROOT / "runtime").is_file() or (ROOT / "runtime").read_text().strip() != str(ROOT / ".build"):
+            p.error("Run build.sh from this checkout first")
+        start_engine = launch
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
@@ -138,12 +156,13 @@ def main():
     runs.mkdir(exist_ok=True)
     out = Path(tempfile.mkdtemp(prefix=f"{args.arm}{args.context}-", dir=runs))
     print("Local results", out, flush=True)
-    cmd, env = launch(args, out, port, key)
+    cmd, env = start_engine(args, out, port, key)
     base = f"http://127.0.0.1:{port}"
     with requests.Session() as session, (out / "engine.log").open("w") as log:
         session.trust_env = False
         session.headers["Authorization"] = "Bearer " + key
-        proc = subprocess.Popen(cmd, cwd=ROOT / "rev2", env=env, start_new_session=True,
+        cwd = ROOT if args.backend == "sm86" else ROOT / "rev2"
+        proc = subprocess.Popen(cmd, cwd=cwd, env=env, start_new_session=True,
                                 stdout=log, stderr=subprocess.STDOUT)
         try:
             deadline = time.monotonic() + 2800
@@ -162,7 +181,9 @@ def main():
             for i in range(args.repeat):
                 tag = f"run{i+1}"
                 result = measure(session, base, messages, expected, args.context, out, tag)
-                result.update(audit(out, tag, proc, args), arm=args.arm)
+                if args.backend == "sm75":
+                    result.update(audit(out, tag, proc, args))
+                result.update(arm=args.arm, backend=args.backend)
                 (out / f"{tag}.json").write_text(json.dumps(result, indent=2) + "\n")
                 print(json.dumps(result, indent=2), flush=True)
         finally:

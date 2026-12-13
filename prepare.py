@@ -65,9 +65,9 @@ def patched(data, diff):
     return "".join(result + lines[cursor:]).encode()
 
 
-def overlay(pkg):
-    hashes = json.loads((root / "vllm.json").read_text())
-    parts = re.split(r"(?m)^--- a/(.+)\n\+\+\+ b/.+\n", (root / "vllm.patch").read_text())
+def patch_files(pkg, manifest):
+    hashes = json.loads((manifest / "vllm.json").read_text())
+    parts = re.split(r"(?m)^--- a/(.+)\n\+\+\+ b/.+\n", (manifest / "vllm.patch").read_text())
     diffs = dict(zip(parts[1::2], parts[2::2]))
     if set(diffs) != set(hashes):
         raise ValueError("Patch manifest mismatch")
@@ -80,14 +80,23 @@ def overlay(pkg):
         if sha(outputs[name]) != after:
             raise ValueError(f"{name} failed final check")
         compile(outputs[name], name, "exec")
+    return outputs
+
+
+def write_overlay(pkg, site, outputs):
+    shutil.copytree(pkg, site / "vllm", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    for name, data in outputs.items():
+        (site / name).write_bytes(data)
+
+
+def overlay(pkg):
+    outputs = patch_files(pkg, root)
     site = build / "site"
     if pkg == site / "vllm" or site in pkg.parents:
         raise ValueError("Unset the build PYTHONPATH first")
     if site.exists():
         shutil.rmtree(site)
-    shutil.copytree(pkg, site / "vllm", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
-    for name, data in outputs.items():
-        (site / name).write_bytes(data)
+    write_overlay(pkg, site, outputs)
     print(f"Verified {len(outputs)} vLLM files", flush=True)
 
 

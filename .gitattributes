@@ -1,0 +1,4 @@
+# Shell entry points run in Linux even when the checkout lives on Windows.
+*.sh text eol=lf
+# An empty context line in unified diff is one space followed by LF.
+*.patch text eol=lf whitespace=-blank-at-eol

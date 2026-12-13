@@ -1,0 +1,38 @@
+{
+  "vllm/model_executor/layers/logits_processor.py": [
+    "052ed891ef61aa060fc660822995065369cc2ec17bae7352311fe0ce48a141eb",
+    "0e7a67deb1263fd4b8178a8d8f03d29c0acc48b61751f224c0d335dba654649f"
+  ],
+  "vllm/model_executor/models/config.py": [
+    "c06c8d615644701d12a74c769cf0c0771c70621f82e93c6b4548b1cc6d71c318",
+    "7b4e799c0c6733e9b9a1d61908780bc996185daca78aea9f0a068586a2bd8636"
+  ],
+  "vllm/model_executor/models/qwen3_dflash.py": [
+    "dc46e6221f6b829a94a8b3bffe56335495c5d97a2310e5901407117a9435cdf5",
+    "e46b9d0149c5acc4533560ef99fe55123a5a88b208ef8be5e7c58528432e9fc8"
+  ],
+  "vllm/model_executor/models/qwen3_dflash2.py": [
+    "ca6fb04960ba09128476bfff354a8b0c9da9080a62ffc762e96ab4215aa572ec",
+    "7b07732ade37a152da6573ce0d627c04947a15ee219dcfd3ba00ab217c45e668"
+  ],
+  "vllm/models/qwen4_exp/nvidia/model.py": [
+    "d47cee53b3da407edbec4703544558d1e79d1b20106c6c13e862aac436a7af63",
+    "863968ec5b6ddb9b68fe045c7377aa70b1f22d45db020618ee9a381d8c75eca2"
+  ],
+  "vllm/models/qwen4_exp/nvidia/ops/qsa.py": [
+    "1bf603ccbc2f1e84a5553210a46d8a639da851c12cb35852bc4157fe3f3ce81f",
+    "6e08a5d207df7adb83e4a0e4c148949ce74a29aac4f27d5fc29dcd46b83778f1"
+  ],
+  "vllm/models/qwen4_exp/nvidia/qsa.py": [
+    "f95ec99d7689abe10df8ff97fd3ad9287fbdfbe8de15fb702aae593b615a4099",
+    "50790aed59e0795acd773dc98331c652723140ba0f7d7c94739f1827e486f316"
+  ],
+  "vllm/v1/worker/gpu/model_runner.py": [
+    "034329658c14aed5f7188b229b5a3fd378836421ca64218d32758b0ff3550472",
+    "ae10e8e0e2a4a3fb956bd1a741e8460e8b6059e6db35521ba38a8b5d1462f7af"
+  ],
+  "vllm/v1/worker/gpu/spec_decode/rejection_sampler.py": [
+    "11e02589b3d7c0cc7e765b90d22e624e20fa36a1abe1f6de872ec03a1b8fd49c",
+    "b3cc62ebe4e011477ba110a34267fc224b6915d0760b3d75039ccb6a81081315"
+  ]
+}

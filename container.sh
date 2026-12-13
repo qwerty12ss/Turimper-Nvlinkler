@@ -9,10 +9,21 @@ case "${1:-}" in
   build)
     exec docker run "${args[@]}" "$image" ./build.sh
     ;;
-  test|run)
+  build-sm86)
+    exec docker run "${args[@]}" --network none "$image" -ec \
+      'exec python3 -m ampere.build --dest .build/sm86'
+    ;;
+  test|run|test-sm86|run-sm86)
     mode=$1
     shift
     args+=(--gpus "\"device=${GPUS:-0,1}\"" --network none --shm-size=64g --ulimit memlock=-1:-1)
+    if [[ "$mode" == *-sm86 ]]; then
+        args+=(-e CUDA_DEVICE_ORDER=PCI_BUS_ID -e CUDA_VISIBLE_DEVICES=0,1)
+        if [[ "$mode" == test-sm86 ]]; then
+            exec docker run "${args[@]}" "$image" -ec 'exec python3 -m ampere.test'
+        fi
+        set -- --backend sm86 "$@"
+    fi
     if [[ -n ${Q4_TP_CORES:-} ]]; then
         args+=(-e "Q4_TP_CORES=$Q4_TP_CORES")
     fi
@@ -23,7 +34,8 @@ case "${1:-}" in
     exec docker run "${args[@]}" "$image" -ec 'exec python3 run.py --target /models/target --draft /models/draft --image /inputs/image.png --corpus /inputs/corpus.txt --task /inputs/task.txt "$@"' bash "$@"
     ;;
   *)
-    echo "Usage: ./container.sh build | test | run --context 256|512 --arm A|B [--repeat N]" >&2
+    echo "Usage: ./container.sh build[-sm86] | test[-sm86] | run[-sm86] --context K --arm A|B [--repeat N]" >&2
+    echo "K = 256 or 512 on SM75, 128, 256 or 512 on SM86" >&2
     exit 2
     ;;
 esac
