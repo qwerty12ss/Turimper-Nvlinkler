@@ -1,6 +1,6 @@
 # DFlash2 K7 и маршрутизация Marlin на SM86
 
-Экспериментальная сборка для Qwen4 FP8 на двух RTX 3090. Базовый вариант B сохраняется. На одной отдельной RTX 3090 прошли проверки ядер без загрузки модели. Результатов полного запроса с деревом на паре NVLink пока нет.
+Для двух RTX 3090 с NVLink проверены пять вариантов движка на 128K, 256K и 512K. В [серии из 15 полных ответов](NVLINK.md) дерево T достигло 275,24 ток/с на 128K. В конце страницы приведены отдельные проверки CUDA-ядер.
 
 | Вариант | Предложения | GDN при проверке | Подготовка Marlin |
 |---|---|---|---|
@@ -15,15 +15,15 @@
 
 ## Как повторить
 
-Подготовьте [те же входы и веса](README.md). Исходный профиль для A и B остаётся в `.build/sm86`, экспериментальный профиль создаётся в `.build/sm86-tree`. Нужен nvcc с поддержкой SM86. Для нескольких сборок используйте разные каталоги через `--dest` и `--overlay`.
+Подготовьте [те же входы и веса](README.md). Исходный профиль для A и B остаётся в `.build/sm86`, экспериментальный профиль создаётся в `.build/sm86-tree`. Для сборки из исходников нужен nvcc с поддержкой SM86. При наличии готовой библиотеки из [релиза](https://github.com/qwerty12ss/Turimper-Nvlinkler/releases/tag/sm86-nvlink-2026.12.13) добавьте `--prebuilt` к `build-sm86 --tree`. Для нескольких сборок используйте разные каталоги через `--dest` и `--overlay`.
 
 ```bash
 export GPUS=0,1   # выберите пару NVLink по nvidia-smi topo -m
 ./container.sh build-sm86
 ./container.sh build-sm86 --tree
 ./container.sh test-sm86 --tree
-for arm in B T R TR; do
-    ./container.sh run-sm86 --context 256 --arm "$arm" --repeat 3 || exit 1
+for arm in A B T R TR; do
+    ./container.sh run-sm86 --context 256 --profile-k 512 --arm "$arm" --repeat 3 || exit 1
 done
 ```
 
