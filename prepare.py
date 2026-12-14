@@ -65,7 +65,7 @@ def patched(data, diff):
     return "".join(result + lines[cursor:]).encode()
 
 
-def patch_files(pkg, manifest, stem="vllm"):
+def patch_files(pkg, manifest, stem="vllm", *, accept_final=False):
     hashes = json.loads((manifest / f"{stem}.json").read_text())
     parts = re.split(r"(?m)^--- a/(.+)\n\+\+\+ b/.+\n", (manifest / f"{stem}.patch").read_text())
     diffs = dict(zip(parts[1::2], parts[2::2]))
@@ -74,6 +74,12 @@ def patch_files(pkg, manifest, stem="vllm"):
     outputs = {}
     for name, (before, after) in hashes.items():
         data = (pkg.parent / name).read_bytes()
+        # Some weicj installations already carry the multimodal usage fixes.
+        # Only accept a byte-for-byte match of the pinned final source.
+        if accept_final and sha(data) == after:
+            compile(data, name, "exec")
+            outputs[name] = data
+            continue
         if sha(data) != before:
             raise ValueError(f"{name} differs from weicj v0.3.5-post4")
         outputs[name] = patched(data, diffs[name])

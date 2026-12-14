@@ -1,0 +1,66 @@
+{
+  "vllm/models/qwen4_exp/nvidia/model.py": [
+    "29846fbac12bb1de4e6da5f24aaedb61b1aa4c46d7a2aa93b9b4c25e447319ea",
+    "eaab0a8b72c3b0e6421d0217d4f525bfb03131b1566dba30ef115f8d1eeb5bb5"
+  ],
+  "vllm/entrypoints/serve/utils/api_utils.py": [
+    "a7a048dc24f7ec454a3c45cea7d6fb80dcafeef2e22e3b0112ba3b24d5ad728d",
+    "770af839158b9d6a008bfb48769b2250959ea88667ebe3b91e52319ecd309785"
+  ],
+  "vllm/entrypoints/openai/responses/context.py": [
+    "0f32465fd0192c637f863cc21964c17cf6698529b2e043aa75094bd504ec99d2",
+    "13f9c65c9c4563366e0b1157735c01b61fdc0a2dd9941e7f0dfcf5a05ee41deb"
+  ],
+  "vllm/entrypoints/openai/responses/protocol.py": [
+    "93b5df7762c9cf899bf52792a6041aa221eff913d120ed4a3dcb9ede0e9e58cb",
+    "bd279ed31c94a68500a37d8ae164f9cbb9c1efb1ac7d1e1f8ec31f86a6d98ae0"
+  ],
+  "vllm/entrypoints/openai/responses/serving.py": [
+    "53869457dcc1767f9848fd1b8bdd257dca12982b7eebcc8568c2043e3e501945",
+    "0e6d81b79b976341526c6815dbde1e199788de60e31381a89883881c7d1aca45"
+  ],
+  "vllm/entrypoints/openai/chat_completion/serving.py": [
+    "e1963254a29c630dfc558a1b8e7d0e3f2e3c6843f34984f96207032102d166bf",
+    "afd5c84d1ed42a267c15f17d4e5beed3175f9320304d2a96dd09f16dbc4e037a"
+  ],
+  "vllm/model_executor/layers/logits_processor.py": [
+    "9282857b2827ed096a70306a31e744e99e7b345b3e3e6c5ed257d1a2e43a9d40",
+    "89efb7f8149c1f991941ff39541e3fbd2eff682170ac6db87bc49bc29b94b104"
+  ],
+  "vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py": [
+    "2b4de74d22785d32ceb5ef4f90f4e71c86f9661d840f54932865e8e2913be60f",
+    "6dcf39292d2f25ec54a3edf8d51535b7a4c9cc59cd8dd9562a263ad2d810400d"
+  ],
+  "vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py": [
+    "b89f6d93406d6a049133fdfacb15891c2b6f1322a766641064f926219a07c2fe",
+    "d103ebce6e9aa6e26f9392f288141393d3e9851614061b8d1e07a1848dd29aca"
+  ],
+  "vllm/v1/core/single_type_kv_cache_manager.py": [
+    "a1266bb386044c6b8d60930a549115448339e43ecba188e1d431eb1d535cfa53",
+    "22db2515c4a1925a965724464a4f55ccf7e28903893bc2808fadb3ef1c047f6f"
+  ],
+  "vllm/v1/worker/gpu/model_runner.py": [
+    "eaa14d2d7857db6d579c759442ca40a9848b6545744b55eb0605470d4826017f",
+    "fc5a8481ea72ac1793b66c8ed204f6af3432b4b7e7256d262fafc9a818ef28f6"
+  ],
+  "vllm/v1/worker/gpu/sample/sampler.py": [
+    "984b334c4d996550481d9bae4d9ccd57b3c208ad3fe1579d9c9f794e0be58b40",
+    "77aa810b7af37967379bbbd2c57e409ff47079d28d7f96dde301d2d030b1be44"
+  ],
+  "vllm/v1/worker/gpu/spec_decode/rejection_sampler.py": [
+    "7d44939d90a3560db5ed26102edb4b955546c8ba6d1c942af34319f57f751de6",
+    "7b265beddf4f8803ac07c83d1ef6ba9614c5e0cc6665c2553c0584a62b8f7fbc"
+  ],
+  "vllm/v1/attention/backends/gdn_attn.py": [
+    "6293da25fa877626b11cec839f0f54edba48fc77bb66b0caffb3d1b64672341d",
+    "09abe3f04db0b8e422daa4ef7d15eb6c1347fca75c9988309bb32f6cbbf87183"
+  ],
+  "vllm/v1/core/sched/scheduler.py": [
+    "59f3df5a65cc6dc090009470e4fae8bc4e8cae3ccca022d291fa52bbfc3291db",
+    "84f819a29ede82f9d6d80800c25809dec72dbce61f2302c5feec169d643f6bff"
+  ],
+  "vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py": [
+    "8ab7decc7a4d2b809294918f1541da5e2662c436dca4291451525410f9131f9d",
+    "728445463befd5b17c0b8ddbbcf1769463280ce0750149711782db6fae318ba0"
+  ]
+}

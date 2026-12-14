@@ -27,10 +27,12 @@ def metrics(session, base):
     return values
 
 
-def measure(session, base, messages, expected, k, out, tag):
+def measure(session, base, messages, expected, k, out, tag, *, cache_salt=None):
     req = dict(model="q4-fp8", messages=messages, temperature=0, top_p=1, seed=7,
                stream=True, stream_options={"include_usage": True}, reasoning_effort="high",
                chat_template_kwargs={"enable_thinking": True}, return_token_ids=True)
+    if cache_salt is not None:
+        req["cache_salt"] = cache_salt
     body = json.dumps(req, ensure_ascii=False, separators=(",", ":")).encode()
     (out / "current").write_text(tag)
     before = metrics(session, base)

@@ -1,0 +1,763 @@
+--- a/vllm/models/qwen4_exp/nvidia/model.py
++++ b/vllm/models/qwen4_exp/nvidia/model.py
+@@ -695,7 +695,7 @@
+             hidden_states = intermediate_tensors["hidden_states"]
+ 
+         full_num_tokens = positions.shape[-1]
+-        if os.getenv("HYBRID_TREE")=="1" and full_num_tokens==8:
++        if os.getenv("HYBRID_TREE")=="1" and full_num_tokens==8 and __import__("wide").active(full_num_tokens):
+             import wide
+             wide.start()
+             positions=positions[..., :1]+wide.tree[:,9].to(positions.dtype)
+--- a/vllm/entrypoints/serve/utils/api_utils.py
++++ b/vllm/entrypoints/serve/utils/api_utils.py
+@@ -5,7 +5,7 @@
+ import functools
+ from collections.abc import Sequence
+ from http import HTTPStatus
+-from typing import Any
++from typing import Any, cast
+ 
+ import orjson
+ from fastapi import Request
+@@ -17,6 +17,7 @@
+ from vllm.entrypoints.generate.base.protocol import StreamOptions
+ from vllm.entrypoints.openai.models.protocol import LoRAModulePath
+ from vllm.entrypoints.serve.engine.protocol import ErrorResponse
++from vllm.inputs import EngineInput, MultiModalPlaceholders
+ from vllm.logger import init_logger
+ from vllm.platforms import current_platform
+ 
+@@ -231,6 +232,23 @@
+     return wrapper
+ 
+ 
++def get_mm_token_counts(engine_input: EngineInput) -> dict[str, int]:
++    """Sum per-modality placeholder tokens from ``mm_placeholders``.
++
++    Keyed by modality name; ``PlaceholderRange.length`` is the placeholder's
++    prompt token span, so each sum matches the placeholder tokens already
++    counted in ``usage.prompt_tokens``.
++    """
++    mm_placeholders = cast(
++        MultiModalPlaceholders | None, engine_input.get("mm_placeholders")
++    )
++    return {
++        modality: sum(p.length for p in ranges)
++        for modality, ranges in (mm_placeholders or {}).items()
++        if ranges
++    }
++
++
+ def get_max_tokens(
+     max_model_len: int,
+     max_tokens: int | None,
+--- a/vllm/entrypoints/openai/responses/context.py
++++ b/vllm/entrypoints/openai/responses/context.py
+@@ -107,6 +107,7 @@
+ 
+ 
+ class ConversationContext(ABC):
++    multimodal_tokens: dict[str, int] | None = None
+     response_parser: Parser | None = None
+     request_metrics: "RequestStateStats | None" = None
+     # Built-in tools can trigger additional model generations. In that case,
+--- a/vllm/entrypoints/openai/responses/protocol.py
++++ b/vllm/entrypoints/openai/responses/protocol.py
+@@ -99,6 +99,7 @@
+ class InputTokensDetails(OpenAIBaseModel):
+     cached_tokens: int
+     cache_write_tokens: int
++    multimodal_tokens: dict[str, int] | None = None
+     input_tokens_per_turn: list[int] = Field(default_factory=list)
+     cached_tokens_per_turn: list[int] = Field(default_factory=list)
+ 
+--- a/vllm/entrypoints/openai/responses/serving.py
++++ b/vllm/entrypoints/openai/responses/serving.py
+@@ -71,7 +71,7 @@
+     reuse_streamed_item_ids,
+ )
+ from vllm.entrypoints.serve.engine.protocol import ErrorResponse
+-from vllm.entrypoints.serve.utils.api_utils import get_max_tokens
++from vllm.entrypoints.serve.utils.api_utils import get_max_tokens, get_mm_token_counts
+ from vllm.entrypoints.serve.utils.request_logger import RequestLogger
+ from vllm.entrypoints.serve.utils.tool_calls_utils import (
+     maybe_filter_parallel_tool_calls,
+@@ -673,6 +673,9 @@
+                 lora_request=lora_request,
+             )
+ 
++            if self.enable_prompt_tokens_details:
++                context.multimodal_tokens = get_mm_token_counts(engine_input) or None
++
+             generator = self.engine_client.generate(
+                 engine_input,
+                 sampling_params,
+@@ -900,6 +903,7 @@
+             input_tokens_details=InputTokensDetails(
+                 cache_write_tokens=context.num_cache_creation_tokens,
+                 cached_tokens=num_cached_tokens,
++                multimodal_tokens=context.multimodal_tokens,
+                 input_tokens_per_turn=[
+                     turn.input_tokens for turn in context.all_turn_metrics
+                 ],
+--- a/vllm/entrypoints/openai/chat_completion/serving.py
++++ b/vllm/entrypoints/openai/chat_completion/serving.py
+@@ -7,7 +7,7 @@
+ from collections.abc import AsyncGenerator, AsyncIterator
+ from collections.abc import Sequence as GenericSequence
+ from http import HTTPStatus
+-from typing import Any, Final, cast
++from typing import Any, Final
+ 
+ from fastapi import Request
+ 
+@@ -50,13 +50,17 @@
+     PromptTokenUsageInfo,
+     UsageInfo,
+ )
+-from vllm.entrypoints.serve.utils.api_utils import get_max_tokens, should_include_usage
++from vllm.entrypoints.serve.utils.api_utils import (
++    get_max_tokens,
++    get_mm_token_counts as _get_mm_token_counts,
++    should_include_usage,
++)
+ from vllm.entrypoints.serve.utils.request_logger import RequestLogger
+ from vllm.entrypoints.serve.utils.tool_calls_utils import (
+     resolve_finish_reason,
+ )
+ from vllm.exceptions import GenerationError
+-from vllm.inputs import EngineInput, MultiModalPlaceholders
++from vllm.inputs import EngineInput
+ from vllm.logger import init_logger
+ from vllm.logprobs import Logprob
+ from vllm.outputs import RequestOutput
+@@ -74,23 +78,6 @@
+ from vllm.utils.serial_utils import numpy2base64
+ 
+ logger = init_logger(__name__)
+-
+-
+-def _get_mm_token_counts(engine_input: EngineInput) -> dict[str, int]:
+-    """Sum per-modality placeholder tokens from ``mm_placeholders``.
+-
+-    Keyed by modality name; ``PlaceholderRange.length`` is the placeholder's
+-    prompt token span, so each sum matches the placeholder tokens already
+-    counted in ``usage.prompt_tokens``.
+-    """
+-    mm_placeholders = cast(
+-        MultiModalPlaceholders | None, engine_input.get("mm_placeholders")
+-    )
+-    return {
+-        modality: sum(p.length for p in ranges)
+-        for modality, ranges in (mm_placeholders or {}).items()
+-        if ranges
+-    }
+ 
+ 
+ def _make_prompt_tokens_details(
+--- a/vllm/model_executor/layers/logits_processor.py
++++ b/vllm/model_executor/layers/logits_processor.py
+@@ -241,6 +241,13 @@
+ 
+         self._mask_outside_vocab(logits, lm_head)
+ 
++        if (tp_size==2 and logits.shape==(8,124160) and logits.is_contiguous()
++                and logits.is_cuda and logits.dtype in (torch.float16,torch.float32)):
++            from reduce75 import exact
++            pairs=exact(logits,2048,lm_head.shard_indices.org_vocab_start_index)
++            gathered=tensor_model_parallel_all_gather(pairs,dim=-1).view(8,2,2)
++            ranks=gathered[:,:,0].argmax(dim=-1,keepdim=True)
++            return gathered[:,:,1].gather(dim=-1,index=ranks).squeeze(-1).to(torch.int64)
+         local_max_vals, local_max_indices = logits.max(dim=-1)
+ 
+         # Convert shard-local indices to global vocab indices.
+@@ -325,12 +332,16 @@
+                 )
+ 
+         values, ids = _topk(logits, k)
+-        # Convert shard-local indices to global vocab indices.
+-        ids = ids.to(torch.int64) + (lm_head.shard_indices.org_vocab_start_index + skipped)
+-
++        base=lm_head.shard_indices.org_vocab_start_index + skipped
++        if span and lm_head.tp_size==2 and values.shape==(7,16) and values.is_contiguous() and ids.is_contiguous():
++            import tiny75
++            values,ids=tiny75.merge(values,ids,base,tensor_model_parallel_all_gather)
++        else:
++            ids = ids.to(torch.int64) + base
++            if lm_head.tp_size > 1:
++                values = tensor_model_parallel_all_gather(values, dim=-1)
++                ids = tensor_model_parallel_all_gather(ids, dim=-1)
+         if lm_head.tp_size > 1:
+-            values = tensor_model_parallel_all_gather(values, dim=-1)
+-            ids = tensor_model_parallel_all_gather(ids, dim=-1)
+             values, selected = _topk(values, k)
+             ids = ids.gather(-1, selected)
+ 
+--- a/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py
++++ b/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py
+@@ -716,6 +716,7 @@
+         topk_ids: torch.Tensor,
+         expert_map: torch.Tensor | None,
+         expert_tokens_meta: mk.ExpertTokensMetadata | None,
++        cache_slot: int | None = None,
+         filter_map: torch.Tensor | None = None,
+     ) -> tuple[dict[str, Any], dict[str, Any], torch.Tensor | None]:
+         valid_shape_m = self.estimate_local_valid_shape_m(topk_ids)
+@@ -750,7 +751,14 @@
+             if expert_tokens_meta is not None
+             else None
+         )
+-        if (
++        if cache_slot is not None:
++            import k7_routes,tiny75
++            p=k7_routes.pool
++            assert not use_scatter and filter_map is None and rank_expert_offset is None
++            assert moe_block_size==8 and self.global_num_experts==256 and expert_map is None
++            sorted_ids, expert_ids, num_tokens_padded = tiny75.align(topk_ids,p.mapped[cache_slot],p.offset[cache_slot])
++            scatter_idx = None
++        elif (
+             current_platform.is_cuda()
+             and rank_expert_offset is not None
+             and psum is not None
+@@ -798,6 +806,7 @@
+             if lower < valid_shape_m <= upper:
+                 w2_block_size = config["block_shape"][0]
+                 break
++        assert cache_slot is None or w2_block_size==8
+         if w2_block_size != moe_block_size:
+             sorted_ids2, expert_ids2, num_tokens_padded2 = moe_align_block_size(
+                 topk_ids=topk_ids,
+@@ -868,18 +877,50 @@
+                 and k7_routes.MAP.get(w1.data_ptr())==0):
+             helper=k7_routes.pool.helper
+             k7_routes.pool.current_input=hidden_states
+-        cache_result = k7_routes.record(self, w1, w2, topk_ids)
++        original_routes=topk_ids
++        part=None
++        custom=None
++        if k7_routes.pool is not None and w1.data_ptr() in k7_routes.MAP:
++            import mixed
++            layer=k7_routes.MAP[w1.data_ptr()]
++            if topk_ids.shape==(8,8) and not k7_routes.pool.hot.live and layer not in (0,39):
++                import mixwrap
++                custom=(topk_ids,topk_weights)
++                weights,emap,backup=mixed.bank[layer]
++                topk_ids,topk_weights,part=mixed.route(layer,hidden_states,topk_ids,topk_weights,False,defer=True)
++                plan=mixwrap.prepare(custom[0],emap)
++            else:
++                topk_ids,topk_weights,part=mixed.route(layer,hidden_states,topk_ids,topk_weights,k7_routes.pool.hot.live)
++        cache_result = k7_routes.record(self, w1, w2, topk_ids, original_routes)
+         cache_layer = None
+         if cache_result is not None:
+             assert expert_map is None, "This cache is TP-only"
+             cache_layer, w1, w2 = cache_result
++        direct=cache_layer is not None and 0<=cache_layer<40 and topk_ids.shape==(8,8) and helper is None
++        if custom is not None:
++            if layer == 1 and not getattr(self, "_w2_seen", False):
++                self._w2_seen = True
++                print("SM75 D W2 8x128 split=1 separate SiLU K7",flush=True)
++            assert direct and cache_layer==layer and not self.w2_applies_router_weights
++            slots=k7_routes.pool.mapped[cache_layer]
++            offset=k7_routes.pool.offset[cache_layer]
++            x=hidden_states
++            act=x.new_empty((64,256))
++            y=x.new_empty((64,2048))
++            both=x.new_empty((64,512))
++            mixwrap.run(plan,slots,offset,x,w1,self.quant_config.w1_scale,weights,both,both,split=4)
++            torch.ops._C.silu_and_mul(act,both)
++            mixwrap.down(plan,slots,offset,act,w2,self.quant_config.w2_scale,weights,custom[1],y,21)
++            mixwrap.combine(custom[0],emap,custom[1],y,output)
++            return
+         moe_kwargs1, moe_kwargs2, scatter_idx = self.prepare_humming_moe_kwargs(
+             topk_ids=topk_ids,
+             expert_map=expert_map,
+             expert_tokens_meta=expert_tokens_meta,
++            cache_slot=cache_layer if direct else None,
+             filter_map=helper.filter if helper else None,
+         )
+-        if cache_layer is not None:
++        if cache_layer is not None and not direct:
+             k7_routes.pool.align(cache_layer, moe_kwargs1, moe_kwargs2)
+ 
+         inputs, input_scale, input_scale_2 = self.process_input(
+@@ -907,6 +948,10 @@
+             scatter_idx=scatter_idx,
+         )
+ 
++        if cache_layer is not None and cache_layer>=40:
++            hot=k7_routes.pool.hot
++            if hot.split and hot.cap[cache_layer-40]<256:
++                torch.cuda.current_stream().wait_stream(hot.loader)
+         if self.w2_applies_router_weights:
+             input_scale_2 = topk_weights.float().reshape(-1, 1).contiguous()
+         self.humming_forward(
+@@ -938,6 +983,7 @@
+             num_valid_tokens=valid_tokens,
+             already_weighted=self.w2_applies_router_weights,
+         )
++        if part is not None:output.add_(part)
+ 
+ 
+ class HummingGroupedExperts(HummingExpertsBase):
+--- a/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
++++ b/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
+@@ -1037,14 +1037,7 @@
+         self._checkpoint_alignment: int | None = None
+         if (
+             vllm_config.cache_config.mamba_cache_mode == "align"
+-            and (
+-                self.gdn_prefill_backend == "flashinfer"
+-                or (
+-                    self.gdn_prefill_backend == "flashqla_legacy"
+-                    and os.environ.get("VLLM_QWEN4_SM75_TUNING") == "1"
+-                    and current_platform.get_device_capability() == (7, 5)
+-                )
+-            )
++            and self.gdn_prefill_backend == "flashinfer"
+         ):
+             self._checkpoint_alignment = FLASHINFER_GDN_CHECKPOINT_ALIGNMENT
+             self._max_num_batched_tokens = (
+@@ -2063,25 +2056,45 @@
+             mixed_qkv_spec = None
+             mixed_qkv_non_spec = mixed_qkv
+ 
++        fused_history = None
+         # 1.1: Process the multi-query part
+         if spec_sequence_masks is not None:
+             # spec_state_indices_tensor is always set when spec_sequence_masks is set
+             assert spec_state_indices_tensor is not None
+-            mixed_qkv_spec = causal_conv1d_update(
+-                mixed_qkv_spec,
+-                conv_state,
+-                conv_weights,
+-                self.conv1d.bias,
+-                self.activation,
+-                conv_state_indices=spec_state_indices_tensor[:, 0][  # type: ignore[index]
+-                    : attn_metadata.num_spec_decodes  # type: ignore[attr-defined]
+-                ],
+-                num_accepted_tokens=num_accepted_tokens,
+-                query_start_loc=spec_query_start_loc,
+-                max_query_len=spec_state_indices_tensor.size(-1),
+-                validate_data=False,
+-            )
+-
++            import wide
++            if wide.active(mixed_qkv_spec.shape[0]) and spec_state_indices_tensor.shape[0]==1:
++                import gdn_conv
++                if '.layers.0.' in self.prefix:
++                    gdn_conv.prepare[(1,)](wide.tree,wide.prepared_tree,num_warps=1)
++                    if not getattr(self,'_lab_seen',False):print('PREPARE_75',self.prefix,flush=True)
++                elif not hasattr(wide,'prepared_tree'):
++                    raise RuntimeError('missing tree path')
++                assert mixed_qkv_spec.shape==(8,4096) and mixed_qkv_spec.stride(1)==1
++                assert conv_weights.shape==(4096,4) and conv_state.shape[1:]==(4096,10), (conv_weights.shape,conv_state.shape)
++                assert self.conv1d.bias is None and self.activation in ("swish","silu")
++                assert conv_state.dtype==mixed_qkv_spec.dtype==torch.float16
++                if not getattr(self,'_lab_seen',False):
++                    self._lab_seen=True
++                    print('FUSED_K7_ACTIVE',conv_state.stride(),conv_weights.stride(),flush=True)
++                wide.history(conv_state,spec_state_indices_tensor[:,0],2)
++                fused_history=mixed_qkv_spec.new_empty((11,4096))
++                gdn_conv.hist_update[(32,)](conv_state,mixed_qkv_spec,fused_history,num_accepted_tokens,spec_state_indices_tensor,*conv_state.stride(),mixed_qkv_spec.stride(0))
++            else:
++                mixed_qkv_spec = causal_conv1d_update(
++                    mixed_qkv_spec,
++                    conv_state,
++                    conv_weights,
++                    self.conv1d.bias,
++                    self.activation,
++                    conv_state_indices=spec_state_indices_tensor[:, 0][  # type: ignore[index]
++                        : attn_metadata.num_spec_decodes  # type: ignore[attr-defined]
++                    ],
++                    num_accepted_tokens=num_accepted_tokens,
++                    query_start_loc=spec_query_start_loc,
++                    max_query_len=spec_state_indices_tensor.size(-1),
++                    validate_data=False,
++                )
++    
+         # 1.2: Process the remaining part
+         conv_input_non_spec = mixed_qkv_non_spec
+         if attn_metadata.num_prefills > 0:
+@@ -2116,7 +2129,10 @@
+         else:
+             mixed_qkv_non_spec = None
+ 
+-        query_spec, key_spec, value_spec = self.rearrange_mixed_qkv(mixed_qkv_spec)
++        if fused_history is not None:
++            query_spec,key_spec,value_spec=[u.view(1,8,-1,128) for u in mixed_qkv_spec.split([1024,1024,2048],dim=1)]
++        else:
++            query_spec, key_spec, value_spec = self.rearrange_mixed_qkv(mixed_qkv_spec)
+ 
+         # Split mixed non-spec-decode+prefill to process independently
+         split_non_spec = (
+@@ -2193,8 +2209,14 @@
+                 and a_spec.shape[0] > 0
+             ):
+                 b_spec, a_spec = sm75_pack_ba(b_spec, a_spec)
++            spec_fn=fused_sigmoid_gating_delta_rule_update
++            extra={}
++            if fused_history is not None:
++                spec_fn=gdn_conv.fused_sigmoid_gating_delta_rule_update
++                extra=dict(history=fused_history,weight=conv_weights.contiguous())
+             core_attn_out_spec, last_recurrent_state = (
+-                fused_sigmoid_gating_delta_rule_update(
++                spec_fn(
++                    **extra,
+                     A_log=self.A_log,
+                     a=a_spec,
+                     b=b_spec,
+@@ -2251,10 +2273,7 @@
+             prefill_has_initial_state = attn_metadata.prefill_has_initial_state
+             assert prefill_state_indices is not None
+             assert prefill_has_initial_state is not None
+-            if self.gdn_prefill_backend == "flashinfer" or (
+-                self.gdn_prefill_backend == "flashqla_legacy"
+-                and attn_metadata.flashinfer_checkpoint_plan is not None
+-            ):
++            if self.gdn_prefill_backend == "flashinfer":
+                 # Without spec decodes the prefill rows follow the peeled
+                 # decodes contiguously, so FlashInfer writes them straight
+                 # into core_attn_out. Spec batches scatter by token index.
+@@ -2399,45 +2418,21 @@
+             self._checkpoint_buffer_spec
+         )
+         state_checkpoints = state_checkpoints[: plan.num_checkpoints]
+-        if self.gdn_prefill_backend == "flashqla_legacy":
+-            from vllm_sm75_flashqla import _load_ext
+-
+-            cu_seqlens = attn_metadata.prefill_query_start_loc
+-            assert cu_seqlens is not None
+-            core_out, final_state = _load_ext().gdn_forward_varlen_checkpoints(
+-                q.to(torch.float16).contiguous(),
+-                k.to(torch.float16).contiguous(),
+-                v.to(torch.float16).contiguous(),
+-                g.to(torch.float32).contiguous(),
+-                beta.to(torch.float32).contiguous(),
+-                initial_state.to(torch.float32).contiguous(),
+-                q.shape[-1] ** -0.5,
+-                cu_seqlens.contiguous(),
+-                state_checkpoints,
+-                plan.cu_starts.contiguous(),
+-                plan.every_n_tokens,
+-            )
+-            core_out = core_out.to(v.dtype)
+-            final_state = final_state.to(initial_state.dtype)
+-            if output is not None:
+-                output.copy_(core_out.squeeze(0))
+-                core_out = output.unsqueeze(0)
+-        else:
+-            core_out, final_state = fi_chunk_gated_delta_rule(
+-                q=q,
+-                k=k,
+-                v=v,
+-                g=g,
+-                beta=beta,
+-                initial_state=initial_state,
+-                output_final_state=True,
+-                cu_seqlens=attn_metadata.prefill_query_start_loc,
+-                use_qk_l2norm_in_kernel=False,
+-                output=output,
+-                state_checkpoints=state_checkpoints,
+-                checkpoint_cu_starts=plan.cu_starts,
+-                checkpoint_every_n_tokens=plan.every_n_tokens,
+-            )
++        core_out, final_state = fi_chunk_gated_delta_rule(
++            q=q,
++            k=k,
++            v=v,
++            g=g,
++            beta=beta,
++            initial_state=initial_state,
++            output_final_state=True,
++            cu_seqlens=attn_metadata.prefill_query_start_loc,
++            use_qk_l2norm_in_kernel=False,
++            output=output,
++            state_checkpoints=state_checkpoints,
++            checkpoint_cu_starts=plan.cu_starts,
++            checkpoint_every_n_tokens=plan.every_n_tokens,
++        )
+         assert attn_metadata.checkpoint is not None
+         assert attn_metadata.non_spec_query_start_loc is not None
+         assert conv_input is not None
+--- a/vllm/v1/core/single_type_kv_cache_manager.py
++++ b/vllm/v1/core/single_type_kv_cache_manager.py
+@@ -534,6 +534,9 @@
+             reachable_boundaries=reachable_boundaries,
+             dcp_world_size=self.dcp_world_size,
+         )
++        block_mask = self._refine_block_mask(
++            request, num_cached_blocks, num_full_blocks, block_mask
++        )
+         self.block_pool.cache_full_blocks(
+             request=request,
+             blocks=self.req_to_blocks[request.request_id],
+@@ -545,6 +548,18 @@
+         )
+ 
+         self.num_cached_block[request.request_id] = num_full_blocks
++
++    def _refine_block_mask(
++        self,
++        request: Request,
++        start_block: int,
++        end_block: int,
++        block_mask: list[bool] | None,
++    ) -> list[bool] | None:
++        """Refine `block_mask` for blocks `[start_block, end_block)`, which
++        get the full-block hash for their position, when a block may hold
++        another state."""
++        return block_mask
+ 
+     @classmethod
+     def reachable_block_mask(
+@@ -1465,6 +1480,13 @@
+             # checkpoint position and reserved block index for the current
+             # allocation.
+             self._checkpoints: dict[str, tuple[int, int]] = {}
++            # Token range [start, end) of each request's scheduled chunk,
++            # read by `cache_blocks` to record the chunk's mid-block states.
++            self._req_chunk_ranges: dict[str, tuple[int, int]] = {}
++            # Per request, indices of blocks holding a state that is not their
++            # block end, mapped to its token count. They never get the
++            # full-block hash.
++            self._mid_block_states: dict[str, dict[int, int]] = {}
+             # Requests that registered their own last-prompt-boundary partial
+             # tail (producers). A later CoW hands its private copy to the
+             # connector; a request that finishes first hands off this table
+@@ -1779,6 +1801,7 @@
+                 checkpoint_position = 0
+             checkpoint_block = int(checkpoint_position > 0)
+             if not apply_admission_cap:
++                self._req_chunk_ranges[request_id] = (total_computed_tokens, num_tokens)
+                 if checkpoint_position > 0:
+                     checkpoint_idx = cdiv(num_tokens, self.block_size) - 2
+                     self._checkpoints[request_id] = (
+@@ -1960,6 +1983,8 @@
+             self.last_state_block_idx.pop(request_id, None)
+             self._num_retired_blocks.pop(request_id, None)
+             self._checkpoints.pop(request_id, None)
++            self._req_chunk_ranges.pop(request_id, None)
++            self._mid_block_states.pop(request_id, None)
+             self._producer_partial_tail_reqs.pop(request_id, None)
+             # An offer is only guaranteed to hold committed bytes until the end
+             # of the pass that made it. This request's blocks are going back to
+@@ -1988,6 +2013,11 @@
+         *,
+         replay_boundaries: Sequence[int],
+     ) -> None:
++        if self.mamba_cache_mode == "align":
++            chunk_range = self._req_chunk_ranges.pop(request.request_id, None)
++            if chunk_range is not None:
++                query_start, query_end = chunk_range
++                self._record_mid_block_states(request, query_start, query_end)
+         num_cached_blocks_before = self.num_cached_block.get(request.request_id, 0)
+         super().cache_blocks(
+             request,
+@@ -2139,6 +2169,62 @@
+             )
+         return partial_hash
+ 
++    def _record_mid_block_states(
++        self, request: Request, query_start: int, query_end: int
++    ) -> None:
++        """Record the blocks this chunk leaves holding a state other than their
++        block end, so they never get the full-block hash.
++
++        Example (block_size 128), a chunk over tokens [192, 450):
++
++        - block 1 (ends at 256) keeps the resumed state at 192;
++        - block 2 (ends at 384) gets the checkpoint at 448.
++        """
++        prefill_end = max(request.num_prompt_tokens, request.num_tokens - 1)
++        if query_start + 1 >= prefill_end:
++            # A decode row (or a one-token prompt tail, padded as one) exports
++            # no checkpoint.
++            self._checkpoints.pop(request.request_id, None)
++            return
++        states = self._mid_block_states.setdefault(request.request_id, {})
++        start_idx = query_start // self.block_size
++        if (
++            query_start % self.block_size
++            and start_idx < cdiv(query_end, self.block_size) - 1
++        ):
++            # A mid-block start run past keeps the resumed state, unless the
++            # checkpoint below overwrites it.
++            states[start_idx] = query_start
++        checkpoint = self._checkpoints.get(request.request_id)
++        if checkpoint is not None:
++            checkpoint_position, checkpoint_idx = checkpoint
++            if checkpoint_position != (checkpoint_idx + 1) * self.block_size:
++                states[checkpoint_idx] = checkpoint_position
++            else:
++                states.pop(checkpoint_idx, None)
++
++    def _refine_block_mask(
++        self,
++        request: Request,
++        start_block: int,
++        end_block: int,
++        block_mask: list[bool] | None,
++    ) -> list[bool] | None:
++        """Exclude the blocks in `_mid_block_states` from the full-block hash:
++        they hold a state that is not their block end."""
++        states = self._mid_block_states.get(request.request_id)
++        if not states:
++            return block_mask
++        mask = (
++            [True] * (end_block - start_block)
++            if block_mask is None
++            else list(block_mask)
++        )
++        for block_idx in states:
++            if start_block <= block_idx < end_block:
++                mask[block_idx - start_block] = False
++        return mask
++
+ 
+ class CrossAttentionManager(SingleTypeKVCacheManager):
+     """Manager for cross-attention KV cache in encoder-decoder models."""
+--- a/vllm/v1/worker/gpu/model_runner.py
++++ b/vllm/v1/worker/gpu/model_runner.py
+@@ -1751,7 +1751,7 @@
+             import k7_routes
+             if k7_routes.borrow is not None and k7_routes.borrow.active:
+                 # Only in the no-logit, no-proposal chunks of this single-stream experiment.
+-                assert grammar_output is None and self.batch_sharder is None
++                assert self.batch_sharder is None
+                 k7_routes.borrow.discard(input_batch)
+                 zero = input_batch.seq_lens.new_zeros(1)
+                 out = SamplerOutput(zero.view(1, 1).to(torch.int64), None, None, zero, zero.clone())
+@@ -2360,8 +2360,12 @@
+             hidden_states, input_batch, grammar_output
+         )
+ 
+-        if os.getenv("HYBRID_TREE")=="1" and input_batch.num_draft_tokens:
++        # Only a full K7 window has an eight-row path. The linear tail
++        # at the end of the context is already ordered by the native sampler.
++        if os.getenv("HYBRID_TREE")=="1" and input_batch.num_draft_tokens == 7:
+             import wide
++            if not wide.branched and input_batch.num_draft_tokens == 7:
++                wide.commit(num_sampled)
+             draft_hidden_states=wide.gather(draft_hidden_states)
+             aux_hidden_states=wide.gather(aux_hidden_states)
+         if self.pp_handler is not None:
+@@ -2484,6 +2488,8 @@
+                 self.pcp_manager.sync_drafts(
+                     draft_tokens, input_batch.idx_mapping, self.speculator.draft_logits
+                 )
++            import wide
++            wide.choose_proposal(self, input_batch, draft_tokens, num_spec_tokens)
+             if num_spec_tokens < self.num_speculative_steps:
+                 draft_tokens[:, num_spec_tokens:] = -1
+             if os.getenv("HYBRID_SUFFIX","0") != "0" and num_spec_tokens == 7:
+--- a/vllm/v1/worker/gpu/sample/sampler.py
++++ b/vllm/v1/worker/gpu/sample/sampler.py
+@@ -99,9 +99,11 @@
+     def add_request(self, req_idx: int, sampling_params: SamplingParams) -> None:
+         needs_processing = self.sampling_states.add_request(req_idx, sampling_params)
+         may_mask = self.sampling_states.masks_logits(req_idx)
+-        may_mask |= self.thinking_budget_state.add_request(req_idx, sampling_params)
++        budget = self.thinking_budget_state.add_request(req_idx, sampling_params)
+         for processor in self.logits_processors:
+             may_mask |= processor.add_request(req_idx, sampling_params)
++        self.tree_needs_processing = needs_processing or may_mask
++        may_mask |= budget
+         self.needs_logits_processing[req_idx] = needs_processing or may_mask
+         self.may_mask_logits[req_idx] = may_mask
+ 
+--- a/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py
++++ b/vllm/v1/worker/gpu/spec_decode/rejection_sampler.py
+@@ -210,11 +210,12 @@
+             assert spec_config.fly_window_size is not None
+             self.fly_window_size = spec_config.fly_window_size
+ 
+-    def supports_greedy_ids(self, input_batch: InputBatch) -> bool:
++    def supports_greedy_ids(self, input_batch: InputBatch, proposing=False) -> bool:
++        import wide
+         rows = input_batch.idx_mapping_np
+         return (
+             input_batch.num_reqs == 1
+-            and input_batch.num_draft_tokens > 0
++            and (proposing or (wide.branched and input_batch.num_draft_tokens == 7))
+             and not self.enable_adaptive_verification
+             and self.synthetic_conditional_rates is None
+             and not self.use_block_verification
+@@ -224,7 +225,7 @@
+             and not self.sampler.return_sampling_mask
+             and self.sampler.trace_replay_state is None
+             and self.sampler.sampling_states.temperature.np[rows[0]] == 0.0
+-            and not self.sampler.needs_logits_processing[rows[0]]
++            and not self.sampler.tree_needs_processing
+             and self.sampler.get_logprobs_dims(rows) is None
+         )
+ 
+--- a/vllm/v1/attention/backends/gdn_attn.py
++++ b/vllm/v1/attention/backends/gdn_attn.py
+@@ -181,7 +181,7 @@
+         # backend export checkpoints their own way.
+         checkpoint_alignment = kv_cache_spec.prefill_checkpoint_alignment
+         self.plan_flashinfer_checkpoints = (
+-            self.gdn_prefill_backend in ("flashinfer", "flashqla_legacy")
++            self.gdn_prefill_backend == "flashinfer"
+             and checkpoint_alignment is not None
+             and checkpoint_alignment % FLASHINFER_GDN_CHECKPOINT_ALIGNMENT == 0
+         )
+--- a/vllm/v1/core/sched/scheduler.py
++++ b/vllm/v1/core/sched/scheduler.py
+@@ -5,6 +5,7 @@
+ from collections import defaultdict, deque
+ from collections.abc import Iterable
+ from dataclasses import replace
++from math import lcm
+ from typing import Any
+ 
+ from vllm.compilation.cuda_graph import CUDAGraphStat
+@@ -61,6 +62,7 @@
+     MambaSpec,
+     get_mamba_prefill_checkpoint_position,
+     is_mamba_prefill_checkpoint_valid,
++    iter_layer_specs,
+ )
+ from vllm.v1.metrics.perf import ModelMetrics, PerfStats
+ from vllm.v1.metrics.stats import (
+@@ -449,6 +451,17 @@
+         self.need_mamba_block_aligned_split = (
+             self.has_mamba_layers and self.cache_config.mamba_cache_mode == "align"
+         )
++        # Drafters may have smaller attention pages than the recurrent groups.
++        # Recurrent state remains local to each DCP rank.
++        mamba_block_sizes = {
++            spec.block_size
++            for group in kv_cache_config.kv_cache_groups
++            for spec in iter_layer_specs(group.kv_cache_spec)
++            if isinstance(spec, MambaSpec)
++        }
++        self.mamba_block_size = (
++            lcm(*mamba_block_sizes) if mamba_block_sizes else self.block_size
++        )
+         # TODO: Support models with multiple Mamba specs that require different
+         # prefill checkpoint alignments instead of selecting the first one.
+         self.mamba_prefill_checkpoint_alignment = next(
+@@ -593,7 +606,7 @@
+         if start >= prefill_end:
+             return num_new_tokens
+ 
+-        block_size = self.cache_config.block_size
++        block_size = self.mamba_block_size
+         # The last block-aligned position whose state can be cached. With
+         # Eagle, FullAttn prunes the last matching block, so back off one
+         # block to avoid a Mamba cache miss.
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+@@ -698,7 +698,9 @@
+     import wide
+     if wide.active(decode_query_len):
+         wide.overlay(q,logits)
+-    _topk(
++    import sm75_selector
++    choose = sm75_selector.dispatch if logits.shape[0]==8 and block_indices.shape==(8,512) else _topk
++    choose(
+         logits,
+         visible_blocks,
+         token_topk,
