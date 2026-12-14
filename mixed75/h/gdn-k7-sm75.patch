@@ -1,0 +1,820 @@
+--- a/gdn_conv.py
++++ b/gdn_conv.py
+@@ -9,15 +9,7 @@
+ # Copyright (c) 2023-2025, Songlin Yang, Yu Zhang
+ 
+-import os
+-
+ import torch
+ 
+-from vllm.logger import init_logger
+-from vllm.platforms import current_platform
+ from vllm.triton_utils import tl, triton
+-
+-
+-logger = init_logger(__name__)
+-
+ 
+ 
+@@ -32,10 +24,18 @@
+ 
+ @triton.jit
+-def hist_update(state,x,hist,tokens,indices,SR:tl.constexpr,SC:tl.constexpr,ST:tl.constexpr,SX:tl.constexpr):
++def hist_update(state,x,hist,tokens,indices,SR:tl.constexpr,SC:tl.constexpr,ST:tl.constexpr,SX:tl.constexpr,offsets=None):
+     r=tl.program_id(0)*128+tl.arange(0,128)
+     idx=tl.load(indices)
+-    if idx<=0: return
+-    row=idx*SR+r*SC
+-    offset=(tl.load(tokens)-1)*ST
++    previous=tl.load(tokens)
++    if (idx<=0)|(previous<1)|(previous>8):
++        if offsets is not None:
++            if tl.program_id(0)==0:
++                tl.store(offsets+r,-1,mask=r<8)
++        return
++    if offsets is not None:
++        if tl.program_id(0)==0:
++            tl.store(offsets+r,idx.to(tl.int64)*SR+(r+2)*ST,mask=r<8)
++    row=idx.to(tl.int64)*SR+r*SC
++    offset=(previous-1)*ST
+     a=tl.load(state+row+offset)
+     b=tl.load(state+row+offset+ST)
+@@ -52,184 +52,47 @@
+         tl.store(hist+(3+i)*4096+r,v)
+ 
+-@triton.heuristics(
+-    {
+-        "USE_INITIAL_STATE": lambda args: args["h0"] is not None,
+-        "IS_VARLEN": lambda args: args["cu_seqlens"] is not None,
+-        "IS_CONTINUOUS_BATCHING": lambda args: args["ssm_state_indices"] is not None,
+-        "IS_SPEC_DECODING": lambda args: args["num_accepted_tokens"] is not None,
+-    }
+-)
+-@triton.jit(do_not_specialize=["N", "T"])
+-def fused_sigmoid_gating_delta_rule_update_kernel(
+-    A_log,
+-    a,
+-    b,
+-    dt_bias,
+-    beta,
+-    threshold,
+-    q,
+-    k,
+-    v,
+-    o,
+-    h0,
+-    ht,
+-    cu_seqlens,
+-    ssm_state_indices,
+-    num_accepted_tokens,
+-    branch, history, weight,
+-    scale,
+-    N: tl.int64,  # num of sequences
+-    T: tl.int64,  # num of tokens
+-    B: tl.constexpr,
+-    H: tl.constexpr,
+-    HV: tl.constexpr,
+-    K: tl.constexpr,
+-    V: tl.constexpr,
+-    BK: tl.constexpr,
+-    BV: tl.constexpr,
+-    q_step: tl.constexpr,
+-    v_step: tl.constexpr,
+-    stride_init_state_token: tl.constexpr,
+-    stride_final_state_token: tl.constexpr,
+-    stride_indices_seq: tl.constexpr,
+-    stride_indices_tok: tl.constexpr,
+-    USE_INITIAL_STATE: tl.constexpr,  # whether to use initial state
+-    INPLACE_FINAL_STATE: tl.constexpr,  # whether to store final state inplace
+-    USE_QK_L2NORM_IN_KERNEL: tl.constexpr,
+-    IS_VARLEN: tl.constexpr,
+-    IS_CONTINUOUS_BATCHING: tl.constexpr,
+-    IS_SPEC_DECODING: tl.constexpr,
+-    IS_KDA: tl.constexpr,
+-):
+-    i_k, i_v, i_nh = tl.program_id(0), tl.program_id(1), tl.program_id(2)
+-    i_n, i_hv = i_nh // HV, i_nh % HV
+-    i_h = i_hv // (HV // H)
+-    if IS_VARLEN:
+-        bos, eos = (
+-            tl.load(cu_seqlens + i_n).to(tl.int64),
+-            tl.load(cu_seqlens + i_n + 1).to(tl.int64),
+-        )
+-        all = T
+-        T = eos - bos
++def update_history(state,x,hist,tokens,indices):
++    import wide
++    offsets=state.new_empty((8,),dtype=torch.long)
++    wide.register("history",state,offsets,state.shape[1],state.stride(1))
++    hist_update[(32,)](state,x,hist,tokens,indices,*state.stride(),x.stride(0),offsets)
++
++
++@triton.jit
++def prepare_terms(history, weight, tree, A, bias, a, b, indices, prev, terms, offsets,
++                  SR:tl.constexpr, SA:tl.constexpr, SB:tl.constexpr, scale):
++    # 256 independent 128-channel convolutions and one CTA for all gates.
++    block=tl.program_id(0)
++    j=tl.arange(0,128)
++    if block==256:
++        x=tl.load(a+(j//16)*SA+j%16).to(tl.float32)+tl.load(bias+j%16).to(tl.float32)
++        soft=tl.where(x<=20.,tl.log(1.+tl.exp(x)),x)
++        g=-tl.exp(tl.load(A+j%16).to(tl.float32))*soft
++        y=tl.load(b+(j//16)*SB+j%16).to(tl.float32)
++        tl.store(terms+j*260+256,tl.exp(g))
++        tl.store(terms+j*260+257,tl.sigmoid(y))
++        prior=tl.load(prev).to(tl.int32)-1
++        i=tl.where(j==8,prior,j)
++        ids=tl.load(indices+i,mask=(i>=0)&(i<8),other=0).to(tl.int64)
++        tl.store(offsets+j,tl.where(tl.load(indices)>0,ids*SR,0),mask=j<9)
+     else:
+-        bos, eos = i_n * T, i_n * T + T
+-        all = B * T
+-
+-    if T == 0:
+-        # no tokens to process for this sequence
+-        return
+-
+-    o_k = i_k * BK + tl.arange(0, BK)
+-    o_v = i_v * BV + tl.arange(0, BV)
+-
+-    p_q = q + bos * q_step + i_h * K + o_k
+-    p_k = k + bos * q_step + i_h * K + o_k
+-    p_v = v + bos * v_step + i_hv * V + o_v
+-
+-    p_A_log = A_log + i_hv
+-    if not IS_KDA:
+-        p_a = a + bos * HV + i_hv
+-        p_dt_bias = dt_bias + i_hv
+-    else:
+-        p_a = a + (bos * HV + i_hv) * K + o_k
+-        p_dt_bias = dt_bias + i_hv * K + o_k
+-
+-    p_b = b + bos * HV + i_hv
+-    p_o = o + ((i_k * all + bos) * HV + i_hv) * V + o_v
+-
+-    mask_k = o_k < K
+-    mask_v = o_v < V
+-    mask_h = mask_v[:, None] & mask_k[None, :]
+-
+-    b_h = tl.zeros([BV, BK], dtype=tl.float32)
+-    if USE_INITIAL_STATE:
+-        if IS_CONTINUOUS_BATCHING:
+-            if IS_SPEC_DECODING:
+-                i_t = tl.load(num_accepted_tokens + i_n).to(tl.int64) - 1
+-            else:
+-                i_t = 0
+-            # Load state index and check for invalid entries
+-            state_idx = tl.load(ssm_state_indices + i_n * stride_indices_seq + i_t).to(
+-                tl.int64
+-            )
+-            # Skip if state index is invalid (NULL_BLOCK_ID=0)
+-            if state_idx <= 0:
+-                return
+-            p_h0 = h0 + state_idx * stride_init_state_token
+-        else:
+-            p_h0 = h0 + bos * HV * V * K
+-        p_h0 = p_h0 + i_hv * V * K + o_v[:, None] * K + o_k[None, :]
+-        b_h += tl.load(p_h0, mask=mask_h, other=0).to(tl.float32)
+-
+-    for i_t in range(0, T):
+-        if branch is not None:
+-            # Earlier siblings have already written the state of our parent.
+-            parent = tl.load(branch+i_t*16+8)
+-            if (i_t>0) & (parent != i_t-1):
+-                tl.debug_barrier()
+-                previous = tl.load(ssm_state_indices+i_n*stride_indices_seq+parent).to(tl.int64)
+-                saved = ht + previous*stride_final_state_token + i_hv*V*K + o_v[:,None]*K + o_k[None,:]
+-                b_h = tl.load(saved,mask=mask_h,other=0.,volatile=True).to(tl.float32)
+-        row=branch+i_t*16
++        t=block//32
++        tile=block%32
++        row=tree+t*16
+         t0=tl.load(row+10)
+         t1=tl.load(row+11)
+         t2=tl.load(row+12)
+-        b_q=conv_elem(history,weight,i_h*K+o_k,t0,t1,t2,i_t)
+-        b_k=conv_elem(history,weight,1024+i_h*K+o_k,t0,t1,t2,i_t)
+-        b_v=conv_elem(history,weight,2048+i_hv*V+o_v,t0,t1,t2,i_t)
+-        b_b = tl.load(p_b).to(tl.float32)
++        val=conv_elem(history,weight,tile*128+j,t0,t1,t2,t)
++        if tile<16:
++            val=val*tl.rsqrt(tl.sum(val*val)+1e-6)
++            if tile<8:
++                val=val*scale
++            # One K/Q pair shared by two adjacent V heads.
++            slot=(tile%8)*2+tl.where(tile<8,1,0)
++            tl.store(terms+(t*16+slot)*260+j,val)
++        else:
++            tl.store(terms+(t*16+tile-16)*260+128+j,val)
+ 
+-        # If the model is loaded in fp16, without the .float() here, A might be -inf
+-        x = tl.load(p_a).to(tl.float32) + tl.load(p_dt_bias).to(tl.float32)
+-        softplus_x = tl.where(
+-            beta * x <= threshold, (1 / beta) * tl.log(1 + tl.exp(beta * x)), x
+-        )
+-        b_g = -tl.exp(tl.load(p_A_log).to(tl.float32)) * softplus_x
+-
+-        # compute beta_output = sigmoid(b)
+-        b_beta = tl.sigmoid(b_b.to(tl.float32))
+-
+-        if USE_QK_L2NORM_IN_KERNEL:
+-            b_q = b_q * (tl.rsqrt(tl.sum(b_q * b_q) + 1e-6))
+-            b_k = b_k * (tl.rsqrt(tl.sum(b_k * b_k) + 1e-6))
+-        b_q = b_q * scale
+-        # [BV, BK]
+-        if not IS_KDA:
+-            b_h *= tl.exp(b_g)
+-        else:
+-            b_h *= tl.exp(b_g[None, :])
+-        # [BV]
+-        b_v -= tl.sum(b_h * b_k[None, :], 1)
+-        b_v *= b_beta
+-        # [BV, BK]
+-        b_h += b_v[:, None] * b_k[None, :]
+-        # [BV]
+-        b_o = tl.sum(b_h * b_q[None, :], 1)
+-        tl.store(p_o, b_o.to(p_o.dtype.element_ty), mask=mask_v)
+-
+-        # keep the states for multi-query tokens
+-        if INPLACE_FINAL_STATE:
+-            # Load state index and check for invalid entries
+-            final_state_idx = tl.load(
+-                ssm_state_indices + i_n * stride_indices_seq + i_t
+-            ).to(tl.int64)
+-            # Only store if state index is valid (not NULL_BLOCK_ID=0)
+-            if final_state_idx > 0:
+-                p_ht = ht + final_state_idx * stride_final_state_token
+-                p_ht = p_ht + i_hv * V * K + o_v[:, None] * K + o_k[None, :]
+-                tl.store(p_ht, b_h.to(p_ht.dtype.element_ty), mask=mask_h)
+-        else:
+-            p_ht = ht + (bos + i_t) * stride_final_state_token
+-            p_ht = p_ht + i_hv * V * K + o_v[:, None] * K + o_k[None, :]
+-            tl.store(p_ht, b_h.to(p_ht.dtype.element_ty), mask=mask_h)
+-
+-        # Update pointers for next timestep
+-        p_q += q_step
+-        p_k += q_step
+-        p_o += HV * V
+-        p_v += v_step
+-        p_b += HV
+-        p_a += HV
+-
++rows,threads=2,256
+ 
+ def fused_sigmoid_gating_delta_rule_update(
+@@ -253,115 +116,26 @@
+     is_kda: bool = False,
+ ):
+-    """
+-    Fused triton implementation of sigmoid gating delta rule update.
+-    This function uses a single fused kernel that combines both sigmoid gating
+-    computation and the recurrent delta rule update for better performance.
+-    """
+-    B, T, H, K, V = *k.shape, v.shape[-1]
+-    HV = v.shape[2]
+-    N = B if cu_seqlens is None else len(cu_seqlens) - 1
+-    BK, BV = triton.next_power_of_2(K), min(triton.next_power_of_2(V), 32)
+-    NK, NV = triton.cdiv(K, BK), triton.cdiv(V, BV)
+-    assert NK == 1, "NK > 1 is not supported yet"
+-    num_stages = 3
+-    num_warps = 4
+-    if (
+-        os.environ.get("VLLM_QWEN4_SM75_TUNING") == "1"
+-        and current_platform.get_device_capability() == (7, 5)
+-        and (B, T, N, H, HV, K, V) == (1, 8, 1, 4, 8, 128, 128)
+-        and initial_state is not None
+-        and initial_state.dtype == torch.float32
+-        and q.dtype == torch.float16
+-        and cu_seqlens is not None
+-        and ssm_state_indices is not None
+-        and num_accepted_tokens is not None
+-        and use_qk_l2norm_in_kernel
+-        and inplace_final_state
+-        and not is_kda
+-    ):
+-        BV, NV = 16, 8
+-        num_stages = 1
+-        logger.info_once("SM75 GDN decode uses 16 state columns for 8 tokens.")
++    """K7 / single-request tree path only. Other shapes use vLLM upstream."""
++    import wide
++    assert q.shape==k.shape==(1,8,8,128) and v.shape==(1,8,16,128)
++    assert q.dtype==history.dtype==torch.float16 and history.is_contiguous()
++    assert history.numel()==11*4096 and weight.is_contiguous() and weight.numel()==4096*4
++    assert a.shape==b.shape==(8,16) and a.stride(1)==b.stride(1)==1
++    assert dt_bias.is_contiguous() and A_log.is_contiguous() and dt_bias.numel()==A_log.numel()==16
++    assert use_qk_l2norm_in_kernel and inplace_final_state and not is_kda
++    assert beta==1.0 and threshold==20. and wide.active(8)
++    assert ssm_state_indices.shape[0]==1 and ssm_state_indices.numel()>=8 and ssm_state_indices.stride(-1)==1
++    assert num_accepted_tokens.numel()>=1 and initial_state.stride(0)%4==0
++    assert initial_state.data_ptr()%16==0 and initial_state.stride(0)>=262144
++    terms=wide.recurrent(initial_state,ssm_state_indices)
++    out=q.new_empty(v.shape)
++    prepare_terms[(257,)](history,weight,wide.prepared_tree,A_log,dt_bias,a,b,
++        ssm_state_indices,num_accepted_tokens,terms,terms[-18:].view(torch.int64),
++        initial_state.stride(0),a.stride(0),b.stride(0),128**-0.5 if scale is None else scale,
++        num_warps=4,num_stages=1)
++    wide.check(wide.deltalib.verify_rows(initial_state.data_ptr(),wide.prepared_tree.data_ptr(),
++                  terms.data_ptr(),out.data_ptr(),rows,threads,wide.stream()))
++    return out,initial_state
+ 
+-
+-    if cu_seqlens is not None and q.shape[0] != 1:
+-        raise ValueError(
+-            f"The batch size is expected to be 1 rather than {q.shape[0]}"
+-            f" when using `cu_seqlens`. Please flatten variable-length"
+-            f" inputs before processing."
+-        )
+-    if scale is None:
+-        scale = k.shape[-1] ** -0.5
+-    else:
+-        assert scale > 0, "scale must be positive"
+-
+-    o = q.new_empty(NK, *v.shape)
+-    if inplace_final_state:
+-        final_state = initial_state
+-    else:
+-        final_state = q.new_empty(T, HV, V, K, dtype=initial_state.dtype)
+-
+-    stride_init_state_token = initial_state.stride(0)
+-    stride_final_state_token = final_state.stride(0)
+-
+-    if ssm_state_indices is None:
+-        stride_indices_seq, stride_indices_tok = 1, 1
+-    elif ssm_state_indices.ndim == 1:
+-        stride_indices_seq, stride_indices_tok = ssm_state_indices.stride(0), 1
+-    else:
+-        stride_indices_seq, stride_indices_tok = ssm_state_indices.stride()
+-
+-    import wide
+-    branch = None
+-    if wide.active(T) and num_accepted_tokens is not None:
+-        assert B==1 and N==1 and inplace_final_state
+-        wide.recurrent(initial_state,ssm_state_indices)
+-        branch=wide.prepared_tree
+-    assert branch is not None and (B,T,N,H,HV,K,V)==(1,8,1,8,16,128,128)
+-    BV,num_warps,num_stages=plan
+-    NV=128//BV
+-    grid = (NK, NV, N * HV)
+-    fused_sigmoid_gating_delta_rule_update_kernel[grid](
+-        A_log=A_log,
+-        a=a.contiguous(),
+-        b=b.contiguous(),
+-        dt_bias=dt_bias,
+-        beta=beta,
+-        threshold=threshold,
+-        q=q,
+-        k=k,
+-        v=v,
+-        o=o,
+-        h0=initial_state,
+-        ht=final_state,
+-        cu_seqlens=cu_seqlens,
+-        ssm_state_indices=ssm_state_indices,
+-        num_accepted_tokens=num_accepted_tokens,
+-        branch=branch,history=history,weight=weight,
+-        scale=scale,
+-        N=N,
+-        T=T,
+-        B=B,
+-        H=H,
+-        HV=HV,
+-        K=K,
+-        V=V,
+-        BK=BK,
+-        BV=BV,
+-        q_step=q.stride(1), v_step=v.stride(1),
+-        stride_init_state_token=stride_init_state_token,
+-        stride_final_state_token=stride_final_state_token,
+-        stride_indices_seq=stride_indices_seq,
+-        stride_indices_tok=stride_indices_tok,
+-        INPLACE_FINAL_STATE=inplace_final_state,
+-        USE_QK_L2NORM_IN_KERNEL=use_qk_l2norm_in_kernel,
+-        IS_KDA=is_kda,
+-        num_warps=num_warps,
+-        num_stages=num_stages,
+-    )
+-    o = o.squeeze(0)
+-    return o, final_state
+-
+-plan=(16,4,1)
+ @triton.jit
+ def prepare(src,dst):
+--- a/wide.py
++++ b/wide.py
+@@ -23,4 +23,9 @@
+     tree[:,:8]=steps
+     path=steps.int()
++    global deltalib
++    deltalib=ct.CDLL(str(Path(__file__).resolve().with_name('libdelta.so')))
++    deltalib.finish_delta.argtypes=[ct.c_void_p,ct.c_int,ct.c_void_p,ct.c_void_p,ct.c_void_p]
++    deltalib.verify_rows.argtypes=[ct.c_void_p]*4+[ct.c_int,ct.c_int,ct.c_void_p]
++    print("GDN CUDA SM75 loaded",deltalib._name,flush=True)
+     global prepared_tree
+     prepared_tree=torch.empty_like(tree)
+@@ -61,5 +66,5 @@
+     if not torch.cuda.is_current_stream_capturing():
+         return
+-    assert offsets.numel()==8 and offsets.dtype==torch.long
++    assert offsets.numel()==(9 if kind=='ssm' else 8) and offsets.dtype==torch.long
+     mode=1 if kind=='ssm' else (2 if src is not None else 0)
+     src=dest if src is None else src
+@@ -77,5 +82,10 @@
+ def recurrent(state,indices):
+     assert state.dtype==torch.float32 and state[0].is_contiguous()
+-    register('ssm',state,indices[0,:8].long()*state.stride(0),state[0].numel())
++    assert state[0].numel()==16*128*128
++    # Tail stores eight output page offsets plus the pre-window input.
++    # Populated on the device on every graph replay, never from host state.
++    terms=state.new_empty(8*16*260+18)
++    register('ssm',state,terms[-18:].view(torch.int64),state[0].numel(),src=terms)
++    return terms
+ 
+ def history(state,indices,start):
+@@ -122,4 +132,8 @@
+         prepare_tables()
+     for group,cols in tables:
++        if cols==16*128*128:
++            assert len(group)==30
++            check(deltalib.finish_delta(group.data_ptr(),len(group),path.data_ptr(),count.data_ptr(),stream()))
++            continue
+         check(library.commit_tree(group.data_ptr(),len(group),cols,path.data_ptr(),count.data_ptr(),stream()))
+ 
+--- a/.build/site/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
++++ b/.build/site/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
+@@ -2077,7 +2077,6 @@
+                     self._lab_seen=True
+                     print('FUSED_K7_ACTIVE',conv_state.stride(),conv_weights.stride(),flush=True)
+-                wide.history(conv_state,spec_state_indices_tensor[:,0],2)
+                 fused_history=mixed_qkv_spec.new_empty((11,4096))
+-                gdn_conv.hist_update[(32,)](conv_state,mixed_qkv_spec,fused_history,num_accepted_tokens,spec_state_indices_tensor,*conv_state.stride(),mixed_qkv_spec.stride(0))
++                gdn_conv.update_history(conv_state,mixed_qkv_spec,fused_history,num_accepted_tokens,spec_state_indices_tensor)
+             else:
+                 mixed_qkv_spec = causal_conv1d_update(
+@@ -2201,5 +2200,6 @@
+             # .contiguous() launches become no-ops (pure lossless copy).
+             if (
+-                sm75_fused_fragments_enabled()
++                fused_history is None  # K7 preparation accepts strided gate inputs.
++                and sm75_fused_fragments_enabled()
+                 and not (a_spec.is_contiguous() and b_spec.is_contiguous())
+                 and a_spec.dim() == 2
+--- /dev/null
++++ b/delta.cu
+@@ -0,0 +1,109 @@
++// K7, TP2, SM75. One warp owns 1 or 2 rows of the 128x128 FP32 state.
++// No block or grid synchronization within the recurrent pass.
++#include <cuda_runtime.h>
++#include <cuda_fp16.h>
++#include <stdint.h>
++struct State {int64_t src,dst,offsets,cols,stride,bytes,mode;};
++constexpr int W=260, H=16, T=8;
++__device__ __forceinline__ float4 mul(float4 a,float s){
++    return make_float4(__fmul_rn(a.x,s),__fmul_rn(a.y,s),__fmul_rn(a.z,s),__fmul_rn(a.w,s));
++}
++__device__ __forceinline__ float4 update(float4 h,float4 k,float d){
++    return make_float4(__fmaf_rn(k.x,d,h.x),__fmaf_rn(k.y,d,h.y),
++                       __fmaf_rn(k.z,d,h.z),__fmaf_rn(k.w,d,h.w));
++}
++// Keep the two pair reductions and five butterfly steps from the
++// sm_75 Triton reference. Even one changed FMA perturbs the next row.
++__device__ __forceinline__ float dot(float4 a,float4 b){
++    float x=__fmaf_rn(a.x,b.x,__fmul_rn(a.y,b.y));
++    float z=__fmaf_rn(a.z,b.z,__fmul_rn(a.w,b.w));
++    float f=__fadd_rn(x,z);
++    #pragma unroll
++    for(int s=16;s;s>>=1) f=__fadd_rn(f,__shfl_xor_sync(0xffffffff,f,s));
++    return f;
++}
++template<int R>
++__global__ void verifyRows(const float* __restrict__ bank, const int* __restrict__ tree,
++                          float* __restrict__ terms, half* __restrict__ out){
++    const int tid=blockIdx.x*blockDim.x+threadIdx.x;
++    const int row=(tid>>5)*R, head=row>>7, v=row&127, lane=tid&31;
++    const int64_t src=((const int64_t*)(terms+T*H*W))[8];
++    if(src<=0)return;
++    const float4 *b=(const float4*)(bank+src)+row*32+lane;
++    float4 h[R], saved[6][R];
++    #pragma unroll
++    for(int r=0;r<R;r++) h[r]=b[r*32];
++    #pragma unroll
++    for(int i=0;i<T;i++){
++        float* entry=terms+(i*H+head)*W;
++        const float* sharedK=entry-(head&1)*W;
++        const float4 key=((const float4*)sharedK)[lane];
++        const float4 q=((const float4*)(sharedK+W))[lane];
++        const float decay=entry[256], beta=entry[257];
++        const int parent=tree[16*i+8];
++        // Last child of node 6 is necessarily consecutive. Accesses to
++        // saved[] use compile-time indices to keep snapshots in registers.
++        #pragma unroll
++        for(int p=0;p<i-1;p++){
++            if(parent==p){
++                #pragma unroll
++                for(int r=0;r<R;r++) h[r]=saved[p][r];
++            }
++        }
++        float d[R],o[R];
++        #pragma unroll
++        for(int r=0;r<R;r++){
++            const float value=entry[128+v+r];
++            h[r]=mul(h[r],decay);
++            d[r]=__fmul_rn(__fsub_rn(value,dot(h[r],key)),beta);
++            h[r]=update(h[r],key,d[r]);
++            o[r]=dot(h[r],q);
++            if(i<6) saved[i][r]=h[r];
++        }
++        // Every input V belongs to just one warp. Its slot becomes delta.
++        __syncwarp();
++        if(lane==0){
++            #pragma unroll
++            for(int r=0;r<R;r++){
++                entry[128+v+r]=d[r];
++                out[i*2048+row+r]=__float2half_rn(o[r]);
++            }
++        }
++    }
++}
++extern "C" int verify_rows(const float* bank,const int* tree,float* terms,half* out,
++                            int rows,int threads,cudaStream_t st){
++    if(threads!=64 && threads!=128 && threads!=256)return cudaErrorInvalidConfiguration;
++    if(rows==1) verifyRows<1><<<65536/threads,threads,0,st>>>(bank,tree,terms,out);
++    else if(rows==2) verifyRows<2><<<32768/threads,threads,0,st>>>(bank,tree,terms,out);
++    else return cudaErrorInvalidConfiguration;
++    return (int)cudaGetLastError();
++}
++// One launch for all 30 layers, including root-only acceptance. State
++// pages are disjoint by layer. Every quad has one owner even if src==dst.
++__global__ void finishDelta(const State* states,const int* path,const int* count){
++    int n=*count;
++    if(n<1 || n>T)return;
++    State s=states[blockIdx.y];
++    const int64_t* indices=(const int64_t*)s.offsets;
++    const int64_t src=indices[8],dst=indices[n-1];
++    if(src<=0 || dst<=0)return;
++    int quad=blockIdx.x*blockDim.x+threadIdx.x;
++    int h=quad>>12, v=(quad>>5)&127, k=(quad&31)*4;
++    float *bank=(float*)s.dst;
++    float4 b=((const float4*)(bank+src))[quad];
++    const float *terms=(const float*)s.src;
++    #pragma unroll 1
++    for(int j=0;j<n;++j){
++        int node=path[j];
++        if((unsigned)node>=T)return;
++        const float *x=terms+(node*H+h)*W;
++        float4 key=*(const float4*)(x-(h&1)*W+k);
++        b=update(mul(b,x[256]),key,x[128+v]);
++    }
++    ((float4*)(bank+dst))[quad]=b;
++}
++extern "C" int finish_delta(const State* states,int rows,const int*path,const int*count,cudaStream_t st){
++    finishDelta<<<dim3(256,rows),256,0,st>>>(states,path,count);
++    return (int)cudaGetLastError();
++}
+--- /dev/null
++++ b/build_gdn.sh
+@@ -0,0 +1,5 @@
++#!/usr/bin/env bash
++set -eu
++cd "$(dirname "$0")"
++nvcc --cudart=shared -O3 -std=c++17 -arch=sm_75 -Xcompiler -fPIC --shared -Xptxas=-v delta.cu -o libdelta.tmp.so
++mv libdelta.tmp.so libdelta.so
+--- /dev/null
++++ b/test_gdn.py
+@@ -0,0 +1,75 @@
++"""Compare reference D vs candidate on both ranks. Do not mix with live inference."""
++import sys,torch,random,importlib.util,os
++from pathlib import Path
++import wide,gdn_conv as alt
++root=Path(__file__).resolve().parent
++def mod(name,file):
++    spec=importlib.util.spec_from_file_location(name,file)
++    m=importlib.util.module_from_spec(spec)
++    sys.modules[name]=m;spec.loader.exec_module(m);return m
++ref=mod('d_gdn',Path(os.getenv("GDN_D",root/'reference'))/'gdn_conv.py')
++wide.active=lambda t:True
++wide.enabled=True
++def ids(v):return torch.tensor(v,dtype=torch.int32,device='cuda')
++def half(*shape):return torch.randn(shape,device='cuda',dtype=torch.float16)
++def tree(ptr):
++    tr=torch.zeros((8,16),dtype=torch.int32)
++    paths=[]
++    for u in range(8):
++        chain=[u]
++        while chain[0]:chain.insert(0,ptr[chain[0]])
++        paths.append(chain)
++        tr[u,8]=ptr[u];tr[u,9]=len(chain)-1;tr[u,:len(chain)]=torch.tensor(chain)
++    wide.tree.copy_(tr)
++    return paths
++def inputs(order,n):
++    x=half(8,4112)[:,:4096];q,k,v=[i.view(1,8,-1,128) for i in x.split([1024,1024,2048],dim=1)]
++    return dict(q=q,k=k,v=v,A_log=half(16).float(),a=half(8,32)[:,:16],b=half(8,32)[:,16:],dt_bias=half(16),
++                cu_seqlens=ids([0,8]),ssm_state_indices=order,num_accepted_tokens=n,use_qk_l2norm_in_kernel=True,
++                history=half(11,4096),weight=half(4096,4))
++def same(a,b,*tag):
++    typ=torch.int32 if a.dtype==torch.float else torch.int16
++    assert torch.equal(a.view(typ),b.view(typ)),(tag,int((a!=b).sum()),float((a-b).abs().max()))
++def test(gpu):
++    torch.cuda.set_device(gpu);torch.manual_seed(512+gpu);random.seed(4096+gpu)
++    wide.tree=None;wide.init()
++    original=wide.recurrent
++    terms=torch.empty(8*16*260+18,device='cuda')
++    wide.recurrent=lambda *args:terms
++    stride=262144+4096
++    def empty():return torch.empty_strided((9,16,128,128),(stride,16384,128,1),device='cuda')
++    s0,s1,tmp=empty(),empty(),empty()
++    desc=torch.tensor([[terms.data_ptr(),tmp.data_ptr(),terms[-18:].data_ptr(),262144,1,4,1]],device='cuda',dtype=torch.int64)
++    alln=alias=0
++    for h in range(64):
++        if h<32:
++            order=ids(random.sample(range(1,9),8)).view(1,8)
++            prev=1+h%8
++            s0.normal_(std=.05);s1.copy_(s0)
++        ptr=[-1]+[(i-1 if h%4==0 else 0 if h%4==1 else random.randrange(i)) for i in range(1,8)]
++        if h%8==6:ptr=[-1,0,1,2,3,4,0,5]
++        paths=tree(ptr)
++        alt.prepare[(1,)](wide.tree,wide.prepared_tree,num_warps=1)
++        args=inputs(order,ids([prev]))
++        if h%3==0:args['dt_bias']=args['dt_bias'].float()
++        a,_=ref.fused_sigmoid_gating_delta_rule_update(initial_state=s0,**args)
++        alt.rows=1+(h//8)%2;alt.threads=(64,128,256)[(h//2)%3]
++        b,_=alt.fused_sigmoid_gating_delta_rule_update(initial_state=s1,**args)
++        same(a,b,h,'output')
++        selected=random.randrange(8)
++        for u,chain in enumerate(paths):
++            tmp.copy_(s1)
++            path=ids(chain);count=ids([len(chain)])
++            wide.check(wide.deltalib.finish_delta(desc.data_ptr(),1,path.data_ptr(),count.data_ptr(),wide.stream()))
++            r=s0[order[0,u]];y=tmp[order[0,len(chain)-1]]
++            same(r,y,h,chain)
++            alln+=1
++            alias+=int(prev==len(chain))
++            if u==selected:chosen=y.clone()
++        prev=len(paths[selected])
++        s1[order[0,prev-1]]=chosen
++        s0[order[0,prev-1]]=s0[order[0,selected]].clone()
++    print('GPU',gpu,torch.cuda.get_device_name(),alln,'commits',alias,'in-place, 32 chained, 0 bit mismatches')
++    wide.recurrent=original
++if __name__=='__main__':
++    for gpu in [0,1]:test(gpu)
+--- /dev/null
++++ b/replay_gdn.py
+@@ -0,0 +1,77 @@
++"""One fixed CUDA Graph per variant, changing pages, tree, previous and current count."""
++from test_gdn import *
++wd=mod('d_wide',Path(ref.__file__).with_name('wide.py'))
++def check(gpu):
++    torch.cuda.set_device(gpu);torch.manual_seed(512+gpu);random.seed(4096+gpu)
++    for w in [wd,wide]:
++        w.tree=None;w.enabled=True;w.init();w.active=lambda t:True
++    order=ids([1,4,3,7,8,2,6,5]).view(1,8)
++    prev=ids([1]);n=ids([4])
++    args=inputs(order,prev)
++    x=args['q'].as_strided((8,4096),(args['q'].stride(1),1))
++    stride=6635520
++    state=torch.empty_strided((9,16,128,128),(stride,16384,128,1),device='cuda').normal_(std=.05)
++    conv=torch.empty_strided((9,4096,10),(stride,1,4096),device='cuda',dtype=torch.float16).normal_()
++    def clone(a):return torch.empty_strided(a.size(),a.stride(),device='cuda',dtype=a.dtype).copy_(a)
++    def capture(w,m):
++        sys.modules['wide']=w
++        bank=clone(state);c=clone(conv)
++        def run():
++            w.start()
++            m.prepare[(1,)](w.tree,w.prepared_tree,num_warps=1)
++            if m is alt:m.update_history(c,x,args['history'],prev,order)
++            else:
++                w.history(c,order[:,0],2)
++                m.hist_update[(32,)](c,x,args['history'],prev,order,*c.stride(),x.stride(0))
++            return m.fused_sigmoid_gating_delta_rule_update(initial_state=bank,**args)[0]
++        run()
++        cap=torch.cuda.CUDAGraph()
++        with torch.cuda.graph(cap,stream=st):o=run()
++        c.copy_(conv);bank.copy_(state)
++        tables=[]
++        for kind in ['history','ssm']:
++            rows=[desc for (name,_),(desc,*_) in w.bindings.items() if name==kind]
++            assert len(rows)==1
++            tables.append((torch.tensor(rows,dtype=torch.long,device="cuda"),rows[0][3]))
++        def go():
++            cap.replay()
++            for group,cols in tables:
++                if cols==262144 and m is alt:
++                    w.check(w.deltalib.finish_delta(group.data_ptr(),1,w.path.data_ptr(),n.data_ptr(),w.stream()))
++                else:w.check(w.library.commit_tree(group.data_ptr(),1,cols,w.path.data_ptr(),n.data_ptr(),w.stream()))
++            return o,c,bank[order[0,n.item()-1]]
++        return go
++    st=torch.cuda.Stream();st.wait_stream(torch.cuda.current_stream())
++    with torch.cuda.stream(st):
++        d=capture(wd,ref);g=capture(wide,alt)
++        for h in range(64):
++            if h%8==0:
++                # The only legal source page after a commit is the accepted one.
++                valid=order[0,prev.item()-1].item()
++                other=[i for i in range(1,9) if i!=valid];random.shuffle(other)
++                order.copy_(ids([valid]+other).view(1,8));prev.fill_(1)
++            x.normal_();args['a'].normal_();args['b'].normal_()
++            ptr=[-1]+[(i-1 if h%2==0 else random.randrange(i)) for i in range(1,8)]
++            p=tree(ptr)[h//8 if h%2==0 else random.randrange(8)]
++            n.fill_(len(p));wide.path[:len(p)].copy_(ids(p))
++            wd.tree.copy_(wide.tree);wd.path.copy_(wide.path)
++            pairs=list(zip(d(),g()))
++            for i,(a,b) in enumerate(pairs):same(a,b,h,i)
++            prev.copy_(n)
++        # No writes are legal for a padding entry. Exercise a nontrivial
++        # branch that would otherwise read uninitialized history offsets.
++        tree([-1,0,1,1,2,2,3,3])
++        wide.path[:4].copy_(ids([0,1,3,6]));n.fill_(4)
++        for page,prior in [(0,2),(1,0),(1,9)]:
++            order[0,0]=page;prev.fill_(prior)
++            _,after,ssm=g()
++            hc=after.clone();hs=ssm.clone()
++            _,after,ssm=g()
++            same(hc,after,'padding',page,prior)
++            same(hs,ssm,'padding',page,prior)
++            md={name:items[-1] for (name,_),items in wide.bindings.items()}
++            assert torch.all(md['history']==-1) and md['ssm'][8].item()<=0
++    sys.modules['wide']=wide
++    print('GPU',gpu,'64 CUDA Graph replays, output, convolution history and accepted SSM state identical')
++if __name__=='__main__':
++    for gpu in [0,1]:check(gpu)
+--- /dev/null
++++ b/bench_gdn.py
+@@ -0,0 +1,79 @@
++"""Interleaved CUDA Graph timings incl. history, offsets, scratch, tree and replay/commit."""
++from test_gdn import *
++from statistics import median
++import csv
++D=ref
++P=Path(os.getenv("GDN_PREV",root/'previous'))
++B=mod('b_gdn',P/'gdn_conv.py') if P.is_dir() else None
++wd=mod('d_wide',Path(D.__file__).with_name('wide.py'))
++wb=mod('b_wide',P/'wide.py') if B else None
++def bench(gpu):
++    torch.cuda.set_device(gpu);torch.manual_seed(512);random.seed(4096)
++    for w in filter(None,[wd,wb,wide]):
++        w.tree=None;w.enabled=True;w.init();w.active=lambda t:True
++    order=ids([1,4,3,7,8,2,6,5]).view(1,8)
++    n=ids([4])
++    args=[inputs(order,n) for _ in range(30)]
++    for a in args:
++        for j in ('a','b'):a[j]=a[j].contiguous()
++    states=torch.randn((30,9,16,128,128),device='cuda')*.01
++    conv=half(30,9,10,4096).transpose(-1,-2)
++    configs=[('D',wd,D,1,128),('G-base',wide,alt,2,128)]+[('G%d-%d'%(r,t),wide,alt,r,t) for r in (1,2) for t in (64,128,256)]
++    if B:configs.append(('prev',wb,B,1,128))
++    def graph(w,m,r,t,packed):
++        sys.modules['wide']=w
++        m.rows,m.threads=r,t
++        def forward():
++            w.start()
++            m.prepare[(1,)](w.tree,w.prepared_tree,num_warps=1)
++            for i,a in enumerate(args):
++                x=a['q'].as_strided((8,4096),(a['q'].stride(1),1))
++                c=conv[i]
++                if packed:m.update_history(c,x,a["history"],n,order)
++                else:
++                    w.history(c,order[:,0],2)
++                    m.hist_update[(32,)](c,x,a['history'],n,order,*c.stride(),x.stride(0))
++                m.fused_sigmoid_gating_delta_rule_update(initial_state=states[i],**a)
++        forward()
++        cap=torch.cuda.CUDAGraph()
++        with torch.cuda.graph(cap,stream=stream):forward()
++        tables=[]
++        for kind in ['history','ssm']:
++            rows=[desc for (name,_),(desc,*_) in w.bindings.items() if name==kind]
++            assert len(rows)==30
++            tables.append((torch.tensor(rows,dtype=torch.long,device="cuda"),max(d[3] for d in rows)))
++        w.tables=tables
++        post=torch.cuda.CUDAGraph()
++        with torch.cuda.graph(post,stream=stream):w.commit(n)
++        return cap,post,w.bindings.copy(),tables
++    stream=torch.cuda.Stream()
++    stream.wait_stream(torch.cuda.current_stream())
++    with torch.cuda.stream(stream):
++        tree([-1,0,1,2,3,2,1,6])
++        for w in filter(None,[wd,wb]):w.tree.copy_(wide.tree)
++        caps={tag:graph(w,m,r,t,tag.startswith(("G1","G2"))) for tag,w,m,r,t in configs}
++        torch.cuda.synchronize()
++        for case,ptr,selected in [('tree',[-1,0,1,2,3,2,1,6],7),('linear',list(range(-1,7)),3)]:
++            p=tree(ptr)[selected];assert len(p)==4
++            for w in filter(None,[wd,wb,wide]):
++                w.tree.copy_(wide.tree); w.path[:4].copy_(ids(p))
++            keys=list(caps)
++            times={j:[] for j in keys}
++            for repeat in range(15):
++                random.shuffle(keys)
++                for key in keys:
++                    main,post,*_=caps[key]
++                    for _ in range(3):main.replay();post.replay()
++                    ev=[torch.cuda.Event(enable_timing=True) for i in range(2)]
++                    ev[0].record()
++                    for _ in range(12):main.replay();post.replay()
++                    ev[1].record();ev[1].synchronize()
++                    if repeat>=3:times[key].append(ev[0].elapsed_time(ev[1])/12)
++            for key,vals in times.items():
++                print(gpu,case,key,round(median(vals),4),round(min(vals),4),round(max(vals),4))
++                results.append([gpu,case,key,median(vals),*vals])
++    sys.modules['wide']=wide
++results=[]
++for gpu in [0,1]:bench(gpu)
++with open(root/'micro.csv','w') as f:
++    w=csv.writer(f);w.writerow(['gpu','case','variant','median_ms',*range(12)]);w.writerows(results)

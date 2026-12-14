@@ -1,0 +1,76 @@
+--- a/.build/site/vllm/models/qwen4_exp/nvidia/hyperconnection.py
++++ b/.build/site/vllm/models/qwen4_exp/nvidia/hyperconnection.py
+@@ -195,8 +195,15 @@
+             self.hc_count,
+         )
+ 
+-        lowrank, injection = self._down_and_inject(xn)
+-        block_input = self._up_gate_mix(lowrank, xn)
++        if getattr(self, "_hc75", False) and xn.shape == (8, 8192) and torch.cuda.is_current_stream_capturing():
++            import hcfast
++            block_input, injection = hcfast.run(self, xn)
++        elif getattr(self, "_hc75", False) and __import__("hcfast").packed:
++            import hcfast
++            block_input, injection = hcfast.eager(self, xn)
++        else:
++            lowrank, injection = self._down_and_inject(xn)
++            block_input = self._up_gate_mix(lowrank, xn)
+ 
+         return hidden_states, block_input, injection
+ 
+@@ -222,8 +229,15 @@
+             self.hc_count,
+         )
+ 
+-        lowrank, injection = self._down_and_inject(xn)
+-        block_input = self._up_gate_mix(lowrank, xn)
++        if getattr(self, "_hc75", False) and xn.shape == (8, 8192) and torch.cuda.is_current_stream_capturing():
++            import hcfast
++            block_input, injection = hcfast.run(self, xn)
++        elif getattr(self, "_hc75", False) and __import__("hcfast").packed:
++            import hcfast
++            block_input, injection = hcfast.eager(self, xn)
++        else:
++            lowrank, injection = self._down_and_inject(xn)
++            block_input = self._up_gate_mix(lowrank, xn)
+ 
+         return hidden_states, block_input, injection
+ 
+--- a/rev2/k7_routes.py
++++ b/rev2/k7_routes.py
+@@ -22,6 +22,8 @@
+    l=int(m[1]); BANKS.setdefault(l,{})[m[2]]=p
+    if m[2]=='w13_weight':MAP[p.data_ptr()]=l
+  assert len(MAP)==len(BANKS)==40
++ import hcfast
++ hcfast.install(model)
+  current=torch.full((40,8,8),-1,dtype=torch.int32,device='cuda')
+ 
+  if CFG.get('HYBRID_EMBED')=='1':
+@@ -116,6 +118,8 @@
+         borrow.slice.copy_(borrow.back, non_blocking=True)
+         pool.prefill.pop(borrow.index)
+         borrow.active = False
++    import hcfast
++    hcfast.layout(False)
+     pool.hot.live = False
+     pool.ready = False
+     if rank == 0:
+@@ -148,6 +152,8 @@
+         collector.start(request)
+     COUNT = (remaining + CHUNK - 1) // CHUNK
+     tag = True
++    import hcfast
++    hcfast.layout(False)
+     wide.new_request(request)
+     prefill75.calls = 0
+     prefill75.tests.clear()
+@@ -175,6 +181,8 @@
+             # chunks also depends on the multimodal scheduler.
+             pool.hot.chunks = borrow.calls
+             pool.hot.end()
++            import hcfast
++            hcfast.layout(True)
+             pool.seed()
+             borrow.blocks = borrow.calls
+             borrow.calls -= 1

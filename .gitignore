@@ -14,3 +14,4 @@ __pycache__/
 # Packed donor weights must stay local even when a custom output path is used.
 pack30-0
 pack30-1
+mixed75/.build-h/

@@ -1,4 +1,4 @@
-"""Start the opt-in SM75 D profile on loopback. Paths are explicit."""
+"""Start the opt-in SM75 D or H profile on loopback. Paths are explicit."""
 import argparse, json, os, sys, tempfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -44,7 +44,12 @@ def main():
     cmd.extend(['--enable-auto-tool-choice','--tool-call-parser','qwen4',
                 '--enable-force-include-usage','--reasoning-effort-map',
                 '{"minimal":"low","medium":"high","max":"xhigh"}'])
-    print('SM75 D, TP2, K7, 3072 NVFP4, separate SiLU, max_model_len',length,flush=True)
+    version = 'H' if (root/'hcfast.py').is_file() else 'D'
+    if version == 'H':
+        for name in ('hc75.so', 'libdelta.so'):
+            if not (root/name).is_file():
+                raise FileNotFoundError(root/name)
+    print(f'SM75 {version}, TP2, K7, 3072 NVFP4, separate SiLU, max_model_len',length,flush=True)
     if args.check:return
     os.chdir(root/'rev2')
     os.execvpe(cmd[0],cmd,env)

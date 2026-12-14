@@ -20,7 +20,13 @@
 
 [Все 15 замеров, условия и ограничения](ampere/NVLINK.md) · [Скачать CSV](ampere/nvlink.csv) · [Как устроены T, R и TR](ampere/TREE.md)
 
-## Новая сборка D для двух RTX 2080 Ti 22 ГиБ
+## RTX 2080 Ti 22 ГиБ × 2 · сборка H
+
+[Сборка H из D](mixed75/h/README.md) · [Результаты и точность](mixed75/h/RESULTS.md) · [Профиль CUDA](mixed75/h/PROFILE.md)
+
+H включает ядра Gated DeltaNet из G и оптимизированные HyperConnection на SM75. В серии с изображением на 128К, 256К и 512К среднее время окна составило 18,78, 18,86 и 19,62 мс. Изменение времени окна относительно G от −1,85% до −2,70%. При общей истории все проверенные выходы HC и логиты совпали побитово. Независимые холодные запуски дают разные ответы.
+
+### Базовая сборка D
 
 [История сборок SM75 за 4–14 декабря](experiments/history/README.md) · [113 строк измерений за 13 серий в CSV](experiments/history/history.csv) · [Интерактивная таблица для скачивания](https://raw.githubusercontent.com/qwerty12ss/Turimper-Nvlinkler/main/experiments/history/history.html)
 
@@ -32,6 +38,7 @@
 
 | Пара с NVLink | Вход | Сборка | Запуск |
 |---|---|---|---|
+| [RTX 2080 Ti × 2, SM75 H](mixed75/h/README.md) | 128K, 256K, 512K | `bash mixed75/h/build.sh mixed75/.build mixed75/.build-h` после D | [G → H](mixed75/h/RESULTS.md) |
 | [RTX 2080 Ti × 2, SM75 D](mixed75/README.md) | 128K, 256K, 512K | `python3 mixed75/build.py` после базовой сборки | [Модель и тест](mixed75/README.md) |
 | RTX 2080 Ti 22 ГиБ × 2, SM75 | 256K, 512K | `./container.sh build` | `./container.sh run --context 256` |
 | [RTX 3090 24 ГиБ × 2, SM86](ampere/README.md) | 128K, 256K, 512K | `./container.sh build-sm86` | `./container.sh run-sm86 --context 256` |
