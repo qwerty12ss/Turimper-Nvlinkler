@@ -1,0 +1,3 @@
+arm,tag,prompt,finish,generated,accepted,offered,valid_speed,decode_tps
+H,256_scene,262144,stop,4290,2573.0,12026.0,True,139.9345964449792
+H8,256_scene,262144,cycle,1465,1061.0,2821.0,False,

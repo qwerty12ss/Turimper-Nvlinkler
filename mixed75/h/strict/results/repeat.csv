@@ -1,0 +1,12 @@
+run_a,run_b,prompt,task,completion_a,completion_b,common,same_tokens,same_text,same_steps,equal_last64,logits_different,KL_first
+base1,base2,131072,guide,3717,2576,0,0,0,0,0,248079,0.31628245560510754
+no1,no2,131072,guide,3054,4418,0,0,0,0,0,248147,1.702145024145399
+fixed1,fixed2,131072,guide,3300,3300,3300,1,1,1,1,0,0.0
+nv1,nv2,131072,guide,1672,1989,0,0,0,0,0,248081,0.5726659808809912
+plain1,plain2,131072,guide,2671,1504,0,0,0,0,0,248159,1.293985200995343
+cold1,cold2,131072,guide,3300,3300,3300,1,1,1,1,0,0.0
+stable-guide256a,stable-guide256b,262144,guide,5447,5447,5447,1,1,1,1,0,0.0
+stable-guide512a,stable-guide512b,524288,guide,3566,3566,3566,1,1,1,1,0,0.0
+fixed1,cold1,131072,guide,3300,3300,3300,1,1,1,1,0,0.0
+cold2,stable-repeat1,131072,guide,3300,3300,3300,1,1,1,1,0,0.0
+fixed1,stable-repeat1,131072,guide,3300,3300,3300,1,1,1,1,0,0.0

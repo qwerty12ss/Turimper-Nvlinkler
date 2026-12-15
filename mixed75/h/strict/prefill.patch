@@ -1,0 +1,71 @@
+--- a/.build/site/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py
++++ b/.build/site/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py
+@@ -920,6 +920,9 @@
+             cache_slot=cache_layer if direct else None,
+             filter_map=helper.filter if helper else None,
+         )
++        if k7_routes.pool is not None and k7_routes.pool.hot.live:
++            from repeat75 import no_stream_k
++            moe_kwargs1["tuning_config"] = no_stream_k(moe_kwargs1["tuning_config"])
+         if cache_layer is not None and not direct:
+             k7_routes.pool.align(cache_layer, moe_kwargs1, moe_kwargs2)
+
+--- a/.build/site/vllm/model_executor/layers/fused_moe/experts/marlin_moe.py
++++ b/.build/site/vllm/model_executor/layers/fused_moe/experts/marlin_moe.py
+@@ -222,6 +222,7 @@
+     output: torch.Tensor | None = None,
+     activation_config: ApplyMoEActivationConfig | None = None,
+     mul_topk_weights_in_gemm2: bool = True,
++    stable_rows: bool = False,
+ ) -> torch.Tensor:
+     """This function computes a Mixture of Experts (MoE) layer using two sets of
+     weights, w1 and w2, and top-k gating mechanism.
+@@ -318,6 +319,11 @@
+         ignore_invalid_experts=True,
+     )
+
++    if stable_rows:
++        from repeat75 import sort_routes
++        sort_routes(sorted_token_ids, expert_ids, num_tokens_post_padded,
++                    block_size_m, topk_ids.numel())
++
+     assert activation is not None
+     moe_output = _fused_marlin_moe(
+         hidden_states=hidden_states,
+--- a/.build/site/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
++++ b/.build/site/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+@@ -860,6 +860,12 @@
+             topk_workspace,
+         )
+
++        # Fix both order and ties on the logical prefill shard before TP all-gather.
++        if page_table.shape[0] == 1:
++            import k7_routes
++            if k7_routes.tag is not None and k7_routes.pool.hot.live:
++                from repeat75 import stable_qsa
++                stable_qsa(logits, visible_blocks[query_slice], block_indices[query_slice])
+         if os.getenv("HYBRID_SORT")=="canonical" and page_table.shape[0]==1:
+             assert max_seq_len<1048576
+             import canonical
+--- a/mixed.py
++++ b/mixed.py
+@@ -31,7 +31,7 @@
+  weights,m,backup=bank[l]
+  assert ids.dtype==torch.int32 and prob.dtype==torch.float32 and ids.is_contiguous() and prob.is_contiguous()
+  # The result must be computed before Humming reuses the input workspace.
+- z=radix.invoke(weights,x,ids,prob,m) if weights and not defer else None
++ z=radix.invoke(weights,x,ids,prob,m,stable_rows=live) if weights and not defer else None
+  aid=torch.empty_like(ids);aw=torch.empty_like(prob)
+  check(lib.split(ids.data_ptr(),prob.data_ptr(),m.data_ptr(),aid.data_ptr(),aw.data_ptr(),ids.numel(),stats[int(not live),l].data_ptr(),backup,stream()))
+  return aid,aw,z
+--- a/launch.py
++++ b/launch.py
+@@ -63,7 +63,7 @@
+         "--kernel-config.enable_jit_warmup=false",
+         "--engram-config", '{"cpu_offload":true,"disk_offload":false}',
+         "--no-enable-extensible-kv-cache", "--quantization", "fp8", "--kv-cache-dtype", "fp8",
+-        "--mamba-cache-mode", "align", "--enable-prefix-caching", "--mm-processor-cache-gb", "0",
++        "--mamba-cache-mode", "align", "--no-enable-prefix-caching", "--mm-processor-cache-gb", "0",
+         "--enable-prompt-tokens-details", "--reasoning-parser", "qwen4",
+         "--limit-mm-per-prompt", '{"image":1,"video":0,"audio":0}',
+         "--mm-processor-kwargs", '{"size":{"shortest_edge":65536,"longest_edge":1048576}}',

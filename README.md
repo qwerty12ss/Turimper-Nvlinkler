@@ -20,7 +20,15 @@
 
 [Все 15 замеров, условия и ограничения](ampere/NVLINK.md) · [Скачать CSV](ampere/nvlink.csv) · [Как устроены T, R и TR](ampere/TREE.md)
 
-## RTX 2080 Ti 22 ГиБ × 2 · сборка H
+## RTX 2080 Ti 22 ГиБ × 2 · H-strict
+
+**Основной профиль SM75 с 15 декабря 2026 года.** [Сборка и запуск H-strict](mixed75/h/strict/README.md) · [Повторяемость и сравнение с чистой FP8](mixed75/h/strict/RESULTS.md) · [Данные](mixed75/h/strict/results/)
+
+На повторных холодных запросах с изображением совпали все выходные токены аудиогида на 128K, 256K и 512K. Исправлены W13, порядок строк Marlin и отбор блоков QSA. Переиспользование префикса между запросами отключено. При длинной истории это увеличивает время до первого токена.
+
+На 23 парах завершённых заданий смешанная H-strict дала 202,2 ток/с декода, чистая FP8 H8 дала 187,5 ток/с. На одинаковых историях и 15 512 реальных границах окон K7 принятие составило 29,47% и 29,39%. Разница в скорости между форматами не является оценкой ускорения от патча повторяемости.
+
+### Предыдущая сборка H
 
 [Сборка H из D](mixed75/h/README.md) · [Результаты и точность](mixed75/h/RESULTS.md) · [Профиль CUDA](mixed75/h/PROFILE.md)
 
@@ -38,6 +46,7 @@ H включает ядра Gated DeltaNet из G и оптимизирован�
 
 | Пара с NVLink | Вход | Сборка | Запуск |
 |---|---|---|---|
+| [RTX 2080 Ti × 2, SM75 H-strict](mixed75/h/strict/README.md) | 128K, 256K, 512K | `bash mixed75/h/strict/build.sh mixed75/.build-h mixed75/.build-h-strict` после H | [Повторы и H8](mixed75/h/strict/RESULTS.md) |
 | [RTX 2080 Ti × 2, SM75 H](mixed75/h/README.md) | 128K, 256K, 512K | `bash mixed75/h/build.sh mixed75/.build mixed75/.build-h` после D | [G → H](mixed75/h/RESULTS.md) |
 | [RTX 2080 Ti × 2, SM75 D](mixed75/README.md) | 128K, 256K, 512K | `python3 mixed75/build.py` после базовой сборки | [Модель и тест](mixed75/README.md) |
 | RTX 2080 Ti 22 ГиБ × 2, SM75 | 256K, 512K | `./container.sh build` | `./container.sh run --context 256` |

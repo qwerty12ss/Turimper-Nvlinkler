@@ -1,4 +1,4 @@
-"""Start the opt-in SM75 D or H profile on loopback. Paths are explicit."""
+"""Start the opt-in SM75 D, H or H-strict profile on loopback. Paths are explicit."""
 import argparse, json, os, sys, tempfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -49,6 +49,13 @@ def main():
         for name in ('hc75.so', 'libdelta.so'):
             if not (root/name).is_file():
                 raise FileNotFoundError(root/name)
+    if (root / 'repeat75.py').is_file() or '--no-enable-prefix-caching' in cmd:
+        if version != 'H' or '--no-enable-prefix-caching' not in cmd or '--enable-prefix-caching' in cmd:
+            raise ValueError('H-strict requires H with prefix caching disabled')
+        for name in ('repeat75.py', 'stable.so'):
+            if not (root / name).is_file():
+                raise FileNotFoundError(root / name)
+        version = 'H-strict'
     print(f'SM75 {version}, TP2, K7, 3072 NVFP4, separate SiLU, max_model_len',length,flush=True)
     if args.check:return
     os.chdir(root/'rev2')
