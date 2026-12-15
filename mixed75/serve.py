@@ -1,4 +1,4 @@
-"""Start the opt-in SM75 D, H or H-strict profile on loopback. Paths are explicit."""
+"""Start the opt-in SM75 D, H, H-strict or H5 profile on loopback. Paths are explicit."""
 import argparse, json, os, sys, tempfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -49,13 +49,23 @@ def main():
         for name in ('hc75.so', 'libdelta.so'):
             if not (root/name).is_file():
                 raise FileNotFoundError(root/name)
-    if (root / 'repeat75.py').is_file() or '--no-enable-prefix-caching' in cmd:
-        if version != 'H' or '--no-enable-prefix-caching' not in cmd or '--enable-prefix-caching' in cmd:
-            raise ValueError('H-strict requires H with prefix caching disabled')
+    if (root / 'repeat75.py').is_file() or '--no-enable-prefix-caching' in cmd or (root / 'route75.so').exists():
+        enabled = '--enable-prefix-caching' in cmd
+        disabled = '--no-enable-prefix-caching' in cmd
+        h5 = (root / 'route75.so').is_file()
+        if version != 'H' or enabled == disabled or enabled != h5:
+            raise ValueError('H-strict needs APC off. H5 needs APC on and route75.so')
         for name in ('repeat75.py', 'stable.so'):
             if not (root / name).is_file():
                 raise FileNotFoundError(root / name)
-        version = 'H-strict'
+        if h5:
+            ops = root / '.build/site/vllm/models/qwen4_exp/nvidia/ops'
+            extension = ops / 'qwen4_sm75_qsa_paged.so'
+            if not extension.is_file():
+                raise FileNotFoundError(extension)
+            if 'prepare_joint' not in (root/'mixed.py').read_text() or 'pair75' not in (ops/'qsa_sm75_paged.py').read_text():
+                raise ValueError('Incomplete H5 overlay')
+        version = 'H5 + APC' if h5 else 'H-strict'
     print(f'SM75 {version}, TP2, K7, 3072 NVFP4, separate SiLU, max_model_len',length,flush=True)
     if args.check:return
     os.chdir(root/'rev2')

@@ -1,0 +1,272 @@
+--- a/.build/site/vllm/models/qwen4_exp/nvidia/ops/qsa_sm75_paged.py
++++ b/.build/site/vllm/models/qwen4_exp/nvidia/ops/qsa_sm75_paged.py
+@@ -103,8 +103,8 @@
+     extension.qsa_attn_wmma_launch(
+         query, key_cache, value_cache, indices, block_table, token_to_req,
+         partial_output, partial_lse, output, output_gate, softmax_scale,
+-        output_scale, num_splits, return_lse, lut,
++        output_scale, num_splits, return_lse, lut, True,
+     )
+     if not graph_verify:
+-        logger.info_once("Using SM75 WMMA paged QSA prefill")
++        logger.info_once("SM75 H5 bank XOR + pair75 + reuse, QSA prefill")
+     return True
+--- a/.build/site/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py
++++ b/.build/site/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py
+@@ -887,11 +887,13 @@
+                 import mixwrap
+                 custom=(topk_ids,topk_weights)
+                 weights,emap,backup=mixed.bank[layer]
+-                topk_ids,topk_weights,part=mixed.route(layer,hidden_states,topk_ids,topk_weights,False,defer=True)
+-                plan=mixwrap.prepare(custom[0],emap)
++                logical,plan=mixed.joint(layer,topk_ids,k7_routes)
+             else:
+                 topk_ids,topk_weights,part=mixed.route(layer,hidden_states,topk_ids,topk_weights,k7_routes.pool.hot.live)
+-        cache_result = k7_routes.record(self, w1, w2, topk_ids, original_routes)
++        if custom is not None:
++            cache_result = k7_routes.pool.select(layer,self,w1,w2,logical,logical,False,False,prepared=True)
++        else:
++            cache_result = k7_routes.record(self, w1, w2, topk_ids, original_routes)
+         cache_layer = None
+         if cache_result is not None:
+             assert expert_map is None, "This cache is TP-only"
+--- a/mixed.py
++++ b/mixed.py
+@@ -4,7 +4,7 @@
+ import radix
+ here=Path(__file__).resolve().parent
+ def install(p):
+- global bank,stats,lib
++ global bank,stats,lib,joint_lib
+  cfg=json.loads((here/'mix.json').read_text())
+  pct=cfg['pct'];rank=p.rank
+  local=Path(os.environ["MIXED75_PACKS"])
+@@ -26,7 +26,22 @@
+  lib=ct.CDLL(str(here/'.build/liboverlap.so'))
+  P=ct.c_void_p;I=ct.c_int
+  lib.split.argtypes=[P]*5+[I,P,I,P];lib.split.restype=I
++ joint_lib=ct.CDLL(str(here/'route75.so'))
++ joint_lib.prepare_joint.argtypes=[P]*7+[I,P]
++ print('H5 joint routes K7 ready',rank,flush=True)
+  print('MIXED_PACK',rank,pct,sum(len(i) for i in cfg['ids']),packed.numel(),flush=True)
++def joint(l,ids,routes):
++ assert ids.shape==(8,8) and ids.dtype==torch.int32 and ids.is_contiguous()
++ _,fmt,backup=bank[l]
++ assert 0<=backup<256
++ tracing=routes.collector is not None
++ logical=(routes.masked if tracing else routes.current)[l]
++ original=routes.current[l].data_ptr() if tracing else 0
++ tasks=ids.new_empty(64,4)
++ count=ids.new_empty(1)
++ check(joint_lib.prepare_joint(ids.data_ptr(),fmt.data_ptr(),logical.data_ptr(),original,
++       tasks.data_ptr(),count.data_ptr(),stats[1,l].data_ptr(),backup,stream()))
++ return logical,(tasks,count)
+ def route(l,x,ids,prob,live,defer=False):
+  weights,m,backup=bank[l]
+  assert ids.dtype==torch.int32 and prob.dtype==torch.float32 and ids.is_contiguous() and prob.is_contiguous()
+--- a/rev2/cache_pool.py
++++ b/rev2/cache_pool.py
+@@ -135,7 +135,7 @@
+   self.stamp[1].record()
+   self.ready=True
+   print('Primed expert cache',self.rank,sum(map(len,self.layout['seed'])),flush=True)
+- def select(self,l,impl,w1,w2,ids,logical,active,decoding):
++ def select(self,l,impl,w1,w2,ids,logical,active,decoding,prepared=False):
+   bank=self.banks[l]
+   assert bank['w2_weight'].data_ptr()==w2.data_ptr()
+   assert impl.quant_config.w1_scale.data_ptr()==bank['w13_weight_scale'].data_ptr()
+@@ -147,7 +147,7 @@
+   out=self.mapped[l]
+   # The traced tensor stays unmodified. Clamp the private input on padded
+   # graph warmup only for safety. Invalid real routes fail the trace audit.
+-  safe=logical.clamp(0,255)
++  safe=logical if prepared else logical.clamp(0,255)
+   if l==0 and self.helper:safe=self.helper.start(self.current_input,safe)
+   check(self.lib.apply_cache(l,safe.data_ptr(),out.data_ptr(),stream()))
+   return (l,*self.gemm[l])
+--- a/qsa_sm75_paged.cu
++++ b/qsa_sm75_paged.cu
+@@ -97,6 +97,14 @@
+     bool valid_request;
+ };
+ 
++__device__ __forceinline__ unsigned pair75(unsigned z) {
++    return ((z & 0x00800080u) << 8) | ((z & 0x007f007fu) << 7);
++}
++__device__ __forceinline__ uint4 expand75(unsigned a, unsigned b) {
++    return make_uint4(pair75(__byte_perm(a,0,0x4140)),pair75(__byte_perm(a,0,0x4342)),
++                      pair75(__byte_perm(b,0,0x4140)),pair75(__byte_perm(b,0,0x4342)));
++}
++
+ // Gather one BLOCK_N=32 token tile of K (or V) into KV_smem.
+ // Thread tid owns token n = tid/4 and dims d0 = (tid%4)*64 .. d0+63.
+ // Invalid tokens are zero-filled (Triton `other=0.0`); validity is recorded
+@@ -282,14 +290,37 @@
+     fragment<accumulator, 8, 32, 16, float> frag_c;
+ 
+     for (int tile = split_id; tile < tile_end; tile += NUM_SPLITS) {
+-        // 1. gather K
++        // Format 3 is the fixed H FP8 conversion for prefill only.
++        if constexpr (KV_FORMAT == 3) {
++        const int n = tid >> 2;
++        const int d0 = (tid & 3) * 64;
++        const int column = tile * 32 + n;
++        const int tok = column<TOPK ? indices[(long long)row*stride_indices_row+column] : -1;
++        const int page = max(tok,0) / PAGE_SIZE;
++        const int off = max(tok,0) % PAGE_SIZE;
++        const int phys = valid_request && tok>=0 && page<PAGE_TABLE_WIDTH ?
++              block_table[(long long)safe_request*stride_table_req+page] : -1;
++        const bool ok = phys >= 0 && phys < num_cache_blocks;
++        if ((tid&3)==0) valid_smem[n] = ok;
++        half *dst = &KV_smem[n][d0];
++
+         {
+-            GatherCtx ctx{k_cache, lut_smem, valid_smem, KV_smem, indices,
+-                          stride_indices_row, block_table, stride_table_req, row,
+-                          tile, TOPK, PAGE_SIZE, PAGE_TABLE_WIDTH,
+-                          num_cache_blocks, stride_k_block, stride_k_token,
+-                          stride_k_head, kv_head, safe_request, valid_request};
+-            gather_kv_tile<KV_FORMAT>(ctx, tid);
++          uint4 raw[4];
++#pragma unroll
++          for(int ii=0;ii<4;ii++){
++            const int idx=ii^(tid&3);
++            const long long base=(long long)phys*stride_k_block+(long long)off*stride_k_token+
++                                 (long long)kv_head*stride_k_head+d0+idx*16;
++            raw[ii]=ok ? *reinterpret_cast<const uint4*>((const unsigned char*)k_cache+base)
++                       : make_uint4(0,0,0,0);
++          }
++#pragma unroll
++          for(int ii=0;ii<4;ii++){
++            const int idx=ii^(tid&3);
++            const uint4 u=raw[ii];
++            *reinterpret_cast<uint4*>(dst+idx*16)=expand75(u.x,u.y);
++            *reinterpret_cast<uint4*>(dst+idx*16+8)=expand75(u.z,u.w);
++          }
+         }
+         __syncthreads();
+ 
+@@ -304,6 +335,25 @@
+         store_matrix_sync(&scratch[warp][0][0], frag_c, QSA_BLOCK_N, mem_row_major);
+         __syncthreads();
+ 
++
++        {
++          uint4 raw[4];
++#pragma unroll
++          for(int ii=0;ii<4;ii++){
++            const int idx=ii^(tid&3);
++            const long long base=(long long)phys*stride_v_block+(long long)off*stride_v_token+
++                                 (long long)kv_head*stride_v_head+d0+idx*16;
++            raw[ii]=ok ? *reinterpret_cast<const uint4*>((const unsigned char*)v_cache+base)
++                       : make_uint4(0,0,0,0);
++          }
++#pragma unroll
++          for(int ii=0;ii<4;ii++){
++            const int idx=ii^(tid&3);
++            const uint4 u=raw[ii];
++            *reinterpret_cast<uint4*>(dst+idx*16)=expand75(u.x,u.y);
++            *reinterpret_cast<uint4*>(dst+idx*16+8)=expand75(u.z,u.w);
++          }
++        }
+         // 3. online softmax for rows 2*warp, 2*warp+1 (lane owns column n)
+ #pragma unroll
+         for (int r = 0; r < 2; ++r) {
+@@ -323,6 +373,48 @@
+         }
+         __syncthreads();
+ 
++        } else {
++        // 1. gather K
++        {
++            GatherCtx ctx{k_cache, lut_smem, valid_smem, KV_smem, indices,
++                          stride_indices_row, block_table, stride_table_req, row,
++                          tile, TOPK, PAGE_SIZE, PAGE_TABLE_WIDTH,
++                          num_cache_blocks, stride_k_block, stride_k_token,
++                          stride_k_head, kv_head, safe_request, valid_request};
++            gather_kv_tile<KV_FORMAT>(ctx, tid);
++        }
++        __syncthreads();
++
++        // 2. WMMA Q@K^T partial: warp owns the 64-dim segment
++        fill_fragment(frag_c, 0.0f);
++#pragma unroll
++        for (int step = 0; step < 4; ++step) {
++            load_matrix_sync(frag_a, &Q_smem[0][warp * 64 + step * 16], QSA_STRIDE);
++            load_matrix_sync(frag_b_qk, &KV_smem[0][warp * 64 + step * 16], QSA_STRIDE);
++            mma_sync(frag_c, frag_a, frag_b_qk, frag_c);
++        }
++        store_matrix_sync(&scratch[warp][0][0], frag_c, QSA_BLOCK_N, mem_row_major);
++        __syncthreads();
++
++        // 3. online softmax for rows 2*warp, 2*warp+1 (lane owns column n)
++#pragma unroll
++        for (int r = 0; r < 2; ++r) {
++            const int m = warp * 2 + r;
++            float s = (scratch[0][m][lane] + scratch[1][m][lane] +
++                       scratch[2][m][lane] + scratch[3][m][lane]) * score_scale;
++            if (!valid_smem[lane]) s = -1.0e20f;
++            const float rowmax = shfl_xor_max(s);
++            const float next_max = fmaxf(row_max[r], rowmax);
++            const float alpha = exp2f(row_max[r] - next_max);
++            const float p = valid_smem[lane] ? exp2f(s - next_max) : 0.0f;
++            const float psum = shfl_xor_sum(p);
++            row_norm[r] = row_norm[r] * alpha + psum;
++            row_max[r] = next_max;
++            P_smem[m][lane] = __float2half(p);
++            if (lane == 0) alpha_smem[m] = alpha;
++        }
++        __syncthreads();
++
+         // 4. gather V over KV_smem (same 32 tokens)
+         {
+             GatherCtx ctx{v_cache, lut_smem, valid_smem, KV_smem, indices,
+@@ -334,6 +426,7 @@
+         }
+         __syncthreads();
+ 
++        }
+         // 5. WMMA P@V: warp owns output blocks 2*warp, 2*warp+1
+ #pragma unroll
+         for (int blk = 0; blk < 2; ++blk) {
+@@ -458,7 +551,7 @@
+     double output_scale,
+     int64_t num_splits,
+     bool return_lse,
+-    const torch::Tensor& lut) {
++    const torch::Tensor& lut, bool fixed_h_fp8) {
+     TORCH_CHECK(q.is_cuda() && q.dim() == 3 && q.scalar_type() == at::kHalf,
+                 "q must be CUDA fp16 [rows, heads, 256]");
+     TORCH_CHECK(q.size(2) == QSA_HEAD_DIM, "HEAD_DIM must be 256");
+@@ -568,7 +661,11 @@
+         if (nvfp4_bytes) {
+             QSA_LAUNCH(2, false);
+         } else if (packed) {
+-            QSA_LAUNCH(1, false);
++            if (fixed_h_fp8 && rows > 8 && heads == 8 && kv_heads == 1 && num_splits == 1) {
++                QSA_LAUNCH(3, false);
++            } else {
++                QSA_LAUNCH(1, false);
++            }
+         } else {
+             QSA_LAUNCH(0, false);
+         }
+@@ -586,5 +683,5 @@
+           py::arg("partial_output"), py::arg("partial_lse"), py::arg("output"),
+           py::arg("output_gate"), py::arg("softmax_scale"),
+           py::arg("output_scale"), py::arg("num_splits"), py::arg("return_lse"),
+-          py::arg("lut"));
+-}
++          py::arg("lut"), py::arg("fixed_h_fp8") = false);
++}
+--- a/launch.py
++++ b/launch.py
+@@ -63,7 +63,7 @@
+         "--kernel-config.enable_jit_warmup=false",
+         "--engram-config", '{"cpu_offload":true,"disk_offload":false}',
+         "--no-enable-extensible-kv-cache", "--quantization", "fp8", "--kv-cache-dtype", "fp8",
+-        "--mamba-cache-mode", "align", "--no-enable-prefix-caching", "--mm-processor-cache-gb", "0",
++        "--mamba-cache-mode", "align", "--enable-prefix-caching", "--mm-processor-cache-gb", "0",
+         "--enable-prompt-tokens-details", "--reasoning-parser", "qwen4",
+         "--limit-mm-per-prompt", '{"image":1,"video":0,"audio":0}',
+         "--mm-processor-kwargs", '{"size":{"shortest_edge":65536,"longest_edge":1048576}}',
