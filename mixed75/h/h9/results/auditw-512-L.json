@@ -1,0 +1,20 @@
+{
+  "k": 512,
+  "arm": "L",
+  "cold_matches_audit": true,
+  "common": 1112,
+  "match": true,
+  "positions": 1111,
+  "ref_n": 1114,
+  "arm_n": 1114,
+  "ref_windows": 292,
+  "arm_windows": 292,
+  "ref_top1_errors": 0,
+  "arm_top1_errors": 0,
+  "logits": 275883520,
+  "bitdiff": 0,
+  "changed_positions": 0,
+  "mean_kl": 0.0,
+  "max_kl": 0.0,
+  "max_logit": 0.0
+}

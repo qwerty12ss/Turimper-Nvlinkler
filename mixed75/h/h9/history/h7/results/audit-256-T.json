@@ -1,0 +1,19 @@
+{
+  "k": 256,
+  "arm": "T",
+  "common": 1238,
+  "match": true,
+  "positions": 1237,
+  "ref_n": 1240,
+  "arm_n": 1240,
+  "ref_windows": 339,
+  "arm_windows": 332,
+  "ref_top1_errors": 0,
+  "arm_top1_errors": 0,
+  "logits": 307171840,
+  "bitdiff": 0,
+  "changed_positions": 0,
+  "mean_kl": 0.0,
+  "max_kl": 0.0,
+  "max_logit": 0.0
+}

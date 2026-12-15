@@ -1,0 +1,181 @@
+--- a/.build/site/vllm/distributed/parallel_state.py
++++ b/.build/site/vllm/distributed/parallel_state.py
+@@ -753,7 +753,11 @@
+     def _all_reduce_out_place(self, input_: torch.Tensor) -> torch.Tensor:
+         if self.device_communicator is None:
+             raise ValueError("No device communicator found")
+-        return self.device_communicator.all_reduce(input_)
++        import prof75
++        prof75.mark(11)
++        result = self.device_communicator.all_reduce(input_)
++        prof75.mark(12)
++        return result
+ 
+     def all_gather(self, input_: torch.Tensor, dim: int = -1) -> torch.Tensor:
+         world_size = self.world_size
+--- a/.build/site/vllm/models/qwen4_exp/nvidia/model.py
++++ b/.build/site/vllm/models/qwen4_exp/nvidia/model.py
+@@ -369,6 +369,8 @@
+     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+         if prev_block_output is None:
+             assert prev_injection is None
++        from prof75 import mark
++        mark(0)
+         attn_hc = self.attn_hyper_connection
+         if self.ple is not None:
+             # PLE adds directly to the multi-stream state, so pending HC state
+@@ -383,6 +385,7 @@
+                 raise RuntimeError("PLE inputs were not prepared")
+             if hc_sequence_parallel and self.use_hc_prefill_only:
+                 hidden_states = sp_all_gather(hidden_states)[: input_ids.numel()]
++            mark(1)
+             hidden_states = self.ple(
+                 hidden_states,
+                 input_ids,
+@@ -392,6 +395,7 @@
+             if hc_sequence_parallel and self.use_hc_prefill_only:
+                 hidden_states = sp_shard(hidden_states)
+ 
++        mark(2)
+         # Fuse a pending combine with this HC module's mix when possible.
+         if prev_block_output is not None:
+             hidden_states, block_input, injection = attn_hc.combine_and_mix(
+@@ -400,6 +404,7 @@
+         else:
+             hidden_states, block_input, injection = attn_hc.mix(hidden_states)
+ 
++        mark(3 if self.layer_type == "linear_attention" else 4)
+         projection = None
+         num_tokens = positions.shape[-1]
+         if hc_sequence_parallel:
+@@ -453,9 +458,11 @@
+             attn_out = scatter(attn_out)
+         elif self.use_hc_sequence_parallel:
+             attn_out = tensor_model_parallel_all_reduce(attn_out)
++        mark(5)
+         hidden_states, block_input, injection = mlp_hc.combine_and_mix(
+             hidden_states, attn_out, injection
+         )
++        mark(6)
+         if self.use_sequence_parallel:
+             # MoE consumes local tokens and returns complete local outputs.
+             mlp_out = self.mlp(block_input, already_sequence_parallel=True)
+@@ -479,6 +486,7 @@
+                 and self.mlp.experts.moe_config.skip_final_all_reduce
+             ):
+                 mlp_out = tensor_model_parallel_all_reduce(mlp_out)
++        mark(7)
+         return hidden_states, mlp_out, injection
+ 
+ 
+@@ -804,6 +812,8 @@
+         # the sampled single stream and the materialized multi-stream state.
+         final_mixer = self.hyper_connection_mixer
+         assert final_mixer is not None
++        import prof75
++        prof75.mark(5)
+         multi_hidden, sample_hidden_states, _ = final_mixer.combine_and_mix(
+             hidden_states, block_output, injection
+         )
+--- a/.build/site/vllm/v1/worker/gpu/model_runner.py
++++ b/.build/site/vllm/v1/worker/gpu/model_runner.py
+@@ -1908,7 +1908,9 @@
+                 from q4_mem import capture
+                 capture(self, "begin" if scheduler_output.scheduled_new_reqs else "end")
+             import k7_routes
++            import prof75
+             k7_routes.begin(scheduler_output)
++            prof75.tick()
+             self.draft_tokens_handler.begin_step(scheduler_output)
+             # Update the request states.
+             self.update_pp_decode_requests()
+@@ -2250,6 +2252,7 @@
+             if os.getenv("HYBRID_RING")=="1" and k7_routes.tag is not None and num_toks==k7_routes.CHUNK:
+                 import history_k7
+                 history_k7.feed(input_batch.input_ids,num_toks)
++            prof75.mark(8)
+             k7_routes.end(batch_desc.num_tokens, batch_desc.cg_mode == CUDAGraphMode.FULL, num_toks)
+         self.kv_connector.finish_forward()
+ 
+@@ -2467,6 +2470,8 @@
+             spec_hidden_states = get_drafter_hidden_states(
+                 self.model, draft_hidden_states
+             )
++            import prof75
++            prof75.mark(9)
+             with use_workspace_lane(self._draft_workspace_lane):
+                 draft_tokens = self.speculator.propose(
+                     input_batch,
+@@ -2489,6 +2494,7 @@
+                     draft_tokens, input_batch.idx_mapping, self.speculator.draft_logits
+                 )
+             import wide
++            prof75.mark(10)
+             wide.choose_proposal(self, input_batch, draft_tokens, num_spec_tokens)
+             if num_spec_tokens < self.num_speculative_steps:
+                 draft_tokens[:, num_spec_tokens:] = -1
+--- a/.build/site/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py
++++ b/.build/site/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py
+@@ -259,6 +259,8 @@
+         hidden_states = last_hidden_states[self.sample_indices[:num_sample]].view(
+             num_reqs, self.num_speculative_steps, -1
+         )
++        import prof75
++        prof75.mark(18)
+         candidate_ids, unary_logits = self.model.compute_candidates(
+             hidden_states.flatten(0, 1)
+         )
+--- a/.build/site/vllm/v1/worker/gpu_worker.py
++++ b/.build/site/vllm/v1/worker/gpu_worker.py
+@@ -508,6 +508,8 @@
+             )
+             self.device = torch.device(f"cuda:{visible_device_index}")
+             torch.accelerator.set_device_index(self.device)
++            import prof75
++            prof75.prime()
+ 
+             inkling_on_sm75 = (
+                 current_platform.is_device_capability(75)
+--- a/rev2/cache_pool.py
++++ b/rev2/cache_pool.py
+@@ -147,9 +147,12 @@
+   out=self.mapped[l]
+   # The traced tensor stays unmodified. Clamp the private input on padded
+   # graph warmup only for safety. Invalid real routes fail the trace audit.
++  import prof75
++  prof75.mark(13)
+   safe=logical if prepared else logical.clamp(0,255)
+   if l==0 and self.helper:safe=self.helper.start(self.current_input,safe)
+   check(self.lib.apply_cache(l,safe.data_ptr(),out.data_ptr(),stream()))
++  prof75.mark(14)
+   return (l,*self.gemm[l])
+  def align(self,l,first,second):
+   if l>=40:return self.hot.align(l-40,first,second)
+--- a/rev2/k7_routes.py
++++ b/rev2/k7_routes.py
+@@ -122,6 +122,8 @@
+     hcfast.layout(False)
+     pool.hot.live = False
+     pool.ready = False
++    import prof75
++    prof75.finish()
+     if rank == 0:
+         if collector is not None:
+             collector.finish(graph,expected)
+@@ -148,6 +150,8 @@
+     request, = scheduler.scheduled_new_reqs
+     remaining = len(request.prefill_token_ids) - request.num_computed_tokens
+     expected = remaining
++    import prof75
++    prof75.begin(rank,expected)
+     if collector is not None:
+         collector.start(request)
+     COUNT = (remaining + CHUNK - 1) // CHUNK
+@@ -192,5 +196,7 @@
+     else:
+         if collector is not None:
+             collector.decode(current, real)
++        import prof75
++        prof75.store(current)
+         total += 1
+         graph += int(full)

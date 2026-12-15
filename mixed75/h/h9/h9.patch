@@ -1,0 +1,355 @@
+--- a/wide.py
++++ b/wide.py
+@@ -1,6 +1,7 @@
+ """Single-request SM75 TP2 tree verification. Keep selection and commit on GPU."""
+ from pathlib import Path
+ import ctypes as ct
++import d7
+ import os
+ import torch
+ import triton
+@@ -52,13 +53,17 @@
+ def check(rc):
+     if rc: raise RuntimeError(f"CUDA lattice failure {rc}")
+ 
+-def propose(ids,scores,draft):
++def propose(ids,scores,draft,unary):
+     assert ids.shape==(1,7,16) and draft.numel()==7 and scores.numel()==1792
+     ids=ids.int().contiguous()
+     scores=scores.float().contiguous()
+     original_draft.copy_(draft.view(-1))
+     packed=torch.empty(7,dtype=torch.int32,device=ids.device)
+-    check(library.propose_tree(tree.data_ptr(),ids.data_ptr(),scores.data_ptr(),
++    if d7.mode in ('P','T'):
++        unary=unary.float().contiguous()
++        check(d7.tree.propose_tree(tree.data_ptr(),ids.data_ptr(),scores.data_ptr(),unary.data_ptr(),packed.data_ptr(),stream()))
++    else:
++        check(library.propose_tree(tree.data_ptr(),ids.data_ptr(),scores.data_ptr(),
+                                packed.data_ptr(),stream()))
+     draft.copy_(packed.view_as(draft))
+ 
+@@ -118,9 +123,10 @@
+     ids=input_batch.input_ids.int().contiguous()
+     target=target.int().contiguous()
+     out=torch.empty_like(ids)
+-    check(library.walk_tree(tree.data_ptr(),target.data_ptr(),ids.data_ptr(),
++    check((d7.tree if d7.mode in ('P','T') else library).walk_tree(tree.data_ptr(),target.data_ptr(),ids.data_ptr(),
+                             path.data_ptr(),out.data_ptr(),count.data_ptr(),
+                             stats.data_ptr(),stream()))
++    d7.learn(out,count)
+     commit(count)
+     sampled.copy_(out.view_as(sampled))
+     input_batch.input_ids.copy_(ids.index_select(0,path))
+@@ -142,6 +148,7 @@
+ def new_request(request):
+     global branched, safe_steps, structured
+     reset()
++    d7.prepare(request)
+     branched = False
+     path.copy_(steps)
+     tree.copy_(chain)
+@@ -219,9 +226,34 @@
+     keys,position=last_keys
+     _local_scores[(1,)](q,keys,position,tree,z,q.stride(0),q.stride(1),z.stride(0),num_warps=1)
+ 
+-def candidates(keys,raw_cache,raw_slots,compression,slots,base):
++def candidates(keys,raw_cache,raw_slots,compression,slots,base,kv,kv_slots):
+     global last_keys
+     keys=keys.contiguous()
+     last_keys=(keys,base)
+-    paged("raw",raw_cache,raw_slots)
+-    paged("compressed",compression,slots,keys)
++
++    global prepared
++    assert prepared is None
++    if mode=='A':
++        paged('raw',raw_cache,raw_slots)
++        paged('compressed',compression,slots,keys)
++        paged('kv',kv,kv_slots)
++        return
++    import addr75
++    if mode in ('B','S'):
++        prepared=keys.new_empty((1048576,),dtype=torch.uint8)
++    a,b,c=addr75.apply((raw_cache,raw_slots),(compression,slots),(kv,kv_slots),prepared)
++    register('raw',raw_cache,a,raw_cache.shape[-1])
++    register('compressed',compression,b,compression.shape[-1],src=keys)
++    register('kv',kv,c,kv.shape[-1])
++
++variants='ABS'
++mode='A'
++prepared=None
++banks={}
++def activate(which):
++    global mode,tables,bindings
++    assert which in variants and which in banks,which
++    mode=which
++    bindings,tables=banks[mode]
++    print('H6 graph selected',mode,flush=True)
++
+--- a/.build/site/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
++++ b/.build/site/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
+@@ -389,8 +389,8 @@
+                 assert self.compress_ratio==4 and not self.skip_topk
+                 wide.candidates(compressed_keys,raw_key_state_cache.kv_cache,raw_metadata.slot_mapping,
+                                 compressed_key_cache,compressed_metadata.slot_mapping,
+-                                compressed_metadata.logical_positions)
+-                wide.paged("kv",attn.kv_cache.transpose(1,2),slot_mapping[:num_tokens])
++                                compressed_metadata.logical_positions,
++                                attn.kv_cache.transpose(1,2),slot_mapping[:num_tokens])
+             else:
+                 qsa_store_cache_rows(
+                     compressed_key_cache,
+--- a/.build/site/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
++++ b/.build/site/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+@@ -657,6 +657,24 @@
+             all_indices = block_indices
+             block_indices = block_indices[begin:end]
+ 
++    import wide
++    if wide.active(decode_query_len) and wide.mode=='S':
++        assert dcp is None and token_topk==2048 and compress_ratio==4 and q.shape==(8,4,128)
++        import shard75
++        from vllm.distributed.parallel_state import get_tp_group
++        tp=get_tp_group()
++        assert tp.world_size==2
++        page=k_cache.shape[1]
++        z=q.new_empty((8,((page_table.shape[1]+1)//2)*page),dtype=torch.float32)
++        part=q.new_empty((8,512),dtype=torch.int64)
++        w=wide.prepared
++        assert w is not None
++        wide.prepared=None
++        shard75.half(q,k_cache,page_table,visible_blocks,z,page,tp.rank_in_group,*wide.last_keys,wide.tree)
++        shard75.pack(z,visible_blocks,part,w,tp.rank_in_group,page)
++        gathered=tp.all_gather(part,dim=0)
++        shard75.merge(gathered,block_indices)
++        return
+     columns = page_table.shape[1] * k_cache.shape[1]
+     logits = torch.empty((q.shape[0], columns), dtype=torch.float32, device=q.device)
+     tiles_per_program = _decode_tiles_per_program(num_requests, columns)
+@@ -698,6 +716,14 @@
+     import wide
+     if wide.active(decode_query_len):
+         wide.overlay(q,logits)
++        if wide.mode=='B':
++            import reset75
++            assert dcp is None and token_topk==2048 and compress_ratio==4
++            w=wide.prepared
++            assert w is not None
++            wide.prepared=None
++            reset75.fast(logits,visible_blocks,block_indices,w)
++            return
+     import sm75_selector
+     choose = sm75_selector.dispatch if logits.shape[0]==8 and block_indices.shape==(8,512) else _topk
+     choose(
+@@ -851,21 +877,27 @@
+                 num_queries=query_end - query_start,
+                 tune_sm75=tune_sm75,
+             )
+-        _topk(
+-            logits,
+-            visible_blocks[query_slice],
+-            token_topk,
+-            compress_ratio,
+-            block_indices[query_slice],
+-            topk_workspace,
+-        )
+-
+-        # Fix both order and ties on the logical prefill shard before TP all-gather.
+-        if page_table.shape[0] == 1:
+-            import k7_routes
+-            if k7_routes.tag is not None and k7_routes.pool.hot.live:
+-                from repeat75 import stable_qsa
+-                stable_qsa(logits, visible_blocks[query_slice], block_indices[query_slice])
++        import k7_routes
++        if (fused75 and page_table.shape[0] == 1 and k7_routes.tag is not None
++                and k7_routes.pool.hot.live and token_topk == 2048 and compress_ratio == 4):
++            import select9
++            select9.choose(logits, visible_blocks[query_slice], block_indices[query_slice])
++        else:
++            _topk(
++                logits,
++                visible_blocks[query_slice],
++                token_topk,
++                compress_ratio,
++                block_indices[query_slice],
++                topk_workspace,
++            )
++
++            # Fix both order and ties on the logical prefill shard before TP all-gather.
++            if page_table.shape[0] == 1:
++                import k7_routes
++                if k7_routes.tag is not None and k7_routes.pool.hot.live:
++                    from repeat75 import stable_qsa
++                    stable_qsa(logits, visible_blocks[query_slice], block_indices[query_slice])
+         if os.getenv("HYBRID_SORT")=="canonical" and page_table.shape[0]==1:
+             assert max_seq_len<1048576
+             import canonical
+--- a/.build/site/vllm/v1/worker/gpu/cudagraph_utils.py
++++ b/.build/site/vllm/v1/worker/gpu/cudagraph_utils.py
+@@ -536,38 +536,71 @@
+                     ):
+                         forward_fn(CUDAGraphMode.PIECEWISE)
+                     else:
+-                        # Capture with fresh attention state.
+-                        forward_fn = create_forward_fn(desc, warmup=False)
+-                        if desc.cg_mode == CUDAGraphMode.PIECEWISE:
+-                            forward_fn(CUDAGraphMode.PIECEWISE)
+-                            continue
+-                        assert desc not in self.graphs, (
+-                            f"Graph already captured for {desc}"
+-                        )
+-                        graph = torch.cuda.CUDAGraph()
+-                        # Sync offloader's copy stream before capture.
+-                        # Ensure any pre-capture prefetches from offloader are complete.
+-                        get_offloader().sync_prev_onload()
+-                        if self._capture_mem_samples is not None:
+-                            torch.accelerator.synchronize()
+-                            free_before = torch.accelerator.get_memory_info()[0]
+-                        with (
+-                            capture_pool(self.pool, self.vllm_config) as pool,
+-                            torch.cuda.graph(
+-                                graph, pool, stream=self._capture_stream(desc)
+-                            ),
+-                        ):
+-                            forward_fn(CUDAGraphMode.NONE)
+-                            # Join offloader's copy stream after forward to avoid
+-                            # unjoined stream error. The last layer's start_prefetch
+-                            # forks copy_stream, but wait_prefetch only happens in
+-                            # the next forward pass.
+-                            get_offloader().join_after_forward()
+-                        if self._capture_mem_samples is not None:
+-                            torch.accelerator.synchronize()
+-                            free_after = torch.accelerator.get_memory_info()[0]
+-                            self._capture_mem_samples.append(free_before - free_after)
+-                        self.graphs[desc] = graph
++                        import wide
++                        multi=(isinstance(self,ModelCudaGraphManager) and desc.num_tokens==8
++                               and desc.cg_mode==CUDAGraphMode.FULL and 'dflash' not in progress_bar_desc.lower())
++                        if multi:
++                            self.h6={}
++                            wide.banks.clear()
++                        import d7
++                        drafter=('dflash' in progress_bar_desc.lower() and desc.cg_mode==CUDAGraphMode.FULL)
++                        if drafter:self.h7={}
++                        for arm in (wide.variants if multi else (d7.variants if drafter else ('A',))):
++                            if drafter:
++                                d7.mode=arm
++                                if arm!='R':create_forward_fn(desc,warmup=True)(CUDAGraphMode.NONE)
++                            if multi:
++                                wide.mode=arm
++                                wide.bindings={}
++                                wide.tables=None
++                                if arm!='A':create_forward_fn(desc,warmup=True)(CUDAGraphMode.NONE)
++                            # Capture with fresh attention state.
++                            forward_fn = create_forward_fn(desc, warmup=False)
++                            if desc.cg_mode == CUDAGraphMode.PIECEWISE:
++                                forward_fn(CUDAGraphMode.PIECEWISE)
++                                continue
++                            assert multi or drafter or desc not in self.graphs, (
++                                f"Graph already captured for {desc}"
++                            )
++                            graph = torch.cuda.CUDAGraph()
++                            # Sync offloader's copy stream before capture.
++                            # Ensure any pre-capture prefetches from offloader are complete.
++                            get_offloader().sync_prev_onload()
++                            if self._capture_mem_samples is not None:
++                                torch.accelerator.synchronize()
++                                free_before = torch.accelerator.get_memory_info()[0]
++                            with (
++                                capture_pool(self.pool, self.vllm_config) as pool,
++                                torch.cuda.graph(
++                                    graph, pool, stream=self._capture_stream(desc)
++                                ),
++                            ):
++                                forward_fn(CUDAGraphMode.NONE)
++                                # Join offloader's copy stream after forward to avoid
++                                # unjoined stream error. The last layer's start_prefetch
++                                # forks copy_stream, but wait_prefetch only happens in
++                                # the next forward pass.
++                                get_offloader().join_after_forward()
++                            if self._capture_mem_samples is not None:
++                                torch.accelerator.synchronize()
++                                free_after = torch.accelerator.get_memory_info()[0]
++                                self._capture_mem_samples.append(free_before - free_after)
++                            self.graphs[desc] = graph
++                            if drafter:
++                                self.h7[arm]=graph
++                                print('H7 captured',arm,flush=True)
++                            if multi:
++                                assert wide.prepared is None
++                                wide.prepare_tables()
++                                wide.banks[arm]=(wide.bindings,wide.tables)
++                                self.h6[arm]=graph
++                                print('H6 captured',arm,len(wide.bindings),flush=True)
++                        if drafter:
++                            d7.mode='R'
++                            self.graphs[desc]=self.h7['R']
++                        if multi:
++                            wide.activate('A')
++                            self.graphs[desc]=self.h6['A']
+                         compilation_counter.num_cudagraph_captured += 1
+ 
+         self._graphs_captured = True
+@@ -654,7 +687,14 @@
+         # cannot see. Without this, replay could overwrite static buffers
+         # while those copies are still in flight.
+         get_offloader().sync_prev_onload()
+-        self.graphs[desc].replay()
++        if hasattr(self,'h7'):
++            import d7
++            d7.play(self.h7[d7.mode])
++        elif hasattr(self,'h6') and desc.num_tokens==8:
++            import wide
++            self.h6[wide.mode].replay()
++        else:
++            self.graphs[desc].replay()
+ 
+     def init_breakable_cg_runner(
+         self, model: nn.Module, key_fn: Callable[..., Hashable] | None = None
+--- a/rev2/k7_routes.py
++++ b/rev2/k7_routes.py
+@@ -154,6 +154,8 @@
+     tag = True
+     import hcfast
+     hcfast.layout(False)
++    # Decide from the full input, including any prefix already in APC.
++    wide.activate('S' if len(request.prefill_token_ids) >= 384 * 1024 else 'B')
+     wide.new_request(request)
+     prefill75.calls = 0
+     prefill75.tests.clear()
+--- a/.build/site/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py
++++ b/.build/site/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py
+@@ -289,7 +289,7 @@
+         )
+         if os.getenv("HYBRID_TREE")=="1":
+             import wide
+-            wide.propose(candidate_ids,scores,self.draft_tokens)
++            wide.propose(candidate_ids,scores,self.draft_tokens,unary_logits)
+         if self.enable_adaptive_verification:
+             self._maybe_predict_acceptance(
+                 self.candidate_sampler.scores[:num_reqs].flatten(0, 1),
+--- a/.build/site/vllm/model_executor/layers/logits_processor.py
++++ b/.build/site/vllm/model_executor/layers/logits_processor.py
+@@ -311,7 +311,12 @@
+                 # Keep Cyrillic and special IDs. Both ranks still verify the full vocabulary.
+                 skipped=124160-span-2560
+                 weight=lm_head.weight[skipped:]
+-            logits = F.linear(hidden_states,weight)
++            import d7
++            if d7.mode in ('F','P') and hidden_states.shape==(7,2048):
++                logits=d7.bind(hidden_states.contiguous(),lm_head.weight,lm_head.shard_indices.org_vocab_start_index//124160)
++                skipped=0
++            else:
++                logits = F.linear(hidden_states,weight)
+         else:
+             logits = self._apply_head(lm_head, hidden_states, embedding_bias)
+         if return_log_probs:
+@@ -332,6 +337,8 @@
+                 )
+ 
+         values, ids = _topk(logits, k)
++        if span and d7.mode in ('F','P') and hidden_states.shape==(7,2048):
++            ids=d7.restore(ids)
+         base=lm_head.shard_indices.org_vocab_start_index + skipped
+         if span and lm_head.tp_size==2 and values.shape==(7,16) and values.is_contiguous() and ids.is_contiguous():
+             import tiny75

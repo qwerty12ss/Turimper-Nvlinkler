@@ -1,0 +1,68 @@
+[
+  {
+    "k": 128,
+    "rank": 0,
+    "addr_us": 298.31,
+    "reset_us": 8.19,
+    "shard_us": -93.51,
+    "hc_prefetch_us": 5.35,
+    "hc_pairs_us": 12.83,
+    "pair2_us": -14.37,
+    "pair3_us": -3.64
+  },
+  {
+    "k": 128,
+    "rank": 1,
+    "addr_us": 293.6,
+    "reset_us": 7.28,
+    "shard_us": -95.82,
+    "hc_prefetch_us": 5.39,
+    "hc_pairs_us": 12.61,
+    "pair2_us": -14.4,
+    "pair3_us": -4.79
+  },
+  {
+    "k": 256,
+    "rank": 0,
+    "addr_us": 296.18,
+    "reset_us": 9.78,
+    "shard_us": 0.88,
+    "hc_prefetch_us": 5.11,
+    "hc_pairs_us": 10.93,
+    "pair2_us": -7.55,
+    "pair3_us": 1.61
+  },
+  {
+    "k": 256,
+    "rank": 1,
+    "addr_us": 290.49,
+    "reset_us": 10.3,
+    "shard_us": 3.71,
+    "hc_prefetch_us": 5.61,
+    "hc_pairs_us": 11.9,
+    "pair2_us": -6.5,
+    "pair3_us": -7.85
+  },
+  {
+    "k": 512,
+    "rank": 0,
+    "addr_us": 293.73,
+    "reset_us": 9.2,
+    "shard_us": 257.92,
+    "hc_prefetch_us": 4.36,
+    "hc_pairs_us": 11.51,
+    "pair2_us": 6.34,
+    "pair3_us": -4.74
+  },
+  {
+    "k": 512,
+    "rank": 1,
+    "addr_us": 288.42,
+    "reset_us": 10.67,
+    "shard_us": 287.61,
+    "hc_prefetch_us": 6.55,
+    "hc_pairs_us": 12.21,
+    "pair2_us": -1.15,
+    "pair3_us": -2.81
+  }
+]

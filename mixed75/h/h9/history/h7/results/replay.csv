@@ -1,0 +1,6 @@
+job,n,group,offered,accepted,top16_missing,available,full,option0,option1,option2,option3
+jsonedit-B_core128,301,train,2107,919,94,149,58,0,39,55,30
+art-B_extras128,1123,train,7861,1135,743,379,1,0,38,37,29
+print-B_extras256,3457,train,24199,7477,1392,1879,186,0,264,240,26
+diffedit-B_core256,338,held,2366,901,136,153,49,0,17,51,19
+guide-S_guide512,1079,held,7553,1615,632,436,11,0,87,88,29

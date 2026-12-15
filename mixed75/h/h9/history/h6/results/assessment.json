@@ -1,0 +1,172 @@
+{
+  "A": [
+    {
+      "k": 128,
+      "arm": "A",
+      "case": "kl",
+      "n": 6,
+      "strict": 6,
+      "tolerant": 6,
+      "failed": []
+    },
+    {
+      "k": 128,
+      "arm": "A",
+      "case": "guide",
+      "n": 16,
+      "strict": 16,
+      "tolerant": 16,
+      "failed": []
+    },
+    {
+      "k": 128,
+      "arm": "A",
+      "case": "extras",
+      "n": 7,
+      "strict": 7,
+      "tolerant": 7,
+      "failed": []
+    },
+    {
+      "k": 256,
+      "arm": "A",
+      "case": "kl",
+      "n": 8,
+      "strict": 7,
+      "tolerant": 8,
+      "failed": []
+    },
+    {
+      "k": 256,
+      "arm": "A",
+      "case": "guide",
+      "n": 16,
+      "strict": 15,
+      "tolerant": 16,
+      "failed": []
+    },
+    {
+      "k": 256,
+      "arm": "A",
+      "case": "extras",
+      "n": 16,
+      "strict": 14,
+      "tolerant": 16,
+      "failed": []
+    },
+    {
+      "k": 512,
+      "arm": "A",
+      "case": "kl",
+      "n": 6,
+      "strict": 6,
+      "tolerant": 6,
+      "failed": []
+    },
+    {
+      "k": 512,
+      "arm": "A",
+      "case": "guide",
+      "n": 16,
+      "strict": 16,
+      "tolerant": 16,
+      "failed": []
+    },
+    {
+      "k": 512,
+      "arm": "A",
+      "case": "extras",
+      "n": 16,
+      "strict": 14,
+      "tolerant": 15,
+      "failed": [
+        "unpacked"
+      ]
+    }
+  ],
+  "chosen": [
+    {
+      "k": 128,
+      "arm": "B",
+      "case": "core",
+      "n": 6,
+      "strict": 6,
+      "tolerant": 6,
+      "failed": []
+    },
+    {
+      "k": 128,
+      "arm": "B",
+      "case": "guide",
+      "n": 16,
+      "strict": 16,
+      "tolerant": 16,
+      "failed": []
+    },
+    {
+      "k": 128,
+      "arm": "B",
+      "case": "extras",
+      "n": 7,
+      "strict": 7,
+      "tolerant": 7,
+      "failed": []
+    },
+    {
+      "k": 256,
+      "arm": "B",
+      "case": "core",
+      "n": 8,
+      "strict": 7,
+      "tolerant": 8,
+      "failed": []
+    },
+    {
+      "k": 256,
+      "arm": "B",
+      "case": "guide",
+      "n": 16,
+      "strict": 15,
+      "tolerant": 16,
+      "failed": []
+    },
+    {
+      "k": 256,
+      "arm": "B",
+      "case": "extras",
+      "n": 16,
+      "strict": 14,
+      "tolerant": 16,
+      "failed": []
+    },
+    {
+      "k": 512,
+      "arm": "S",
+      "case": "core",
+      "n": 6,
+      "strict": 6,
+      "tolerant": 6,
+      "failed": []
+    },
+    {
+      "k": 512,
+      "arm": "S",
+      "case": "guide",
+      "n": 16,
+      "strict": 16,
+      "tolerant": 16,
+      "failed": []
+    },
+    {
+      "k": 512,
+      "arm": "S",
+      "case": "extras",
+      "n": 16,
+      "strict": 14,
+      "tolerant": 15,
+      "failed": [
+        "unpacked"
+      ]
+    }
+  ]
+}

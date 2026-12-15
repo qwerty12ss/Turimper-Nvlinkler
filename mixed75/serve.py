@@ -1,4 +1,4 @@
-"""Start the opt-in SM75 D, H, H-strict or H5 profile on loopback. Paths are explicit."""
+"""Start the opt-in SM75 D, H, H-strict, H5 or H9 profile on loopback. Paths are explicit."""
 import argparse, json, os, sys, tempfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -66,6 +66,18 @@ def main():
             if 'prepare_joint' not in (root/'mixed.py').read_text() or 'pair75' not in (ops/'qsa_sm75_paged.py').read_text():
                 raise ValueError('Incomplete H5 overlay')
         version = 'H5 + APC' if h5 else 'H-strict'
+        h9 = ('pre9.so', 'pipeline9.so', 'refresh9.so', 'select9.py', 'qwen4_sm75_gdn.py')
+        if any((root/name).exists() for name in h9):
+            if not h5:
+                raise ValueError('H9 requires the H5 + APC base')
+            for name in (*h9, 'tree7.so', 'head7.so', 'online.so', 'offsets.so', 'ready.so',
+                         'shard.so', 'addr75.py', 'reset75.py', 'shard75.py', 'index7.py',
+                         'map0.bin', 'map1.bin', 'd7.py', 'method7'):
+                if not (root/name).is_file() or not (root/name).stat().st_size:
+                    raise FileNotFoundError(root/name)
+            if (root/'method7').read_text().strip() != '-1' or 'wide.activate(' not in (root/'rev2/k7_routes.py').read_text():
+                raise ValueError('Incomplete H9 serving overlay')
+            version = 'H9 + APC'
     print(f'SM75 {version}, TP2, K7, 3072 NVFP4, separate SiLU, max_model_len',length,flush=True)
     if args.check:return
     os.chdir(root/'rev2')

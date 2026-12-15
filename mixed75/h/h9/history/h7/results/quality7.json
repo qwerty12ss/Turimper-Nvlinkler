@@ -1,0 +1,258 @@
+[
+  {
+    "job": "cold/128-core-L",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 6,
+      "tolerant": 6,
+      "n": 6,
+      "failed": [],
+      "strict_failed": []
+    },
+    "test": {
+      "strict": 6,
+      "tolerant": 6,
+      "n": 6,
+      "failed": [],
+      "strict_failed": []
+    }
+  },
+  {
+    "job": "cold/128-core-P",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 6,
+      "tolerant": 6,
+      "n": 6,
+      "failed": [],
+      "strict_failed": []
+    },
+    "test": {
+      "strict": 6,
+      "tolerant": 6,
+      "n": 6,
+      "failed": [],
+      "strict_failed": []
+    }
+  },
+  {
+    "job": "cold/128-extras-L",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 7,
+      "tolerant": 7,
+      "n": 7,
+      "failed": [],
+      "strict_failed": []
+    },
+    "test": {
+      "strict": 7,
+      "tolerant": 7,
+      "n": 7,
+      "failed": [],
+      "strict_failed": []
+    }
+  },
+  {
+    "job": "cold/128-guide-L",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 16,
+      "tolerant": 16,
+      "n": 16,
+      "failed": [],
+      "strict_failed": []
+    },
+    "test": {
+      "strict": 16,
+      "tolerant": 16,
+      "n": 16,
+      "failed": [],
+      "strict_failed": []
+    }
+  },
+  {
+    "job": "cold/256-core-L",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 7,
+      "tolerant": 8,
+      "n": 8,
+      "failed": [],
+      "strict_failed": [
+        "git_apply_as_is"
+      ]
+    },
+    "test": {
+      "strict": 7,
+      "tolerant": 8,
+      "n": 8,
+      "failed": [],
+      "strict_failed": [
+        "git_apply_as_is"
+      ]
+    }
+  },
+  {
+    "job": "cold/256-core-P",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 7,
+      "tolerant": 8,
+      "n": 8,
+      "failed": [],
+      "strict_failed": [
+        "git_apply_as_is"
+      ]
+    },
+    "test": {
+      "strict": 7,
+      "tolerant": 8,
+      "n": 8,
+      "failed": [],
+      "strict_failed": [
+        "git_apply_as_is"
+      ]
+    }
+  },
+  {
+    "job": "cold/256-extras-L",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 14,
+      "tolerant": 16,
+      "n": 16,
+      "failed": [],
+      "strict_failed": [
+        "produced",
+        "unpacked"
+      ]
+    },
+    "test": {
+      "strict": 14,
+      "tolerant": 16,
+      "n": 16,
+      "failed": [],
+      "strict_failed": [
+        "produced",
+        "unpacked"
+      ]
+    }
+  },
+  {
+    "job": "cold/256-guide-L",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 15,
+      "tolerant": 16,
+      "n": 16,
+      "failed": [],
+      "strict_failed": [
+        "distant"
+      ]
+    },
+    "test": {
+      "strict": 15,
+      "tolerant": 16,
+      "n": 16,
+      "failed": [],
+      "strict_failed": [
+        "distant"
+      ]
+    }
+  },
+  {
+    "job": "cold/512-core-L",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 6,
+      "tolerant": 6,
+      "n": 6,
+      "failed": [],
+      "strict_failed": []
+    },
+    "test": {
+      "strict": 6,
+      "tolerant": 6,
+      "n": 6,
+      "failed": [],
+      "strict_failed": []
+    }
+  },
+  {
+    "job": "cold/512-core-P",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 6,
+      "tolerant": 6,
+      "n": 6,
+      "failed": [],
+      "strict_failed": []
+    },
+    "test": {
+      "strict": 6,
+      "tolerant": 6,
+      "n": 6,
+      "failed": [],
+      "strict_failed": []
+    }
+  },
+  {
+    "job": "cold/512-extras-L",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 14,
+      "tolerant": 15,
+      "n": 16,
+      "failed": [
+        "unpacked"
+      ],
+      "strict_failed": [
+        "produced",
+        "unpacked"
+      ]
+    },
+    "test": {
+      "strict": 14,
+      "tolerant": 15,
+      "n": 16,
+      "failed": [
+        "unpacked"
+      ],
+      "strict_failed": [
+        "produced",
+        "unpacked"
+      ]
+    }
+  },
+  {
+    "job": "cold/512-guide-L",
+    "match": true,
+    "text_equal": true,
+    "H6": {
+      "strict": 16,
+      "tolerant": 16,
+      "n": 16,
+      "failed": [],
+      "strict_failed": []
+    },
+    "test": {
+      "strict": 16,
+      "tolerant": 16,
+      "n": 16,
+      "failed": [],
+      "strict_failed": []
+    }
+  }
+]

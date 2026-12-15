@@ -1,0 +1,19 @@
+{
+  "k": 128,
+  "arm": "F",
+  "common": 1223,
+  "match": true,
+  "positions": 1222,
+  "ref_n": 1225,
+  "arm_n": 1225,
+  "ref_windows": 303,
+  "arm_windows": 303,
+  "ref_top1_errors": 0,
+  "arm_top1_errors": 0,
+  "logits": 303447040,
+  "bitdiff": 0,
+  "changed_positions": 0,
+  "mean_kl": 0.0,
+  "max_kl": 0.0,
+  "max_logit": 0.0
+}

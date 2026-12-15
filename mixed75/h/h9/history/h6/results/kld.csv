@@ -1,0 +1,4 @@
+k,mode,task,tokens,trees,rows,vocab,logits,bitwise_different,max_delta,top1_different,kl,kl_root,kl_max
+128,B,jsonedit,1223,76,608,248320,150978560,0,0,0,0.0,0.0,0.0
+256,B,diffedit,1238,85,680,248320,168857600,0,0,0,0.0,0.0,0.0
+512,S,jsonedit,1112,74,592,248320,147005440,0,0,0,0.0,0.0,0.0

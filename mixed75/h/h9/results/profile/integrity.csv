@@ -1,0 +1,7 @@
+k,gpu,timestamp,disable,flush,dropped,invalid,boundary_excluded,alloc_fail_process,nsys
+128,3,CUPTI_SUCCESS,CUPTI_SUCCESS,CUPTI_SUCCESS,0,0,0,0,Sampling buffer overflow
+128,4,CUPTI_SUCCESS,CUPTI_SUCCESS,CUPTI_SUCCESS,0,0,0,0,Sampling buffer overflow
+256,3,CUPTI_SUCCESS,CUPTI_SUCCESS,CUPTI_SUCCESS,0,0,0,0,Sampling buffer overflow
+256,4,CUPTI_SUCCESS,CUPTI_SUCCESS,CUPTI_SUCCESS,0,0,0,0,Sampling buffer overflow
+512,3,CUPTI_SUCCESS,CUPTI_SUCCESS,CUPTI_SUCCESS,0,0,0,0,Sampling buffer overflow
+512,4,CUPTI_SUCCESS,CUPTI_SUCCESS,CUPTI_SUCCESS,0,0,0,0,Sampling buffer overflow
