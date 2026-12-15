@@ -1,4 +1,4 @@
-"""Start the opt-in SM75 D, H, H-strict, H5 or H9 profile on loopback. Paths are explicit."""
+"""Start the opt-in SM75 D, H, H-strict, H5, H9 or H10 profile on loopback. Paths are explicit."""
 import argparse, json, os, sys, tempfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -78,6 +78,19 @@ def main():
             if (root/'method7').read_text().strip() != '-1' or 'wide.activate(' not in (root/'rev2/k7_routes.py').read_text():
                 raise ValueError('Incomplete H9 serving overlay')
             version = 'H9 + APC'
+    h10 = ('p7.py', 'libp7.so', 'd3_adapter.py', 'd3_k7.so', 'draft_fit.bin')
+    if any((root/name).exists() for name in h10):
+        if version != 'H9 + APC':
+            raise ValueError('H10 requires H9 with APC')
+        for name in h10:
+            if not (root/name).is_file() or not (root/name).stat().st_size:
+                raise FileNotFoundError(root/name)
+        if (sha(root/'draft_fit.bin') != '89dc8bfe0aef4b19fbdeb6ee80ad09aaa1779cfd5e73f8a33f79b4ef75be2fb9'
+                or 'S_FROM = 262144' not in (root/'p7.py').read_text()
+                or 'p7.graph(len(request.prefill_token_ids))' not in (root/'rev2/k7_routes.py').read_text()
+                or 'd3_adapter' not in (root/'d7.py').read_text()):
+            raise ValueError('Incomplete H10 serving overlay')
+        version = 'H10 + APC'
     print(f'SM75 {version}, TP2, K7, 3072 NVFP4, separate SiLU, max_model_len',length,flush=True)
     if args.check:return
     os.chdir(root/'rev2')

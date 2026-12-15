@@ -1,0 +1,7 @@
+k,task,strict_raw,strict_review,H9_runs,H9_raw,H9_review,H9_distinct_output_ids_digest,H9_distinct_answer_sha256,H9_ids_vs_strict,H9_answer_vs_strict,H10_runs,H10_raw,H10_review,H10_distinct_output_ids_digest,H10_distinct_answer_sha256,H10_ids_vs_strict,H10_answer_vs_strict,pairs,pairs_exact_ids,pairs_exact_answer
+256,guide,16,16,3,15 15 15,16 16 16,1,1,0,0,3,15 15 15,16 16 16,1,1,0,0,3,3,3
+256,print,14,16,3,14 14 14,16 16 16,1,1,0,0,3,14 14 14,16 16 16,1,1,0,0,3,3,3
+256,scene,16,16,3,16 16 16,16 16 16,1,1,0,0,3,16 16 16,16 16 16,1,1,0,0,3,3,3
+512,guide,16,16,3,16 16 16,16 16 16,1,1,0,0,3,16 16 16,16 16 16,1,1,0,0,3,3,3
+512,print,14,16,3,14 14 14,15 15 15,1,1,0,0,3,14 14 14,15 15 15,1,1,0,0,3,3,3
+512,scene,16,16,3,16 16 16,16 16 16,1,1,0,0,3,16 16 16,16 16 16,1,1,0,0,3,3,3

@@ -1,0 +1,12 @@
+--- a/router.py
++++ b/router.py
+@@ -59,3 +59,3 @@
+     QWEN4_FP8: {
+-        'name': 'Qwen4-35B-A3B · FP8 + 30% NVFP4 · H9 + APC · GDN + HC75 · DFlash2 K7 · TP2',
++        'name': 'Qwen4-35B-A3B · FP8 + 30% NVFP4 · H10 + APC · GDN + HC75 · DFlash2 K7 · TP2',
+         'engine': 'vLLM', 'context': 524288, 'vision': True, 'video_frames': 0,
+@@ -64,3 +64,3 @@
+         'command': ['/opt/vllm-2080ti/venv/bin/python', '-u', 'serve.py'],
+-        'cwd': str(ROOT / 'qwen4-mixed75-h9-apc'),
++        'cwd': str(ROOT / 'qwen4-mixed75-h10-apc'),
+     },
