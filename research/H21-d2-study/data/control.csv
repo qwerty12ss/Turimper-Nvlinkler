@@ -1,0 +1,8 @@
+group,name,rows,windows,orig_taken,ref_taken,acc_mismatch,top1_id_mismatch,top16_set_mismatch,top16_hit_mismatch,missing_vocab
+test,maze,17660,4719,13459,13459,2,19,209,1,399
+test,route,1325,462,901,901,0,2,17,0,2
+hold,briefing,9595,4309,5304,5304,0,21,119,2,153
+train,dash,4835,1255,3726,3722,2,4,64,1,140
+train,notes,11927,3690,8377,8378,3,17,180,1,232
+train,sched,6723,1781,5234,5233,1,5,110,3,129
+train,repair,8937,2521,6680,6680,0,9,120,0,132

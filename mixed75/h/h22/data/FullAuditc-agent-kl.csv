@@ -1,0 +1,13 @@
+ref,variant,n,m,common,positions,same_bits,bad_argmax,changed_ids,changed_logits,max_abs,mean,p95,max
+FullAuditcH15-000,FullAuditcWSP_11-000,538,538,538,538,538,0,0,0,0.0,0.0,0.0,0.0
+FullAuditcH15-001,FullAuditcWSP_11-001,16,16,16,16,16,0,0,0,0.0,0.0,0.0,0.0
+FullAuditcH15-002,FullAuditcWSP_11-002,187,187,187,187,187,0,0,0,0.0,0.0,0.0,0.0
+FullAuditcH15-003,FullAuditcWSP_11-003,535,535,535,535,535,0,0,0,0.0,0.0,0.0,0.0
+FullAuditcH15-004,FullAuditcWSP_11-004,16,16,16,16,16,0,0,0,0.0,0.0,0.0,0.0
+FullAuditcH15-005,FullAuditcWSP_11-005,173,173,173,173,173,0,0,0,0.0,0.0,0.0,0.0
+FullAuditcH15-006,FullAuditcWSP_11-006,1797,1797,1797,1797,1797,0,0,0,0.0,0.0,0.0,0.0
+FullAuditcH15-007,FullAuditcWSP_11-007,16,16,16,16,16,0,0,0,0.0,0.0,0.0,0.0
+FullAuditcH15-008,FullAuditcWSP_11-008,207,207,207,207,207,0,0,0,0.0,0.0,0.0,0.0
+FullAuditcH15-009,FullAuditcWSP_11-009,304,304,304,304,304,0,0,0,0.0,0.0,0.0,0.0
+FullAuditcH15-010,FullAuditcWSP_11-010,16,16,16,16,16,0,0,0,0.0,0.0,0.0,0.0
+FullAuditcH15-011,FullAuditcWSP_11-011,148,148,148,148,148,0,0,0,0.0,0.0,0.0,0.0

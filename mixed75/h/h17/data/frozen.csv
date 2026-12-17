@@ -1,0 +1,9 @@
+group,task,mode,n,base,extra,wins,losses,gain_pct
+hold,briefing,token,4309,5304,11,61,47,0.11443
+hold,briefing,online,4309,5304,50,152,100,0.52013
+hold,briefing,all_0_3,4309,5304,53,212,183,0.55134
+hold,briefing,all_1_3,4309,5304,46,218,195,0.47852
+hold,ledger,token,5766,16714,21,125,104,0.09342
+hold,ledger,online,5766,16714,368,502,312,1.63701
+hold,ledger,all_0_3,5766,16714,498,587,373,2.2153
+hold,ledger,all_1_3,5766,16714,524,608,388,2.33096

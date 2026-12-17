@@ -1,0 +1,9 @@
+kind,group,pairs,different,one_on_path,one_on_path_different,both_in_top16_different
+siblings,all,95154,82149,26080,21429,18616
+siblings,train,39944,34018,12490,10207,8530
+same_token_different_parent,all,4280,1758,1521,513,531
+same_token_different_parent,train,2089,838,745,252,267
+siblings,test,19659,16241,6098,4842,5096
+same_token_different_parent,test,1138,458,459,143,187
+siblings,hold,35551,31890,7492,6380,4990
+same_token_different_parent,hold,1053,462,317,118,77

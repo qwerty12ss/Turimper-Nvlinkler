@@ -1,0 +1,12 @@
+test,enabled,covered,cached,quick,input_equal,output_equal,generated
+missing,0,0,0,0,True,True,126
+first_a,1,0,0,0,True,True,126
+again_a,1,4801,4608,2,True,True,126
+first_b,1,0,0,0,True,True,126
+return_a,1,4801,4608,2,True,True,126
+other_user,1,0,0,0,True,True,126
+bad_signature,0,0,4608,2,True,True,126
+expired,0,0,4608,2,True,True,126
+unsigned,0,0,4608,2,True,True,126
+return_b,1,4801,4608,2,True,True,126
+bad_salt,0,0,4608,2,True,True,126

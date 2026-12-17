@@ -1,0 +1,12 @@
+grad A 1.1102230246251565e-16
+grad B 2.220446049250313e-16
+grad C 7.105427357601002e-15
+gradient verified
+164816 [('n', 0), ('anchor', 4), ('path', 8), ('gold', 40), ('stamp', 72), ('pad', 76), ('ids', 80), ('unary', 528), ('h', 976), ('teacher', 29648), ('y', 62416), ('coef', 95184), ('state', 99280)]
+pretrained scale tensor(0.1025) tensor(0.5877) tensor(0.8492)
+1 {'rows': 980, 'available': 840, 'packets': 7, 'steps': {'P': 7}, 'teacher_hits': 0, 'teacher_rows': 0, 'norm_err': 0.0, 'ms': [19.6865, 22.4752, 22.8378], 'cpu_ms': 137.858, 'rms': {'P': 0.00027841}}
+2 {'rows': 980, 'available': 840, 'packets': 7, 'steps': {'C': 7}, 'teacher_hits': 70, 'teacher_rows': 980, 'norm_err': 0.00020733462588395923, 'ms': [50.932, 91.1051, 105.3984], 'cpu_ms': 410.014, 'rms': {'C': 0.00209943}}
+4 {'rows': 980, 'available': 840, 'packets': 7, 'steps': {'A': 7, 'B': 7}, 'teacher_hits': 70, 'teacher_rows': 980, 'norm_err': 0.00020733462588395923, 'ms': [52.0234, 69.9093, 74.5978], 'cpu_ms': 391.451, 'rms': {'A': 0.00061855, 'B': 0.00173859}}
+6 {'rows': 980, 'available': 840, 'packets': 7, 'steps': {'C': 7, 'A': 7, 'B': 7}, 'teacher_hits': 70, 'teacher_rows': 980, 'norm_err': 0.00020733462588395923, 'ms': [55.8641, 76.5418, 85.0306], 'cpu_ms': 392.3, 'rms': {'C': 0.00209905, 'A': 0.00061855, 'B': 0.00173858}}
+7 {'rows': 980, 'available': 840, 'packets': 7, 'steps': {'P': 7, 'C': 7, 'A': 7, 'B': 7}, 'teacher_hits': 70, 'teacher_rows': 980, 'norm_err': 0.00020733462588395923, 'ms': [69.531, 75.3045, 76.3033], 'cpu_ms': 478.538, 'rms': {'P': 0.00027841, 'C': 0.00209905, 'A': 0.00061855, 'B': 0.00173858}}
+fit OK

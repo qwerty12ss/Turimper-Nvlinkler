@@ -1,0 +1,3 @@
+check top16 median,p95,max [0.00209522 0.00565996 0.00785065]
+reround 3.24249267578125e-05 seconds 23.024095130000205
+{'slot': 0, 'n': 847, 'top1': 52, 'top16': 92, 'possible16': 94, 'stable16': 92, 'top64': 423, 'top256': 644, 'top1024': 752, 'median_rank': 65, 'median_margin': 1.7290592193603516, 'gap01': 106, 'gap1': 279}

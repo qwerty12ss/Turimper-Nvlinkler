@@ -1,0 +1,13 @@
+ref,variant,n,m,common,positions,same_bits,bad_argmax,changed_ids,changed_logits,max_abs,mean,p95,max
+H15-256-guide-audit,H18-256-guide-audit,6584,6584,6584,6584,6584,0,0,0,0.0,0.0,0.0,0.0
+H15-256-guide-audit,H18-256-guide-fastcheck,6584,6584,6584,6584,6584,0,0,0,0.0,0.0,0.0,0.0
+H15-256-print-audit,H18-256-print-audit,10933,10933,10933,10933,10933,0,0,0,0.0,0.0,0.0,0.0
+H15-256-print-audit,H18-256-print-fastcheck,10933,10933,10933,10933,10933,0,0,0,0.0,0.0,0.0,0.0
+H15-256-scene-audit,H18-256-scene-audit,5171,5171,5171,5171,5171,0,0,0,0.0,0.0,0.0,0.0
+H15-256-scene-audit,H18-256-scene-fastcheck,5171,5171,5171,5171,5171,0,0,0,0.0,0.0,0.0,0.0
+H15-512-guide-audit,H18-512-guide-audit,2693,2693,2693,2693,2693,0,0,0,0.0,0.0,0.0,0.0
+H15-512-guide-audit,H18-512-guide-fastcheck,2693,2693,2693,2693,2693,0,0,0,0.0,0.0,0.0,0.0
+H15-512-print-audit,H18-512-print-audit,9256,9256,9256,9256,9256,0,0,0,0.0,0.0,0.0,0.0
+H15-512-print-audit,H18-512-print-fastcheck,9256,9256,9256,9256,9256,0,0,0,0.0,0.0,0.0,0.0
+H15-512-scene-audit,H18-512-scene-audit,12592,12592,12592,12592,12592,0,0,0,0.0,0.0,0.0,0.0
+H15-512-scene-audit,H18-512-scene-fastcheck,12592,12592,12592,12592,12592,0,0,0,0.0,0.0,0.0,0.0

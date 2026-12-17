@@ -1,0 +1,10 @@
+node,coverage,n,selector_correct,slot_ge2,side,inj_parent
+otherleaf,top16,3008,1498,3008,1976,166
+internal,top16,5213,421,3873,358,106
+internal,out,901,0,540,42,9
+node7,top16,958,648,958,669,44
+otherleaf,head,1846,0,1846,1266,239
+internal,head,4893,0,2910,322,103
+otherleaf,out,150,0,150,79,4
+node7,head,323,0,323,247,36
+node7,out,29,0,29,19,1

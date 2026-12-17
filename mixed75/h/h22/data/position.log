@@ -1,0 +1,3 @@
+3075 861 14342 Counter({'reached': 13481, 'accepted': 11267, 'failed': 2214, 'missing': 847, 'overruled': 742, 'missed_1': 367, 'missed_2': 366, 'uncertain': 343, 'missed_3_4': 315, 'missed_later': 293, 'prior_missing': 26})
+one extra upper bound 6.003346813554595
+additional verified per window for +20% against H15 0.5391270897495932
