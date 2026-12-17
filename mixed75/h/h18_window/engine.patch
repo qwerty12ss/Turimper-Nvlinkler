@@ -1,0 +1,86 @@
+--- a/graph14.py
++++ b/graph14.py
+@@ -10,6 +10,8 @@
+ split=False
+ handle=None
+ def prepare(key):
++    import window18
++    key=window18.capture(key)
+     global split,handle,rank,local,peer,calls
+     calls=0
+     mixwrap.proj14=lib.paired13 if key in ('b','s') else mixwrap.h12_pairmix.paired13
+@@ -23,6 +25,9 @@
+         assert rank in (0,1)
+         peer=handle.get_buffer(rank^1,(8,5120),local.dtype)
+ def report(key):
++    import window18
++    window18.report(key)
++    key=window18.capture(key)
+     print('H14 capture',key,'W13',mixwrap.n14,'PLE',calls,flush=True)
+     if key in ('b','s'):assert mixwrap.n14==38,mixwrap.n14
+     if key in ('U','V'):assert calls==1,calls
+--- a/hcfast.py
++++ b/hcfast.py
+@@ -125,6 +125,8 @@
+     if want_packed and invalid.item():raise RuntimeError("HC13 re-pack failed")
+     packed=want_packed
+ def run(m,xn,audit=False):
++    import window18
++    if not audit and "hc" in window18.spec(window18.arm) and torch.cuda.is_current_stream_capturing():return window18.hc(m,xn)
+     assert xn.dtype==torch.float16 and xn.shape==(8,8192) and xn.is_contiguous()
+     if DOWN>=0:
+         p=parts(xn,dlayer(m).weight,DOWN,SPLITS)
+--- a/wide.py
++++ b/wide.py
+@@ -126,7 +126,8 @@
+     check((d7.tree if d7.mode in ('P','T') else library).walk_tree(tree.data_ptr(),target.data_ptr(),ids.data_ptr(),
+                             path.data_ptr(),out.data_ptr(),count.data_ptr(),
+                             stats.data_ptr(),stream()))
+-    d7.learn(out,count)
++    import window18
++    window18.learn(d7,out,count)
+     k7log.emit(path,count)
+     commit(count)
+     sampled.copy_(out.view_as(sampled))
+--- a/rev2/k7_routes.py
++++ b/rev2/k7_routes.py
+@@ -25,6 +25,8 @@
+  assert len(MAP)==len(BANKS)==40
+  import hcfast
+  hcfast.install(model)
++ import window18
++ window18.install(model)
+  current=torch.full((40,8,8),-1,dtype=torch.int32,device='cuda')
+ 
+  if CFG.get('HYBRID_EMBED')=='1':
+@@ -114,6 +116,8 @@
+ 
+ 
+ def finish():
++    import window18
++    window18.pack(False)
+     global tag, total, graph, other
+     if tag is None:
+         return
+@@ -190,6 +194,8 @@
+             # chunks also depends on the multimodal scheduler.
+             pool.hot.chunks = borrow.calls
+             h13.handoff(pool,borrow)
++            import window18
++            window18.start()
+     else:
+         if collector is not None:
+             collector.decode(current, real)
+--- a/.build/site/vllm/model_executor/layers/logits_processor.py
++++ b/.build/site/vllm/model_executor/layers/logits_processor.py
+@@ -232,8 +232,8 @@
+                 "non-positive logit scaling factors."
+             )
+         tp_size = lm_head.tp_size
+-
+-        logits = self._apply_head(lm_head, hidden_states, embedding_bias)
++        import window18
++        logits = window18.maybehead(self._apply_head,lm_head,hidden_states,embedding_bias)
+         if self.soft_cap is not None:
+             logits = torch.tanh(logits / self.soft_cap) * self.soft_cap
+         if self.scale != 1.0:

@@ -1,0 +1,31 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi8ELi16EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi8ELi16EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 18688 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 59.737 ms
+ptxas info    : Compiling entry function '_ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi8ELi8EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi8ELi8EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 9344 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 49.211 ms
+ptxas info    : Compiling entry function '_ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi8ELi4EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi8ELi4EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 1 barriers, 4672 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 47.518 ms
+ptxas info    : Compiling entry function '_ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi4ELi16EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi4ELi16EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 1 barriers, 17664 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 50.533 ms
+ptxas info    : Compiling entry function '_ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi4ELi8EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi4ELi8EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 1 barriers, 8832 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 51.004 ms
+ptxas info    : Compiling entry function '_ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi4ELi4EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN34_GLOBAL__N__602151ab_7_fast_cu_run8scan4608ILi4ELi4EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 4416 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 46.272 ms

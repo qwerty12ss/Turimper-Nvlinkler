@@ -1,0 +1,7 @@
+k,task,tokens,json_fields,required,answer_sha256,identical,max_48gram_count,triple_block
+256,guide,6584,5,narration,666b430a63a028daf7d13c46eb2d6d68b36123a1ba69eb2318dfcd351c2be417,True,2,False
+256,print,10933,12,source_ppi,060204a6128d102ccf23ad72aa3f17869dd7127f021450b335733001c5fdb214,True,2,False
+256,scene,5171,7,js,0a37483bb6111b6e2178d11abdcdba34c8fefc246e83e677efa85ec055483862,True,2,False
+512,guide,2693,5,narration,2925489b501deb99295ce8857a1620a4e87e6fce51eb282dab4b2bec1c1e934a,True,1,False
+512,print,9256,12,source_ppi,18e28dd74b525a11df687def359c0ab81bebba0587c4b602f99a94c2ce37ac8c,True,2,False
+512,scene,12592,7,js,c764267015e4f1da570f14cc15f0e72200f5e6738801ff801c55717a7aa6d9b2,True,4,False

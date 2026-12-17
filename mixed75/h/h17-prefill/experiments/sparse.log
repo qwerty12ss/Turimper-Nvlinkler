@@ -1,0 +1,20 @@
+8192 35 edge exact
+8192 2051 edge exact
+131072 uniform ref 11.4167 ms 0.0 % saved
+131072 uniform a1 11.6282 ms -1.84 % saved
+131072 uniform a2 11.5256 ms -1.38 % saved
+131072 reuse ref 10.5062 ms 0.0 % saved
+131072 reuse a1 10.7003 ms -1.87 % saved
+131072 reuse a2 10.7336 ms -1.5 % saved
+262144 uniform ref 11.5814 ms 0.0 % saved
+262144 uniform a1 11.8059 ms -1.88 % saved
+262144 uniform a2 11.8336 ms -1.49 % saved
+262144 reuse ref 10.6209 ms 0.0 % saved
+262144 reuse a1 10.8144 ms -1.84 % saved
+262144 reuse a2 10.7731 ms -1.46 % saved
+524288 uniform ref 11.6982 ms 0.0 % saved
+524288 uniform a1 11.9323 ms -1.96 % saved
+524288 uniform a2 11.8989 ms -1.73 % saved
+524288 reuse ref 10.6481 ms 0.0 % saved
+524288 reuse a1 10.8308 ms -1.89 % saved
+524288 reuse a2 10.7987 ms -1.59 % saved

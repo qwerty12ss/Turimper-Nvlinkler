@@ -1,0 +1,33 @@
+GDN 0 exact x3 chained x3 repeats
+GDN 1 exact x3 chained x3 repeats
+GDN 2 exact x3 chained x3 repeats
+GDN 3 exact x3 chained x3 repeats
+ties 4 ok
+ties 28 ok
+ties 43 ok
+ties 113 ok
+ties 118 ok
+5 ok
+10 ok
+15 ok
+20 ok
+25 ok
+30 ok
+35 ok
+40 ok
+45 ok
+50 ok
+55 ok
+60 ok
+65 ok
+70 ok
+75 ok
+80 ok
+85 ok
+90 ok
+95 ok
+100 ok
+105 ok
+110 ok
+113 ok
+PASS

@@ -1,0 +1,4 @@
+hw/head.so abd42e3e1da9d0bc4685f68135ff486ce4a39fdcc01f9fa87b4615fbb9dcad88  -
+lab/checkpatch2/head18.so abd42e3e1da9d0bc4685f68135ff486ce4a39fdcc01f9fa87b4615fbb9dcad88  -
+hw/fuse.so d9942e320080694288ac39823c6be32cac87f1ab9c4c5ddaa69a4352db8b2a03  -
+lab/checkpatch2/fuse18.so d9942e320080694288ac39823c6be32cac87f1ab9c4c5ddaa69a4352db8b2a03  -

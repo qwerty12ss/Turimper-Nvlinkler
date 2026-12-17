@@ -1,0 +1,79 @@
+--- a/alias14.py
++++ b/alias14.py
+@@ -94 +94 @@
+-            if d.mode in ('F','P') and d.method<0:
++            if d.mode in ('F','P','Q') and d.method<0:
+--- a/stage13.py
++++ b/stage13.py
+@@ -92 +92 @@
+-        if d.mode in ('F','P') and d.method<0:
++        if d.mode in ('F','P','Q') and d.method<0:
+--- a/wide.py
++++ b/wide.py
+@@ -56 +56 @@
+-def propose(ids,scores,draft,unary):
++def propose(ids,scores,draft,unary,anchor):
+@@ -62 +62 @@
+-    if d7.mode in ('P','T'):
++    if d7.mode in ('P','T','Q'):
+@@ -64 +64 @@
+-        check(d7.tree.propose_tree(tree.data_ptr(),ids.data_ptr(),scores.data_ptr(),unary.data_ptr(),packed.data_ptr(),stream()))
++        check(d7.tree.propose_tree(tree.data_ptr(),ids.data_ptr(),scores.data_ptr(),unary.data_ptr(),packed.data_ptr(),stream(),anchor.data_ptr()))
+@@ -126 +126 @@
+-    check((d7.tree if d7.mode in ('P','T') else library).walk_tree(tree.data_ptr(),target.data_ptr(),ids.data_ptr(),
++    check((d7.tree if d7.mode in ('P','T','Q') else library).walk_tree(tree.data_ptr(),target.data_ptr(),ids.data_ptr(),
+--- a/.build/site/vllm/model_executor/layers/logits_processor.py
++++ b/.build/site/vllm/model_executor/layers/logits_processor.py
+@@ -317 +317 @@
+-            if d7.mode in ('F','P') and hidden_states.shape==(7,2048):
++            if d7.mode in ('F','P','Q') and hidden_states.shape==(7,2048):
+@@ -340,0 +341,9 @@
++        if span and d7.mode=='Q' and hidden_states.shape==(7,2048):
++            import fast19
++            assert k==16 and lm_head.tp_size==2 and not return_log_probs
++            val,loc=_topk(logits,32)
++            packet=fast19.pack(val,loc,d7.chosen,lm_head.shard_indices.org_vocab_start_index)
++            ii,vv=fast19.merge(tensor_model_parallel_all_gather(packet,dim=0))
++            if self.scale != 1.0:vv=vv*self.scale
++            if self.soft_cap is not None:vv=torch.tanh(vv/self.soft_cap)*self.soft_cap
++            return ii,vv
+@@ -342 +351 @@
+-        if span and d7.mode in ('F','P') and hidden_states.shape==(7,2048):
++        if span and d7.mode in ('F','P','Q') and hidden_states.shape==(7,2048):
+--- a/.build/site/vllm/model_executor/models/qwen3_dflash2.py
++++ b/.build/site/vllm/model_executor/models/qwen3_dflash2.py
+@@ -369,0 +370 @@
++    EXTRA19: tl.constexpr,
+@@ -387 +388,6 @@
+-    if step == 0:
++    pos_hidden = position
++    first = step == 0
++    if EXTRA19:
++        pos_hidden = req_idx * 7 + tl.where(step >= 7, step - 7, step)
++        first = first | (step == 7)
++    if first:
+@@ -398 +404 @@
+-    hidden = tl.load(hidden_ptr + position * RANK + r, mask=r_mask, other=0.0)
++    hidden = tl.load(hidden_ptr + pos_hidden * RANK + r, mask=r_mask, other=0.0)
+@@ -450,0 +457 @@
++        EXTRA19=steps==9 and top_k==16 and hidden.numel()==num_reqs*7*rank,
+--- a/.build/site/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py
++++ b/.build/site/vllm/v1/worker/gpu/spec_decode/dflash2/speculator.py
+@@ -265,5 +265,9 @@
+-        candidate_ids = candidate_ids.view(
+-            num_reqs, self.num_speculative_steps, self.top_k
+-        )
+-        unary_logits = unary_logits.view_as(candidate_ids)
+-        scores = self._score_candidates(candidate_ids, unary_logits, hidden_states)
++        import d7
++        extra19=d7.mode=='Q'
++        if extra19:assert num_reqs==1 and self.num_speculative_steps==7 and self.top_k==16
++        candidate_ids=candidate_ids.view(num_reqs,9 if extra19 else self.num_speculative_steps,self.top_k)
++        unary_logits=unary_logits.view_as(candidate_ids)
++        scores=self._score_candidates(candidate_ids,unary_logits,hidden_states)
++        if extra19:
++            import fast19
++            candidate_ids,unary_logits,scores=fast19.choose(candidate_ids,unary_logits,scores)
+@@ -292 +296 @@
+-            wide.propose(candidate_ids,scores,self.draft_tokens,unary_logits)
++            wide.propose(candidate_ids,scores,self.draft_tokens,unary_logits,self.input_buffers.input_ids)

@@ -1,0 +1,13 @@
+19122026 normal exact x2
+ref 3.45136 ms 0.0 % saved
+b2-142 2.73322 ms 20.64 % saved
+b2-144 2.72227 ms 20.95 % saved
+b2-182 2.87295 ms 16.57 % saved
+b2-184 2.81564 ms 17.6 % saved
+b2-242 3.89022 ms -13.33 % saved
+b2-244 3.77391 ms -9.33 % saved
+b2-282 3.83881 ms -11.57 % saved
+b2-284 3.80477 ms -10.28 % saved
+19122027 zero exact x2
+19122028 sparse exact x2
+19122029 slow exact x2

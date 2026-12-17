@@ -1,0 +1,8 @@
+39457 normal exact x2
+ref 3.59734 ms 0.0 % saved
+b6-24 2.38961 ms 33.5 % saved
+b8-240 2.32476 ms 35.35 % saved
+b8-241 2.32563 ms 35.24 % saved
+39458 zero exact x2
+39459 sparse exact x2
+39460 slow exact x2

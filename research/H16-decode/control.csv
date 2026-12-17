@@ -1,0 +1,7 @@
+k,task,tokens,same_ids,same_text,same_request,same_image,same_input,same_output_hashes,same_accept_lengths,same_tp_data,verified,windows,eligible
+256,guide,6584,True,True,True,True,True,True,True,True,2175,2174,2173
+256,print,10933,True,True,True,True,True,True,True,True,3314,3313,3312
+256,scene,5171,True,True,True,True,True,True,True,True,1685,1684,1684
+512,guide,2693,True,True,True,True,True,True,True,True,1024,1023,1021
+512,print,9256,True,True,True,True,True,True,True,True,2861,2860,2859
+512,scene,12592,True,True,True,True,True,True,True,True,3811,3810,3809

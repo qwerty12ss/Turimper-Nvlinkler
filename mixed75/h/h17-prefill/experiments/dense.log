@@ -1,0 +1,30 @@
+8192 992 rand exact
+H17 0.69324 ms 0.0 % saved
+C1 0.37763 ms 45.44 % saved
+compact 0.67678 ms 2.58 % saved
+8192 64 ties exact
+16384 992 rand exact
+H17 1.40962 ms 0.0 % saved
+C1 0.7419 ms 47.25 % saved
+compact 0.97367 ms 31.06 % saved
+16384 64 ties exact
+24576 672 rand exact
+H17 1.46814 ms 0.0 % saved
+C1 0.78861 ms 46.24 % saved
+compact 0.85593 ms 41.83 % saved
+24576 64 ties exact
+32768 512 rand exact
+H17 1.49407 ms 0.0 % saved
+C1 0.80951 ms 45.79 % saved
+compact 0.79667 ms 46.73 % saved
+32768 64 ties exact
+40960 400 rand exact
+H17 1.46682 ms 0.0 % saved
+C1 0.89528 ms 38.95 % saved
+compact 0.82172 ms 43.98 % saved
+40960 64 ties exact
+49152 336 rand exact
+H17 1.4575 ms 0.0 % saved
+C1 0.89683 ms 38.67 % saved
+compact 0.78797 ms 46.19 % saved
+49152 64 ties exact

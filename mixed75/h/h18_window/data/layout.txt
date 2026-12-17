@@ -1,0 +1,8 @@
+Window18 verified {'qkvz': 30, 'out': 40, 'qsa': 10} 1
+0 b captured {'qkvz': 30, 'out': 40, 'qsa': 10}
+0 B captured {'qkvz': 30, 'out': 40, 'qsa': 10}
+roundtrip 0 80 10 exact 8.901423931121826 10.492720127105713
+Window18 verified {'qkvz': 30, 'out': 40, 'qsa': 10} 1
+1 b captured {'qkvz': 30, 'out': 40, 'qsa': 10}
+1 B captured {'qkvz': 30, 'out': 40, 'qsa': 10}
+roundtrip 1 80 10 exact 8.901456356048584 10.473231792449951

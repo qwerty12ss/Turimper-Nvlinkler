@@ -1,0 +1,20 @@
+113 consecutive chunks, outputs and states exact, alternate stream, graph decline, guards PASS
+top512 4608 3632 mixed retry n/a exact x5
+top512 16384 1024 mixed retry n/a exact x5
+top512 32256 512 mixed retry n/a exact x5
+top512 49088 336 mixed retry n/a exact x5
+top512 49152 336 mixed retry 38 exact x5
+top512 49536 336 mixed retry 38 exact x5
+top512 64512 256 mixed retry 29 exact x5
+top512 130176 128 mixed retry 15 exact x5
+top512 137216 112 mixed retry 13 exact x5
+top512 4608 3632 repeated retry n/a exact x5
+top512 16384 1024 repeated retry n/a exact x5
+top512 32256 512 repeated retry n/a exact x5
+top512 49088 336 repeated retry n/a exact x5
+top512 49152 336 repeated retry 0 exact x5
+top512 49536 336 repeated retry 0 exact x5
+top512 64512 256 repeated retry 0 exact x5
+top512 130176 128 repeated retry 128 exact x5
+top512 137216 112 repeated retry 0 exact x5
+PASS

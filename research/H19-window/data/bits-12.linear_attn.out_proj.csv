@@ -1,0 +1,2 @@
+label,name,count,min,max,entropy,unique,groups,shift,side12,side11,rare11,rare12
+12.linear_attn.out_proj,0,8388608,0,18328,10.565112821761122,4360,65536,412,13,47330,4207807,719

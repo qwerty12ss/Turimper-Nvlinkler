@@ -1,0 +1,13 @@
+7824 normal exact x2
+ref 3.299 ms 0.0 % saved
+fast-408 2.52915 ms 23.08 % saved
+b6-24 2.23999 ms 32.96 % saved
+b7-12 3.21076 ms 3.32 % saved
+b7-14 3.17339 ms 5.13 % saved
+b7-22 3.02391 ms 9.88 % saved
+b7-24 3.03395 ms 8.08 % saved
+b7-42 3.27579 ms 0.49 % saved
+b7-44 3.19759 ms 3.42 % saved
+7825 zero exact x2
+7826 sparse exact x2
+7827 slow exact x2

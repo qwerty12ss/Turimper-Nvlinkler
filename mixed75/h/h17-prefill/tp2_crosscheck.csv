@@ -1,0 +1,13 @@
+k,comparison,ref,variant,n,m,common,positions,same_bits,bad_argmax,changed_ids,changed_logits,max_abs,mean,p95,max
+128,H17_cold_warm,bits128p0-000-fox-18,bits128p0-001-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+128,PP_cold_warm,bits128p3-000-fox-18,bits128p3-001-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+128,archived_H15_warm,new128-005-fox-18,bits128p3-001-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+128,archived_H17_warm,new128-006-fox-18,bits128p3-001-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+256,H17_cold_warm,bits256p0-000-fox-18,bits256p0-001-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+256,PP_cold_warm,bits256p3-000-fox-18,bits256p3-001-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+256,archived_H15_warm,new256-005-fox-18,bits256p3-001-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+256,archived_H17_warm,new256-006-fox-18,bits256p3-001-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+512,H17_cold_warm,bits512p0-000-fox-18,bits512p0-001-fox-18,50,50,50,50,50,0,0,0,0.0,0.0,0.0,0.0
+512,PP_cold_warm,bits512p3-000-fox-18,bits512p3-001-fox-18,50,50,50,50,50,0,0,0,0.0,0.0,0.0,0.0
+512,archived_H15_warm,new512-005-fox-18,bits512p3-001-fox-18,50,50,50,50,50,0,0,0,0.0,0.0,0.0,0.0
+512,archived_H17_warm,new512-006-fox-18,bits512p3-001-fox-18,50,50,50,50,50,0,0,0,0.0,0.0,0.0,0.0

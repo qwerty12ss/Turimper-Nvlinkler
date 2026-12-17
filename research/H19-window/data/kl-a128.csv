@@ -1,0 +1,4 @@
+ref,variant,n,m,common,positions,same_bits,bad_argmax,changed_ids,changed_logits,max_abs,mean,p95,max
+aba128-009-fox-18,aba128-010-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+aba128-009-fox-18,aba128-011-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+aba128-009-fox-18,aba128-012-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0

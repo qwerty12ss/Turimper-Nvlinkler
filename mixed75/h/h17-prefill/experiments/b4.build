@@ -1,0 +1,21 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z5sweepILi8ELi4ELb0EEvPK6__halfS2_S2_PKfS4_PfPS0_S5_PKlf' for 'sm_75'
+ptxas info    : Function properties for _Z5sweepILi8ELi4ELb0EEvPK6__halfS2_S2_PKfS4_PfPS0_S5_PKlf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 9856 bytes smem, 428 bytes cmem[0]
+ptxas info    : Compile time = 55.761 ms
+ptxas info    : Compiling entry function '_Z5sweepILi8ELi2ELb0EEvPK6__halfS2_S2_PKfS4_PfPS0_S5_PKlf' for 'sm_75'
+ptxas info    : Function properties for _Z5sweepILi8ELi2ELb0EEvPK6__halfS2_S2_PKfS4_PfPS0_S5_PKlf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 9856 bytes smem, 428 bytes cmem[0]
+ptxas info    : Compile time = 34.760 ms
+ptxas info    : Compiling entry function '_Z5sweepILi4ELi4ELb0EEvPK6__halfS2_S2_PKfS4_PfPS0_S5_PKlf' for 'sm_75'
+ptxas info    : Function properties for _Z5sweepILi4ELi4ELb0EEvPK6__halfS2_S2_PKfS4_PfPS0_S5_PKlf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 1 barriers, 9088 bytes smem, 428 bytes cmem[0]
+ptxas info    : Compile time = 53.937 ms
+ptxas info    : Compiling entry function '_Z5sweepILi4ELi2ELb0EEvPK6__halfS2_S2_PKfS4_PfPS0_S5_PKlf' for 'sm_75'
+ptxas info    : Function properties for _Z5sweepILi4ELi2ELb0EEvPK6__halfS2_S2_PKfS4_PfPS0_S5_PKlf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 9088 bytes smem, 428 bytes cmem[0]
+ptxas info    : Compile time = 35.271 ms

@@ -1,0 +1,10 @@
+74462 normal exact x2
+ref 3.59013 ms 0.0 % saved
+fast-408 2.7122 ms 23.75 % saved
+b6-22 2.43348 ms 31.6 % saved
+b6-24 2.37914 ms 33.34 % saved
+b6-42 2.44901 ms 31.7 % saved
+b6-44 2.41705 ms 32.42 % saved
+74463 zero exact x2
+74464 sparse exact x2
+74465 slow exact x2

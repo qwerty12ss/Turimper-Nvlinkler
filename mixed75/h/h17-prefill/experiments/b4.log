@@ -1,0 +1,11 @@
+7441 normal exact x2
+ref 3.54632 ms 0.0 % saved
+b3-44 2.69985 ms 23.84 % saved
+b3-84 2.85106 ms 19.55 % saved
+b4-42 2.84801 ms 19.55 % saved
+b4-44 2.84178 ms 19.58 % saved
+b4-82 2.96177 ms 16.18 % saved
+b4-84 2.96164 ms 16.36 % saved
+7442 zero exact x2
+7443 sparse exact x2
+7444 slow exact x2

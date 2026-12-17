@@ -1,0 +1,2 @@
+k,tag,phase,effort,prompt,image_tokens,generated,cached,prefill_s,ttft_s,visible_s,wall_s,decode_tps,accepted_pct,accepted,drafted,windows,window_ms,id_hash,text_hash,reuse,stopped,mismatch,reasoning
+256,candidatea256-000-fox-18,live1trace,high,262144,1024,68,260352,0.8116954649995023,1.169974292999541,1.523015017999569,1.559254368999973,145.4085971268445,35.714285714285715,50.0,140.0,20.0,23.03852775003179,b295b49abf2e75304709e1d07a8a1dac8f0a45f9bf4280d03b41d811e824b7a4,6927f63ea3c4e84d1461a2243c9ee0ab7ff0d76127eb0fcf1ea1c8f9e6381a5d,0,True,0,63

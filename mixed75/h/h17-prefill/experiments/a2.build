@@ -1,0 +1,6 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z7groupedILi3ELb0EEvPK6__halfPKvS4_PKiS6_S6_PvS7_S7_S2_S2_ffxxxxxxxxxxxxxxiiiiiiiiii' for 'sm_75'
+ptxas info    : Function properties for _Z7groupedILi3ELb0EEvPK6__halfPKvS4_PKiS6_S6_PvS7_S7_S2_S2_ffxxxxxxxxxxxxxxiiiiiiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 99 registers, used 1 barriers, 25856 bytes smem, 600 bytes cmem[0]
+ptxas info    : Compile time = 148.394 ms

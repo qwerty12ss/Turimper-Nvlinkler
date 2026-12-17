@@ -1,0 +1,4 @@
+==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.
+==PROF== Connected to process 132211 (<temporary>/ref)
+==ERROR== ERR_NVCMPGPU - Profiling is not supported on the NVIDIA Crypto Mining Processors (CMP) of the target device 0. For more information, please visit https://developer.nvidia.com/ERR_NVCMPGPU
+==PROF== Disconnected from process 132211

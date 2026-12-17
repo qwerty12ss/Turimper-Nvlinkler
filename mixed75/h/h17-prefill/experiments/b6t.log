@@ -1,0 +1,24 @@
+985 normal exact x2
+ref 3.35255 ms 0.0 % saved
+b6-24 2.28516 ms 33.23 % saved
+b6t-144 2.83238 ms 16.58 % saved
+b6t-148 2.89928 ms 14.28 % saved
+b6t-184 4.04356 ms -18.74 % saved
+b6t-188 4.36158 ms -28.39 % saved
+b6t-1164 7.34781 ms -116.76 % saved
+b6t-1168 7.92587 ms -132.94 % saved
+b6t-244 2.33092 ms 30.04 % saved
+b6t-248 2.34783 ms 30.24 % saved
+b6t-284 2.29893 ms 32.98 % saved
+b6t-288 2.29624 ms 31.88 % saved
+b6t-2164 3.17664 ms 5.32 % saved
+b6t-2168 3.351 ms 0.14 % saved
+b6t-444 2.41704 ms 28.39 % saved
+b6t-448 2.39944 ms 29.31 % saved
+b6t-484 2.26365 ms 32.03 % saved
+b6t-488 2.3332 ms 30.9 % saved
+b6t-4164 2.2393 ms 33.82 % saved
+b6t-4168 2.27747 ms 32.84 % saved
+986 zero exact x2
+987 sparse exact x2
+988 slow exact x2

@@ -1,0 +1,10 @@
+WARNING:2026-12-16 18:48:12 164262:164262 init.cpp:115] function cbapi.getCuptiStatus() failed with error CUPTI_ERROR_CMP_DEVICE_NOT_SUPPORTED (42)
+WARNING:2026-12-16 18:48:12 164262:164262 init.cpp:116] CUPTI initialization failed - CUDA profiler activities will be missing
+INFO:2026-12-16 18:48:12 164262:164262 init.cpp:118] If you see CUPTI_ERROR_INSUFFICIENT_PRIVILEGES, refer to https://developer.nvidia.com/nvidia-development-tools-solutions-err-nvgpuctrperm-cupti
+USDT:2026-12-16 18:48:12 164262:164262 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-12-16 18:48:13 164262:164262 SyncActivityProfilerHandler.cpp:59] profiler_stop
+Traceback (most recent call last):
+  File "./breakdown.py", line 27, in <module>
+    assert events
+           ^^^^^^
+AssertionError

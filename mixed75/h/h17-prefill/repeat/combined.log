@@ -1,0 +1,5 @@
+28 exact modes 0 1 2 3 x2. median ms [18.05517, 14.32851, 14.68957, 10.95107]
+H11 QSA11 compact prefill active 0 256 64512
+56 exact modes 0 1 2 3 x2. median ms [19.4321, 15.49754, 16.50893, 12.66278]
+113 exact modes 0 1 2 3 x2. median ms [26.28531, 22.18115, 21.44256, 17.55949]
+PASS 792 GDN calls
