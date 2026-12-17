@@ -1,0 +1,52 @@
+{
+  "base_commit": "d7c39d9",
+  "base": "H13 mode 2",
+  "name": "H14",
+  "status": "local-primary",
+  "deployed": false,
+  "tp": 2,
+  "max_num_seqs": 1,
+  "validated_context": [
+    131072,
+    262144,
+    524288
+  ],
+  "quantization": "FP8 with original H12 30% NVFP4 selection",
+  "speculative": "DFlash2 K7",
+  "apc": true,
+  "apc13-mode": 2,
+  "mode13": {
+    "mode": 2,
+    "variant": 10,
+    "quick": true,
+    "duo": true,
+    "fast_plan": true,
+    "trace": false,
+    "verify": false,
+    "q14": "01",
+    "hc14": 2,
+    "gdn14": "packed"
+  },
+  "policy12": 138,
+  "draft_mode": 3,
+  "state/mode": "B",
+  "which6_by_context": {
+    "128": "U",
+    "256": "V",
+    "512": "V"
+  },
+  "active7_mode": "L",
+  "decode_slots_per_rank": 6912,
+  "prefill_slots_per_rank": 7168,
+  "qsa_warps": 4,
+  "w13_registers": 65,
+  "tokenizer_cache": {
+    "scope": "signed-session-v1",
+    "max_bytes": 25165824,
+    "ttl_s": 180,
+    "unverified": "bypass"
+  },
+  "ple": "split-read",
+  "mixed_W13": "original",
+  "mixed_W2": "original"
+}

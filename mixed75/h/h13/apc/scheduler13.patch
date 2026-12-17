@@ -1,0 +1,24 @@
+--- a/.build/site/vllm/v1/core/sched/scheduler.py
++++ b/.build/site/vllm/v1/core/sched/scheduler.py
+@@ -710,6 +710,11 @@
+         blocks, num_local, shared_prefix_boundary = (
+             self.kv_cache_manager.get_computed_blocks(request, max_cache_hit_length)
+         )
++        if connector is None and self.need_mamba_block_aligned_split and request.mm_features:
++            from apc13_sched import filter_junction
++            shared_prefix_boundary = filter_junction(
++                self, request, num_local, shared_prefix_boundary
++            )
+         return blocks, num_local, shared_prefix_boundary, False
+ 
+     def _reserve_prefill_lookahead(
+@@ -1956,6 +1961,9 @@
+         num_scheduled_tokens = scheduler_output.num_scheduled_tokens
+         for req_id, num_scheduled_token in num_scheduled_tokens.items():
+             request = self.requests[req_id]
++            if request.num_computed_tokens < request.num_prompt_tokens and request.mm_features:
++                from apc13_sched import grid
++                grid(request, num_scheduled_token)
+             request.num_computed_tokens += num_scheduled_token
+             request.num_in_flight_tokens += num_scheduled_token
+             if self.defer_block_free:

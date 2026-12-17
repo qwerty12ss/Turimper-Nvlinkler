@@ -1,0 +1,7 @@
+marker,count
+H12Scale16 cag active cuda:,2
+"H12 lens15 [6, 1, 5] cuda:",2
+H12 static15 active gate_up 9 cuda:,2
+H12 mlp.gate graph 618321 40/40 layers,2
+H12 fused LRU active 4 38/38 layers,2
+H12 HC packed lowrank next 28 14,2

@@ -1,0 +1,19 @@
+commit,subject
+c14ce7f,SM75 H14 · изолировать кэш токенизации и принять локально вариант 10 с APC и раздельной PLE
+d7c39d9,"SM75 H13 · принять режим 2 с резидентными FP8, общим планом масштабов и APC 2 локально"
+990bdc3,SM75 H12 R6 p138 · сохранить локальную ветку ускорения K7 и проверки H10
+e4c2498,SM75 · подтвердить H10 на действующем маршруте и описать повтор с APC
+1917afb,"SM75 · собрать H10 с APC, сохранить профиль H9 и опубликовать сравнение девяти задач"
+5aa7052,SM75 H10 · откалибровать дерево DFlash2 и обновлять 32 кандидата из промежуточных максимумов
+9fafbc4,SM75 H10 · распределить историю QSA через P2P и выбирать S с 256К
+03598b1,Принять H9 с APC вместо H5 на SM75 TP2 и сохранить разбор всех 12 проверок
+d57df08,"Promote SM75 H5 with cached prefixes, FP8 QSA prefill and joint K7 routing"
+5ffddff,"Add H-strict deterministic SM75 prefill, token replay checks and paired H vs FP8 measurements"
+d9b17e6,"Add SM75 TP2 H with guarded GDN, bit-tested HC75, long-context results and CUDA profiles"
+ee85cad,Document SM75 build history across 13 series with anonymized data and offline comparisons
+07beae8,"Add SM75 TP2 mixed W13/W2 D, exact NVFP4 selection and speed and KL audits"
+2b9630a,Publish Turimper Nvlinkler SM86 NVLink benchmarks and verified prebuilt kernel support
+5eff0c5,Add opt-in SM86 DFlash2 branch verification and Marlin route alignment
+d86df27,Add isolated SM86 NVLink TP2 backend and measured Qwen4 FP8 profiles
+0925a15,"Document SM75 experiments, measurements, failure cases and trade-offs"
+e36c993,"Add reproducible SM75 FP8 TP2 recipe, K7 A/B runner and source references"

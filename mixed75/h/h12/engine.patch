@@ -1,0 +1,1072 @@
+--- a/.build/site/vllm/_custom_ops.py
++++ b/.build/site/vllm/_custom_ops.py
+@@ -2284,6 +2284,10 @@
+     e_score_correction_bias: torch.Tensor | None = None,
+     is_padding: torch.Tensor | None = None,
+ ) -> None:
++    if e_score_correction_bias is None and gating_output.shape==(8,256):
++        from vllm.top7 import try_top7
++        if try_top7(gating_output,topk_weights,topk_ids,token_expert_indices,renormalize,is_padding):
++            return
+     torch.ops._moe_C.topk_softmax(
+         topk_weights,
+         topk_ids,
+--- a/.build/site/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py
++++ b/.build/site/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py
+@@ -902,25 +902,35 @@
+         if custom is not None:
+             if layer == 1 and not getattr(self, "_w2_seen", False):
+                 self._w2_seen = True
+-                print("SM75 D W2 8x128 split=1 separate SiLU K7",flush=True)
++                print("H12 active pairmix merged=110001 W2=6 grouped=111182 K7",flush=True)
+             assert direct and cache_layer==layer and not self.w2_applies_router_weights
+             slots=k7_routes.pool.mapped[cache_layer]
+             offset=k7_routes.pool.offset[cache_layer]
+             x=hidden_states
+             act=x.new_empty((64,256))
+-            y=x.new_empty((64,2048))
+-            both=x.new_empty((64,512))
+-            mixwrap.run(plan,slots,offset,x,w1,self.quant_config.w1_scale,weights,both,both,split=4)
+-            torch.ops._C.silu_and_mul(act,both)
+-            mixwrap.down(plan,slots,offset,act,w2,self.quant_config.w2_scale,weights,custom[1],y,21)
+-            mixwrap.combine(custom[0],emap,custom[1],y,output)
++            mixwrap.h12merged(plan,slots,offset,x,w1,self.quant_config.w1_scale,weights,act)
++            mixwrap.down(plan,slots,offset,act,w2,self.quant_config.w2_scale,weights,custom[1],output,21)
+             return
++        prefilter = None
++        if (part is not None and helper is None and not direct and expert_map is None
++                and k7_routes.pool.hot.live and topk_ids.shape == (4608,8)
++                and not self.w2_applies_router_weights):
++            topk_ids=original_routes
++            prefilter=mixed.fp8_filter[layer]
++            # Preserve the -1 padding semantics of split(). A row with all
++            # IDs negative would otherwise leave its destination uninitialized.
++            from vllm.model_executor.layers.fused_moe.router.base_router import get_moe_padding_mask
++            if get_moe_padding_mask(topk_ids.shape[0]) is not None:
++                topk_ids=torch.where(topk_ids>=0,topk_ids,mixed.fp8_ignored[layer])
++            if not getattr(mixed, '_h11_logged', False):
++                print('H11 skip FP8 dummy prefill 4608',flush=True)
++                mixed._h11_logged=True
+         moe_kwargs1, moe_kwargs2, scatter_idx = self.prepare_humming_moe_kwargs(
+             topk_ids=topk_ids,
+             expert_map=expert_map,
+             expert_tokens_meta=expert_tokens_meta,
+             cache_slot=cache_layer if direct else None,
+-            filter_map=helper.filter if helper else None,
++            filter_map=helper.filter if helper else prefilter,
+         )
+         if k7_routes.pool is not None and k7_routes.pool.hot.live:
+             from repeat75 import no_stream_k
+@@ -935,6 +945,8 @@
+             quanted_input=buffers.get("quanted_gate_up_input", None),
+         )
+ 
++        if prefilter is not None:
++            buffers["gate_up_output"].zero_()
+         self.humming_forward(
+             "w13",
+             inputs=inputs,
+@@ -983,7 +995,7 @@
+             inputs=buffers["down_output"].view(*topk_ids.shape, -1),
+             topk_weights=topk_weights,
+             topk_ids=topk_ids,
+-            expert_map=expert_map,
++            expert_map=expert_map if prefilter is None else prefilter,
+             outputs=output,
+             num_valid_tokens=valid_tokens,
+             already_weighted=self.w2_applies_router_weights,
+--- a/.build/site/vllm/model_executor/layers/fused_moe/router/gate_linear.py
++++ b/.build/site/vllm/model_executor/layers/fused_moe/router/gate_linear.py
+@@ -389,6 +389,11 @@
+             and x.dtype != self.weight.dtype
+         ):
+             x = x.to(self.weight.dtype)
++        if x.shape == (8, 2048) and x.dtype == torch.float16 and x.is_cuda:
++            from vllm.gate16_runtime import try_gate
++            result = try_gate(self, x)
++            if result is not None:
++                return self._return(result)
+         base_output = super().forward(x)
+         output_bias: Parameter | None = None
+         if isinstance(base_output, tuple):
+--- a/.build/site/vllm/model_executor/layers/fused_moe/runner/moe_runner.py
++++ b/.build/site/vllm/model_executor/layers/fused_moe/runner/moe_runner.py
+@@ -641,20 +641,22 @@
+         else:
+             assert hidden_states_scale is None
+             # Modular kernels: select experts first, then call routed_experts
+-            topk_weights, topk_ids = self.router.select_experts(
+-                hidden_states=hidden_states,
+-                router_logits=router_logits,
+-                topk_indices_dtype=self._quant_method.topk_indices_dtype,
+-                input_ids=input_ids,
+-            )
+-
+-            fused_out = self.routed_experts.forward_modular(
+-                x=hidden_states,
+-                topk_weights=topk_weights,
+-                topk_ids=topk_ids,
+-                shared_experts=self._shared_experts,
+-                shared_experts_input=shared_experts_input,
+-            )
++            from vllm.h12route import planning
++            with planning(self,router_logits):
++                topk_weights, topk_ids = self.router.select_experts(
++                    hidden_states=hidden_states,
++                    router_logits=router_logits,
++                    topk_indices_dtype=self._quant_method.topk_indices_dtype,
++                    input_ids=input_ids,
++                )
++
++                fused_out = self.routed_experts.forward_modular(
++                    x=hidden_states,
++                    topk_weights=topk_weights,
++                    topk_ids=topk_ids,
++                    shared_experts=self._shared_experts,
++                    shared_experts_input=shared_experts_input,
++                )
+ 
+         if shared_experts_overlapping:
+             assert self._shared_experts is not None
+--- a/.build/site/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
++++ b/.build/site/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
+@@ -1516,24 +1516,22 @@
+         qkvz_in = hidden_states if qkvz_input is None else qkvz_input
+         if input_projections is not None:
+             mixed_qkvz, ba = input_projections
+-        elif self._ba_stream is None:
++        elif self._ba_stream is None or num_tokens!=8 or not torch.cuda.is_current_stream_capturing():
+             mixed_qkvz, _ = self.in_proj_qkvz(qkvz_in)
+             ba, _ = self.in_proj_ba(hidden_states)
+         else:
+-            # Hide the tiny ba GEMM on the aux stream. Only under CUDA graph
+-            # capture: eagerly the stream switch costs more host time than it
+-            # saves. ba is enqueued first (aux-first order); qkvz-first
+-            # regressed block-FP8 qkvz from ~100 tokens.
+-            start, done = self._ba_events
+-            mixed_qkvz, (ba,) = execute_in_parallel(
+-                lambda: self.in_proj_qkvz(qkvz_in)[0],
+-                [lambda: self.in_proj_ba(hidden_states)[0]],
+-                start,
+-                [done],
+-                [self._ba_stream],
+-                enable=num_tokens <= _BA_PROJ_OVERLAP_MAX_TOKENS
+-                and torch.cuda.is_current_stream_capturing(),
+-            )
++            if not getattr(self,'_h11_logged',False):
++                print("H11 BA K7 capture ba_first",flush=True)
++                self._h11_logged=True
++            start,done=self._ba_events
++            current=torch.cuda.current_stream()
++            start.record(current)
++            with torch.cuda.stream(self._ba_stream):
++                self._ba_stream.wait_event(start)
++                ba, _ = self.in_proj_ba(hidden_states)
++                done.record(self._ba_stream)
++            mixed_qkvz, _ = self.in_proj_qkvz(qkvz_in)
++            current.wait_event(done)
+ 
+         use_fused_gdn_spec_decode = (
+             self.enable_fused_gdn_spec_decode
+--- a/.build/site/vllm/model_executor/models/dflash2_sm75.py
++++ b/.build/site/vllm/model_executor/models/dflash2_sm75.py
+@@ -31,6 +31,11 @@
+     if tp_size <= 1:
+         return payload, scales
+     gathered_scales = tensor_model_parallel_all_gather(scales, dim=0)
++    if (tp_size==2 and payload.shape==(8,3072) and scales.shape==(8,)
++            and payload.is_cuda and payload.is_contiguous() and gathered_scales.is_contiguous()
++            and scales.is_contiguous() and payload.dtype==torch.float16 and scales.dtype==torch.float32):
++        import scale11
++        return scale11.fused(payload,scales,gathered_scales,256,False)
+     shared_scales = gathered_scales.view(tp_size, -1).amax(dim=0)
+     scale_ratio = (scales / shared_scales).to(payload.dtype).unsqueeze(-1)
+     return payload * scale_ratio, shared_scales
+--- a/.build/site/vllm/model_executor/models/qwen3_dflash.py
++++ b/.build/site/vllm/model_executor/models/qwen3_dflash.py
+@@ -312,16 +312,22 @@
+         qkv, _ = self.qkv_proj(hidden_states)
+         q, k, v = qkv.split([self.q_size, self.kv_size, self.kv_size], dim=-1)
+ 
+-        # Per-head RMSNorm
+-        q_shape, k_shape = q.shape, k.shape
+-        q = self.q_norm(
+-            q.view(*q_shape[:-1], q_shape[-1] // self.head_dim, self.head_dim)
+-        ).view(q_shape)
+-        k = self.k_norm(
+-            k.view(*k_shape[:-1], k_shape[-1] // self.head_dim, self.head_dim)
+-        ).view(k_shape)
+-
+-        q, k = self.rotary_emb(positions, q, k)
++        # H12R. DFlash2 K7 SM75. Retain the intermediate FP16 rounding.
++        import rope12
++        h12_qk = rope12.apply(self,positions,qkv)
++        if h12_qk is not None:
++            q, k = h12_qk
++        else:
++            # Per-head RMSNorm
++            q_shape, k_shape = q.shape, k.shape
++            q = self.q_norm(
++                q.view(*q_shape[:-1], q_shape[-1] // self.head_dim, self.head_dim)
++            ).view(q_shape)
++            k = self.k_norm(
++                k.view(*k_shape[:-1], k_shape[-1] // self.head_dim, self.head_dim)
++            ).view(k_shape)
++
++            q, k = self.rotary_emb(positions, q, k)
+ 
+         if self.v_scale is not None:
+             v = v * self.v_scale
+@@ -790,6 +796,12 @@
+         hd = self._head_dim
+         nkv = self._num_kv_heads
+ 
++        # H12C. Context K/V preparation only for the eight-token draft graph.
++        if context_slot_mapping is not None and 1 <= num_ctx <= 8:
++            import ctx14
++            if ctx14.apply(self,context_states,context_positions,context_slot_mapping):
++                return
++
+         all_k, all_v = self._project_context_kv(context_states, num_ctx, L, nkv, hd)
+         all_k_normed = self._normalize_context_k(all_k)
+ 
+--- a/.build/site/vllm/model_executor/models/qwen3_dflash2.py
++++ b/.build/site/vllm/model_executor/models/qwen3_dflash2.py
+@@ -700,6 +700,16 @@
+         return embeddings * self.input_embedding_scale
+ 
+ 
++    def forward(self,input_ids,positions,input_embeds=None):
++        # H12T. Only DFlash2, full single-request SM75 graph with K7.
++        import transport12
++        if input_embeds is None:
++            input_embeds = self.embed_input_ids(input_ids)
++        result = transport12.fast(self,positions,input_embeds)
++        if result is not None:
++            return result
++        return super().forward(input_ids,positions,input_embeds)
++
+     def _normalize_context_states(self, context_states: torch.Tensor) -> torch.Tensor:
+         if self.layers and self.layers[0].use_sm75_transport:
+             return self.hidden_norm(context_states)
+@@ -764,6 +774,8 @@
+     def process_weights_after_loading(self) -> None:
+         super().process_weights_after_loading()
+         self.model.initialize_sm75_transport()
++        import stage13
++        stage13.setup(self.model)
+ 
+ 
+ EntryClass = DFlash2Qwen3ForCausalLM
+--- a/.build/site/vllm/models/qwen4_exp/nvidia/model.py
++++ b/.build/site/vllm/models/qwen4_exp/nvidia/model.py
+@@ -296,6 +296,7 @@
+         if layer_type == "linear_attention":
+             self.linear_attn = QwenGatedDeltaNetAttention(
+                 config,
++                overlap_ba_proj=True,
+                 vllm_config=vllm_config,
+                 prefix=f"{prefix}.linear_attn",
+                 gqa_interleaved_layout=False,
+--- a/.build/site/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
++++ b/.build/site/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+@@ -671,7 +671,12 @@
+         w=wide.prepared
+         assert w is not None
+         wide.prepared=None
+-        shard75.half(q,k_cache,page_table,visible_blocks,z,page,tp.rank_in_group,*wide.last_keys,wide.tree)
++        if torch.cuda.is_current_stream_capturing():
++            import h11qsa
++            h11qsa.score(q,k_cache,page_table,visible_blocks,z,page,tp.rank_in_group,*wide.last_keys,wide.tree,0)
++            h11qsa.captured('S',0)
++        else:
++            shard75.half(q,k_cache,page_table,visible_blocks,z,page,tp.rank_in_group,*wide.last_keys,wide.tree)
+         shard75.pack(z,visible_blocks,part,w,tp.rank_in_group,page)
+         qsa10.merge(tp,part,block_indices)
+         return
+@@ -686,7 +691,13 @@
+         triton.cdiv(columns, block_n * tiles_per_program),
+     )
+     option = os.getenv('HYBRID_PAGED8','')
+-    if option and q.shape==(8,4,128) and q.dtype==torch.float16 and not option.startswith("stock_"):
++    h11_b=(option=='wm_1_0' and q.shape==(8,4,128) and q.dtype==torch.float16
++           and wide.active(decode_query_len) and wide.mode=='B' and torch.cuda.is_current_stream_capturing())
++    if h11_b:
++        import h11qsa
++        h11qsa.score(q,k_cache,page_table,visible_blocks,logits,k_cache.shape[1],-1,*wide.last_keys,wide.tree,0)
++        h11qsa.captured('B',0)
++    elif option and q.shape==(8,4,128) and q.dtype==torch.float16 and not option.startswith("stock_"):
+         import paged75
+         paged75.apply(q,k_cache,page_table,visible_blocks,logits,option)
+     else:
+@@ -715,7 +726,7 @@
+         )
+     import wide
+     if wide.active(decode_query_len):
+-        wide.overlay(q,logits)
++        if not h11_b:wide.overlay(q,logits)
+         if wide.mode=='B':
+             import reset75
+             assert dcp is None and token_topk==2048 and compress_ratio==4
+--- a/.build/site/vllm/v1/attention/ops/triton_unified_attention.py
++++ b/.build/site/vllm/v1/attention/ops/triton_unified_attention.py
+@@ -1408,85 +1408,103 @@
+     if launch_num_stages is not None:
+         launch_kwargs["num_stages"] = launch_num_stages
+ 
+-    kernel_unified_attention[grid](
+-        output_ptr=out,
+-        segm_output_ptr=segm_output_ptr,
+-        segm_max_ptr=segm_max_ptr,
+-        segm_expsum_ptr=segm_expsum_ptr,
+-        query_ptr=q,
+-        key_cache_ptr=k,
+-        value_cache_ptr=v,
+-        sink_ptr=sinks,
+-        block_tables_ptr=block_table,
+-        seq_lens_ptr=seqused_k,
+-        alibi_slopes_ptr=alibi_slopes,
+-        qq_bias_ptr=qq_bias,
+-        k_scale_cache_ptr=k_scale_ptr,
+-        v_scale_cache_ptr=v_scale_ptr,
+-        scale=softmax_scale,
+-        q_scale=q_descale,
+-        k_scale=k_descale,
+-        v_scale=v_descale,
+-        out_scale=1 / output_scale if output_scale is not None else 1.0,
+-        softcap=softcap,
+-        num_query_heads=num_query_heads,
+-        num_queries_per_kv=num_queries_per_kv,
+-        block_table_stride=block_table.stride(0),
+-        query_stride_0=q.stride(0),
+-        query_stride_1=q.stride(1),
+-        output_stride_0=out.stride(0),
+-        output_stride_1=out.stride(1),
+-        qq_bias_stride_0=qq_bias.stride(0) if use_qq_bias else 0,
+-        BLOCK_SIZE=block_size,
+-        TILE_SIZE=tile_size,
+-        HEAD_SIZE=head_size,
+-        HEAD_SIZE_PADDED=head_size_padded,
+-        USE_ALIBI_SLOPES=use_alibi_slopes,
+-        USE_ALIBI_SQRT=use_alibi_sqrt,
+-        USE_QQ_BIAS=use_qq_bias,
+-        USE_SOFTCAP=(softcap > 0),
+-        USE_SINKS=(sinks is not None),
+-        SLIDING_WINDOW=(1 + window_size[0]),
+-        USE_CAUSAL=use_causal,
+-        USE_PER_SEQ_CAUSAL=use_per_seq_causal,
+-        per_seq_causal_ptr=per_seq_causal_ptr,
+-        USE_MM_PREFIX=use_mm_prefix,
+-        MAX_MM_RANGES=max_mm_ranges,
+-        mm_prefix_range_ptr=mm_prefix_range,
+-        rswa_prefix_lens_ptr=rswa_prefix_lens if use_rswa else seqused_k,
+-        R_SWA_WINDOW=rswa_window or 0,
+-        USE_R_SWA=use_rswa,
+-        stride_k_cache_0=k.stride(0),
+-        stride_k_cache_1=k.stride(1),
+-        stride_k_cache_2=k.stride(2),
+-        stride_k_cache_3=k.stride(3),
+-        stride_v_cache_0=v.stride(0),
+-        stride_v_cache_1=v.stride(1),
+-        stride_v_cache_2=v.stride(2),
+-        stride_v_cache_3=v.stride(3),
+-        stride_ks_blk=ks_blk,
+-        stride_ks_slot=ks_slot,
+-        stride_ks_head=ks_head,
+-        stride_vs_blk=vs_blk,
+-        stride_vs_slot=vs_slot,
+-        stride_vs_head=vs_head,
+-        query_start_len_ptr=cu_seqlens_q,
+-        BLOCK_Q=BLOCK_Q,
+-        num_seqs=num_seqs,
+-        BLOCK_M=BLOCK_M,
+-        NUM_SEGMENTS_PER_SEQ=num_segments,
+-        USE_FP8=output_scale is not None,
+-        IS_3D=use_3d,
+-        KV_QUANT_MODE=kv_quant_mode,
+-        Q_IS_FP8=(q.dtype == current_platform.fp8_dtype()),
+-        CHUNK_LOOKBACK=chunk_lookback,
+-        CHUNK_SIZE=chunk_size,
+-        USE_TD=use_td,
+-        USE_TD_QO=use_td_qo,
+-        MM_PREFIX_CLAMP_SW=mm_prefix_clamp_sliding_window,
+-        **launch_kwargs,
+-    )
+-
++    # H12D. Match only K7's 16-segment half KV, grouped SWA. Use the
++    # native final reduction and keep all other Triton paths unchanged.
++    _d12_done = False
++    if (use_3d and q.shape == (8, 8, 128) and num_seqs == 1
++            and num_segments == 16 and tile_size == 16 and num_kv_heads == 1
++            and use_causal and not use_per_seq_causal and not use_mm_prefix
++            and not use_rswa and not use_qq_bias and not use_alibi_slopes
++            and output_scale is None and sinks is None and not (softcap > 0)
++            and sliding_window_val == 2048 and chunk_lookback == -1
++            and int(kv_quant_mode) == 0 and BLOCK_M == 16 and BLOCK_Q == 2):
++        import datt12
++        _d12_done = datt12.apply(q, k, v, block_table, seqused_k, cu_seqlens_q,
++                                   segm_output_ptr, segm_max_ptr, segm_expsum_ptr, softmax_scale)
++    if not _d12_done:
++        kernel_unified_attention[grid](
++            output_ptr=out,
++            segm_output_ptr=segm_output_ptr,
++            segm_max_ptr=segm_max_ptr,
++            segm_expsum_ptr=segm_expsum_ptr,
++            query_ptr=q,
++            key_cache_ptr=k,
++            value_cache_ptr=v,
++            sink_ptr=sinks,
++            block_tables_ptr=block_table,
++            seq_lens_ptr=seqused_k,
++            alibi_slopes_ptr=alibi_slopes,
++            qq_bias_ptr=qq_bias,
++            k_scale_cache_ptr=k_scale_ptr,
++            v_scale_cache_ptr=v_scale_ptr,
++            scale=softmax_scale,
++            q_scale=q_descale,
++            k_scale=k_descale,
++            v_scale=v_descale,
++            out_scale=1 / output_scale if output_scale is not None else 1.0,
++            softcap=softcap,
++            num_query_heads=num_query_heads,
++            num_queries_per_kv=num_queries_per_kv,
++            block_table_stride=block_table.stride(0),
++            query_stride_0=q.stride(0),
++            query_stride_1=q.stride(1),
++            output_stride_0=out.stride(0),
++            output_stride_1=out.stride(1),
++            qq_bias_stride_0=qq_bias.stride(0) if use_qq_bias else 0,
++            BLOCK_SIZE=block_size,
++            TILE_SIZE=tile_size,
++            HEAD_SIZE=head_size,
++            HEAD_SIZE_PADDED=head_size_padded,
++            USE_ALIBI_SLOPES=use_alibi_slopes,
++            USE_ALIBI_SQRT=use_alibi_sqrt,
++            USE_QQ_BIAS=use_qq_bias,
++            USE_SOFTCAP=(softcap > 0),
++            USE_SINKS=(sinks is not None),
++            SLIDING_WINDOW=(1 + window_size[0]),
++            USE_CAUSAL=use_causal,
++            USE_PER_SEQ_CAUSAL=use_per_seq_causal,
++            per_seq_causal_ptr=per_seq_causal_ptr,
++            USE_MM_PREFIX=use_mm_prefix,
++            MAX_MM_RANGES=max_mm_ranges,
++            mm_prefix_range_ptr=mm_prefix_range,
++            rswa_prefix_lens_ptr=rswa_prefix_lens if use_rswa else seqused_k,
++            R_SWA_WINDOW=rswa_window or 0,
++            USE_R_SWA=use_rswa,
++            stride_k_cache_0=k.stride(0),
++            stride_k_cache_1=k.stride(1),
++            stride_k_cache_2=k.stride(2),
++            stride_k_cache_3=k.stride(3),
++            stride_v_cache_0=v.stride(0),
++            stride_v_cache_1=v.stride(1),
++            stride_v_cache_2=v.stride(2),
++            stride_v_cache_3=v.stride(3),
++            stride_ks_blk=ks_blk,
++            stride_ks_slot=ks_slot,
++            stride_ks_head=ks_head,
++            stride_vs_blk=vs_blk,
++            stride_vs_slot=vs_slot,
++            stride_vs_head=vs_head,
++            query_start_len_ptr=cu_seqlens_q,
++            BLOCK_Q=BLOCK_Q,
++            num_seqs=num_seqs,
++            BLOCK_M=BLOCK_M,
++            NUM_SEGMENTS_PER_SEQ=num_segments,
++            USE_FP8=output_scale is not None,
++            IS_3D=use_3d,
++            KV_QUANT_MODE=kv_quant_mode,
++            Q_IS_FP8=(q.dtype == current_platform.fp8_dtype()),
++            CHUNK_LOOKBACK=chunk_lookback,
++            CHUNK_SIZE=chunk_size,
++            USE_TD=use_td,
++            USE_TD_QO=use_td_qo,
++            MM_PREFIX_CLAMP_SW=mm_prefix_clamp_sliding_window,
++            **launch_kwargs,
++        )
++
++    if _d12_done==2:
++        import lens15
++        if lens15.finish(out,segm_output_ptr,segm_max_ptr,segm_expsum_ptr,seqused_k,cu_seqlens_q):
++            return
+     if use_3d:
+         split_active_window = (
+             sliding_window_val > 0
+--- a/.build/site/vllm/v1/worker/gpu/cudagraph_utils.py
++++ b/.build/site/vllm/v1/worker/gpu/cudagraph_utils.py
+@@ -562,6 +562,9 @@
+                             assert multi or drafter or desc not in self.graphs, (
+                                 f"Graph already captured for {desc}"
+                             )
++                            if multi and arm=='S':
++                                import qsa10
++                                qsa10.h11_begin()
+                             graph = torch.cuda.CUDAGraph()
+                             # Sync offloader's copy stream before capture.
+                             # Ensure any pre-capture prefetches from offloader are complete.
+@@ -585,6 +588,8 @@
+                                 torch.accelerator.synchronize()
+                                 free_after = torch.accelerator.get_memory_info()[0]
+                                 self._capture_mem_samples.append(free_before - free_after)
++                            if multi and arm=='S':
++                                qsa10.h11_end()
+                             self.graphs[desc] = graph
+                             if drafter:
+                                 self.h7[arm]=graph
+--- a/coop75.py
++++ b/coop75.py
+@@ -14,6 +14,13 @@
+ lib.cooperative.argtypes = (ct.POINTER(Args),ct.c_int,ct.c_void_p)
+ lib.cooperative.restype = ct.c_int
+ samples = {}
++new12=ct.CDLL(str(Path(__file__).with_name("coop12.so"))).run
++new12.argtypes=(ct.POINTER(Args),ct.c_int,ct.c_int,ct.c_void_p)
++new12.restype=ct.c_int
++new12b=ct.CDLL(str(Path(__file__).with_name("coop12b.so"))).run
++new12b.argtypes=new12.argtypes
++new12b.restype=ct.c_int
++checked=False
+ 
+ def dispatch(q,k,v,ids,pages,out,lse,scale,value,record=True):
+     assert q.dtype==torch.float16 and q.shape==(8,8,256)
+@@ -25,7 +32,19 @@
+               out.data_ptr(),lse.data_ptr(),q.stride(0),q.stride(1),ids.stride(0),
+               ids.shape[1]-1,k.shape[1],k.shape[0],pages.shape[1],k.stride(0),k.stride(1),
+               scale*1.4426950408889634,value)
+-    code=lib.cooperative(ct.byref(args),out.shape[0],torch.cuda.current_stream().cuda_stream)
++    global checked
++    if k.shape[1]==2304 and out.shape[0]==16 and k.stride(1)%16==0 and k.stride(0)%16==0 and not k.data_ptr()%16 and not v.data_ptr()%16:
++        if not checked:
++            print("H12 coop main 32",k.stride(),flush=True)
++            checked=True
++        code=new12b(ct.byref(args),16,32,torch.cuda.current_stream().cuda_stream)
++    elif k.shape[1]==576 and out.shape[0]==16 and k.stride(1)%16==0 and k.stride(0)%16==0 and not k.data_ptr()%16 and not v.data_ptr()%16:
++        if not checked:
++            print("H12 coop 32",k.stride(),flush=True)
++            checked=True
++        code=new12(ct.byref(args),16,32,torch.cuda.current_stream().cuda_stream)
++    else:
++        code=lib.cooperative(ct.byref(args),out.shape[0],torch.cuda.current_stream().cuda_stream)
+     if code:
+         raise RuntimeError(f"Cooperative kernel failed with CUDA status {code}")
+     if record and torch.cuda.is_current_stream_capturing():
+--- a/d7.py
++++ b/d7.py
+@@ -2,9 +2,21 @@
+ import torch,json,ctypes as C,os,numpy as np
+ from pathlib import Path
+ import index7
++import lexicon21
++bank21=None
+ root=Path(__file__).parent
+ mode='R'
+-variants='RP'
++
++class _CaptureVariants16(str):
++    def __iter__(self):
++        for arm in super().__iter__():
++            if torch.cuda.is_current_stream_capturing():
++                raise RuntimeError('H12 pre-capture reset inside capture')
++            err=tree.reset_policy(torch.cuda.current_stream().cuda_stream)
++            if err:raise RuntimeError(('H12 reset before graph',err))
++            yield arm
++variants=_CaptureVariants16('RP')
++
+ dest=None
+ method=int((root/'method7').read_text())
+ N=24576
+@@ -24,7 +36,7 @@
+ probe10=stage10=0
+ tiles10=None
+ fit_digest=None
+-def setup10():
++def setup10(req,route21):
+     import hashlib
+     global stage10,probe10,tiles10,fit_digest
+     def read(key):
+@@ -45,6 +57,48 @@
+     assert not torch.cuda.is_current_stream_capturing()
+     rc=tree.config10(stage10,probe10,fit.ctypes.data)
+     if rc:raise RuntimeError(('draft.config',rc))
++    # Single request, immediately before graph replays. Agreement is checked on CPU.
++    arm12=0;mode13=0;prefill19=None
++    if updating and route21.requested>0 and (stage10!=3 or probe10):
++        raise RuntimeError('H12 vocabulary requires active D3')
++    if stage10==3 and not probe10 and updating:
++        from vllm.distributed.parallel_state import get_tp_group
++        try:
++            arm12=route21.base
++            mode13=int((root/'option13').read_text().strip())
++        except (OSError,ValueError):arm12=-1
++        # Never log or persist the prefill tail. Both TP ranks must use the same local inputs.
++        import hashlib
++        check19=bytes(32)
++        if 48<=arm12<=71:
++            try:
++                prefill19=np.ascontiguousarray(req.prefill_token_ids[-512:],dtype=np.int32)
++                if prefill19.ndim!=1:raise ValueError('bad prefill vector')
++                check19=hashlib.sha256(prefill19.tobytes()).digest()
++            except (TypeError,AttributeError,OverflowError,ValueError):
++                arm12=-1
++        vote=torch.tensor([arm12 if 0<=arm12<=71 else -1,mode13 if 0<=mode13<=7 else -1,*check19,
++                           route21.encoded,route21.requested,route21.active,*route21.digest],dtype=torch.int32,device='cpu')
++        votes=[torch.empty_like(vote) for _ in range(2)]
++        torch.distributed.all_gather(votes,vote,group=get_tp_group().cpu_group)
++        if not (torch.equal(votes[0],votes[1]) and 0<=arm12<=71 and 0<=mode13<=7):
++            raise RuntimeError('H12 inconsistent policy switch')
++    tree.config12.argtypes=[C.c_int]
++    e12=tree.config12(arm12)
++    if e12:raise RuntimeError(('H12 config12',e12))
++    tree.config13.argtypes=[C.c_int]
++    e13=tree.config13(mode13)
++    if e13:raise RuntimeError(('H12 config13',e13))
++    if arm12>=48:
++        tree.prefill_policy19.argtypes=[P,C.c_int,C.c_int,P]
++        r19=tree.prefill_policy19(prefill19.ctypes.data,len(prefill19),arm12,torch.cuda.current_stream().cuda_stream)
++        if r19:raise RuntimeError(('H12 input',r19))
++        print('H12 prefix history',route21.encoded,'rank',rank_base//124160,'count',len(prefill19),flush=True)
++    if updating:
++        print('H12 tree',route21.encoded,'rank',rank_base//124160,'option13',mode13,flush=True)
++        print('H12 lex',route21.encoded,'rank',rank_base//124160,'base',arm12,
++              'requested',route21.requested,'active',route21.active,flush=True)
++
+     if updating:
+         print('H10 draft stage',stage10,'diag',probe10,'fit',fit_digest,'rank',rank_base//124160,flush=True)
+ 
+@@ -89,7 +143,7 @@
+     print('H10 draft summary',json.dumps(result),flush=True)
+ 
+ def init(w,rank):
+-    global head_weight,order,chosen,slim
++    global head_weight,order,chosen,slim,bank21
+     if head_weight is not None:
+         assert head_weight.data_ptr()==w.data_ptr()
+         return
+@@ -98,6 +152,7 @@
+     head_weight=w
+     order=np.fromfile(root/f'map{rank}.bin',np.int32)
+     assert len(order)==(100864 if rank else 98304) and len(np.unique(order))==len(order) and order.max()<124160 and order.min()>=0
++    bank21=lexicon21.bank21(rank,order)
+     chosen=torch.tensor(np.sort(order[:N]),device=w.device)
+     if method<0:slim=w.index_select(0,chosen)
+     print('H7 projection',rank,N,method,flush=True)
+@@ -126,20 +181,25 @@
+     metrics=config.get('meter',False)
+     dest=Path(config['path'])
+     assert dest.is_dir() and dest.is_relative_to('/dev/shm')
++    route21=lexicon21.OFF
++    order21=order
+     if mode in ('F','P'):
+         assert head_weight is not None
+         # Use the final part of the actual request. No decoding history from other requests.
+-        toks=np.asarray(req.prefill_token_ids[-16384:],dtype=np.int64)-rank*124160
++        ids21=np.asarray(req.prefill_token_ids[-16384:],dtype=np.int64)
++        if updating:
++            order21,route21=lexicon21.read21(root,bank21,ids21)
++        toks=ids21-rank*124160
+         toks=toks[(toks>=0)&(toks<124160)]
+         mask=np.zeros(124160,dtype=bool)
+-        mask[order]=True
+-        mask[order[:N-4096]]=False
++        mask[order21]=True
++        mask[order21[:N-4096]]=False
+         actual=toks[mask[toks]]
+         # Stable with respect to the prompt, including prefix cache hits.
+         _,ix=np.unique(actual[::-1],return_index=True)
+         recent=actual[::-1][np.sort(ix)[:4096]]
+         mask[recent]=False
+-        arr=np.concatenate((order[:N-4096],recent,order[mask[order]][:4096-len(recent)])).astype(np.int32)
++        arr=np.concatenate((order21[:N-4096],recent,order21[mask[order21]][:4096-len(recent)])).astype(np.int32)
+         assert len(arr)==N
+         if updating:tail=arr[-512:][::-1].copy()
+         arr.sort()
+@@ -167,7 +227,7 @@
+             chosen.copy_(torch.from_numpy(arr))
+     rc=tree.reset_policy(torch.cuda.current_stream().cuda_stream)
+     if rc:raise RuntimeError(rc)
+-    setup10()
++    setup10(req,route21)
+     print('H7 active','L' if updating else mode,rank,flush=True)
+ events=[]
+ metrics=False
+--- a/hcfast.py
++++ b/hcfast.py
+@@ -7,6 +7,12 @@
+ I=C.c_int
+ lib.runup.argtypes=[P]*6+[I,P]
+ lib.rundn.argtypes=[P]*3+[I,I,I,P]
++HC_DOWN,HC_UP=(28, 14)
++fast=C.CDLL(str(Path(__file__).with_name('hcnext.so')))
++fast.runup.argtypes=lib.runup.argtypes
++fast.rundn.argtypes=lib.rundn.argtypes
++codec=C.CDLL(str(Path(__file__).with_name('hcchannel.so'))).p13codec
++codec.argtypes=[I,P,P,I,I,P,P]
+ def ptr(x):
+     return 0 if x is None else x.data_ptr()
+ def stream():
+@@ -24,20 +30,29 @@
+     y=x.new_empty((8,2048))
+     gate=torch.empty_like(xn) if audit else None
+     prob=torch.empty_like(xn,dtype=torch.float32) if audit else None
+-    check(lib.runup(ptr(x),ptr(w),ptr(xn),ptr(y),ptr(gate),ptr(prob),v,stream()))
++    target,mode=(fast,HC_UP) if HC_UP>=0 else (lib,v)
++    check(target.runup(ptr(x),ptr(w),ptr(xn),ptr(y),ptr(gate),ptr(prob),mode,stream()))
+     return (y,gate,prob) if audit else y
+ def parts(x,w,v,count=8):
+     n=w.shape[0]
+     z=x.new_empty((count,8,n))
+-    check(lib.rundn(ptr(x),ptr(w),ptr(z),n,v,count,stream()))
++    target,mode=(fast,HC_DOWN) if HC_DOWN>=0 else (lib,v)
++    check(target.rundn(ptr(x),ptr(w),ptr(z),n,mode,count,stream()))
+     return z
+ lib.finishdn.argtypes=[P]*4+[I,I,P]
++new12=C.CDLL(str(Path(__file__).with_name('hc12.so')))
++fast.finishx.argtypes=[P,P,P,I,I,P]
++hc12on=False
+ def finish(p,audit=False):
+     s,_,n=p.shape
+     low=p.new_empty((8,256))
+     inj=p.new_empty((8,4)) if n>256 else None
+     raw=p.new_empty((8,n)) if audit else None
+-    check(lib.finishdn(ptr(p),ptr(low),ptr(inj),ptr(raw),n,s,stream()))
++    global hc12on
++    if not audit and s==8 and n in (256,272):
++        if not hc12on: print('H12 HC packed lowrank next 28 14',flush=True);hc12on=True
++        check(fast.finishx(ptr(p),ptr(low),ptr(inj),n,2,stream()))
++    else:check(lib.finishdn(ptr(p),ptr(low),ptr(inj),ptr(raw),n,s,stream()))
+     return (low,inj,raw) if audit else (low,inj)
+ def unpack(w):
+     n,k=w.shape
+@@ -67,14 +82,47 @@
+         m._hc75=True
+     assert len(set(w.data_ptr() for w in weights))==len(weights)
+     print("HC75 enabled",len(layers),UP,DOWN,len(weights),flush=True)
++    # Validate each loaded weight before the first in-place change.
++    invalid=weights[0].new_zeros((1,),dtype=torch.int32)
++    count=0
++    for w in weights:
++        if not xeligible(w):continue
++        n,k=w.shape
++        z=xpack(w,invalid)
++        restored=w.new_empty(w.shape)
++        check(codec(1,ptr(z),ptr(restored),n,k,None,stream()))
++        invalid.add_((w.view(torch.int16)!=restored.view(torch.int16)).any().to(torch.int32))
++        count+=1
++    if invalid.item()!=0:raise ValueError("HC13 weights outside reversible domain")
++    print("H12 HC13 exact live roundtrip",HC_DOWN,HC_UP,count,flush=True)
++def xeligible(w):
++    return (HC_DOWN if w.shape[1]==8192 else HC_UP)>=0
++def xpack(w,invalid):
++    n,k=w.shape
++    z=w.new_empty((n,k*13//16))
++    check(codec(0,ptr(w),ptr(z),n,k,ptr(invalid),stream()))
++    return z
++def xunpack(w):
++    if not xeligible(w):return unpack(w)
++    z=torch.empty_like(w)
++    n,k=w.shape
++    check(codec(1,ptr(w),ptr(z),n,k,None,stream()))
++    return z
+ def layout(want_packed):
+     global packed
+     if want_packed==packed:return
+     assert not torch.cuda.is_current_stream_capturing()
++    invalid=weights[0].new_zeros((1,),dtype=torch.int32) if want_packed else None
+     fn=pack if want_packed else unpack
+     for w in weights:
+-        if UP//2==3 and w.shape[1]==256:w.copy_((pack4 if want_packed else unpack4)(w))
++        if xeligible(w):
++            if want_packed:
++                z=xpack(w,invalid)
++                w.view(-1)[:z.numel()].copy_(z.view(-1))
++            else:w.copy_(xunpack(w))
++        elif UP//2==3 and w.shape[1]==256:w.copy_((pack4 if want_packed else unpack4)(w))
+         else:w.copy_(fn(w))
++    if want_packed and invalid.item():raise RuntimeError("HC13 re-pack failed")
+     packed=want_packed
+ def run(m,xn,audit=False):
+     assert xn.dtype==torch.float16 and xn.shape==(8,8192) and xn.is_contiguous()
+@@ -91,7 +139,8 @@
+         low,inj=m._down_and_inject(xn)
+     w=m.input_mix_weight_up.weight
+     if audit:
+-        y,gate,prob=up(low,w,xn,UP,True)
++        transformed=low.view(8,8,4,4,2).permute(1,0,3,2,4).contiguous().view_as(low)
++        y,gate,prob=up(transformed,w,xn,UP,True)
+         return y,inj,raw,low,gate,prob
+     return up(low,w,xn,UP),inj
+ def eager(m,xn):
+@@ -99,11 +148,11 @@
+     # permuted weights as ordinary row-major matrices.
+     from vllm.models.qwen4_exp.nvidia.ops.hc import hc_silu,hc_gate_mix
+     if DOWN//2==1:
+-        raw=torch.nn.functional.linear(xn,unpack(dlayer(m).weight))
++        raw=torch.nn.functional.linear(xn,xunpack(dlayer(m).weight))
+         low,inj=hc_silu(raw[:,:256],4),raw[:,256:260] if m.use_combine else None
+     else:low,inj=m._down_and_inject(xn)
+     if UP//2 in (1,3):
+-        w=(unpack4 if UP>=6 else unpack)(m.input_mix_weight_up.weight)
++        w=(unpack4 if UP>=6 else xunpack)(m.input_mix_weight_up.weight)
+         y=hc_gate_mix(xn,torch.nn.functional.linear(low,w),4)
+     else:y=m._up_gate_mix(low,xn)
+     return y,inj
+--- a/mixed.py
++++ b/mixed.py
+@@ -4,7 +4,7 @@
+ import radix
+ here=Path(__file__).resolve().parent
+ def install(p):
+- global bank,stats,lib,joint_lib
++ global bank,stats,lib,joint_lib,fp8_filter,fp8_ignored
+  cfg=json.loads((here/'mix.json').read_text())
+  pct=cfg['pct'];rank=p.rank
+  local=Path(os.environ["MIXED75_PACKS"])
+@@ -13,6 +13,8 @@
+  assert file.stat().st_size==2717947712
+  packed=torch.from_file(str(file),size=file.stat().st_size,dtype=torch.uint8).cuda()
+  bank={}
++ fp8_filter={}
++ fp8_ignored={}
+  for l,ids in enumerate(cfg['ids']):
+   emap=torch.full((256,),-1,dtype=torch.int32)
+   if ids:
+@@ -22,15 +24,22 @@
+    assert not set(ids).intersection(p.layout['seed'][l])
+   else:views=()
+   bank[l]=(views,emap.cuda(),p.layout['seed'][l][0])
++  fp8_filter[l]=torch.arange(256,dtype=torch.int32,device='cuda').masked_fill(bank[l][1]>=0,-1)
++  if ids:fp8_ignored[l]=ids[0]
+  stats=torch.zeros((2,40,3),device='cuda',dtype=torch.int32)
+  lib=ct.CDLL(str(here/'.build/liboverlap.so'))
+  P=ct.c_void_p;I=ct.c_int
+  lib.split.argtypes=[P]*5+[I,P,I,P];lib.split.restype=I
+- joint_lib=ct.CDLL(str(here/'route75.so'))
+- joint_lib.prepare_joint.argtypes=[P]*7+[I,P]
++ joint_lib=ct.CDLL(str(here/'h12_sum.so'))
++ joint_lib.prepare_mask12.argtypes=[P]*7+[I,P]
+  print('H5 joint routes K7 ready',rank,flush=True)
++ from vllm.h12route import initialize_fill
++ initialize_fill(p)
+  print('MIXED_PACK',rank,pct,sum(len(i) for i in cfg['ids']),packed.numel(),flush=True)
+ def joint(l,ids,routes):
++ from vllm.h12route import consume
++ prepared=consume(l,ids,routes)
++ if prepared is not None:return prepared
+  assert ids.shape==(8,8) and ids.dtype==torch.int32 and ids.is_contiguous()
+  _,fmt,backup=bank[l]
+  assert 0<=backup<256
+@@ -38,8 +47,8 @@
+  logical=(routes.masked if tracing else routes.current)[l]
+  original=routes.current[l].data_ptr() if tracing else 0
+  tasks=ids.new_empty(64,4)
+- count=ids.new_empty(1)
+- check(joint_lib.prepare_joint(ids.data_ptr(),fmt.data_ptr(),logical.data_ptr(),original,
++ count=ids.new_empty(6)
++ check(joint_lib.prepare_mask12(ids.data_ptr(),fmt.data_ptr(),logical.data_ptr(),original,
+        tasks.data_ptr(),count.data_ptr(),stats[1,l].data_ptr(),backup,stream()))
+  return logical,(tasks,count)
+ def route(l,x,ids,prob,live,defer=False):
+--- a/mixwrap.py
++++ b/mixwrap.py
+@@ -6,6 +6,18 @@
+ P,I=ct.c_void_p,ct.c_int
+ lib.prepare13.argtypes=[P]*5
+ lib.w13.argtypes=[P]*3+[I]+[P]*8+[I,P]
++h12mem=ct.CDLL(str(Path(__file__).resolve().with_name('h12_mem.so')))
++h12mem.w13x.argtypes=h12mem.w2x.argtypes=[P]*3+[I]+[P]*8+[I,P]
++h12sum=ct.CDLL(str(Path(__file__).resolve().with_name('h12_sum.so')))
++h12sum.sum12_launch.argtypes=[P]*7+[I,P]
++h12rate=ct.CDLL(str(Path(__file__).resolve().with_name('h12_rate.so')))
++h12rate.w13rate.argtypes=[P]*3+[I]+[P]*8+[I,P]
++print('H12 MoE upgrade over 22128/3/6',{'top': 138, 'joint': 838, 'rate': 111},flush=True)
++h12_combine=ct.CDLL(str(Path(__file__).resolve().with_name('h12_combine.so')))
++h12_combine.grouped_call.argtypes=[P]*3+[I]+[P]*9+[I,P]
++h12_pairmix=ct.CDLL(str(Path(__file__).resolve().with_name('h12_pairmix.so')))
++h12_pairmix.paired13.argtypes=[P]*3+[I]+[P]*9+[I,P]
++h12_pairmix.paired2.argtypes=[P]*3+[I]+[P]*9+[I,P]
+ def prepare(ids,fmt):
+  assert ids.shape==(8,8) and ids.dtype==fmt.dtype==torch.int32 and ids.is_contiguous()
+  tasks=ids.new_empty(64,4)
+@@ -20,7 +32,8 @@
+  assert g.dtype==torch.float32 and mapped.dtype==torch.int32 and y8.numel()==y4.numel()==32768
+  args=(x,w8,s8,w4,s4,g,y8,y4)
+  assert all(u.is_contiguous() and u.is_cuda for u in args)
+- rc=lib.w13(plan[0].data_ptr(),plan[1].data_ptr(),mapped.data_ptr(),off,*(a.data_ptr() for a in args),split,torch.cuda.current_stream().cuda_stream)
++ assert split==4
++ rc=h12rate.w13rate(plan[0].data_ptr(),plan[1].data_ptr(),mapped.data_ptr(),off,*(a.data_ptr() for a in args),111,torch.cuda.current_stream().cuda_stream)
+  if rc:raise RuntimeError(('mix13',rc))
+ lib.w2.argtypes=[P]*3+[I]+[P]*8+[I,P]
+ lib.combine.argtypes=[P]*6
+@@ -29,12 +42,27 @@
+  assert x.shape==(64,256) and x.dtype==s8.dtype==out.dtype==torch.float16
+  assert w8.shape==(256,16,8192) and s8.shape==(256,2,2048)
+  assert w4.shape[1:]==(16,4096) and s4.shape[1:]==(16,2048) and s4.element_size()==1
+- assert g.dtype==prob.dtype==torch.float32 and prob.shape==(8,8) and out.numel()==131072
++ assert g.dtype==prob.dtype==torch.float32 and prob.shape==(8,8) and out.shape==(8,2048)
+  args=(x,w8,s8,w4,s4,g,prob,out)
+  assert all(u.is_contiguous() and u.is_cuda for u in args)
+- rc=lib.w2(plan[0].data_ptr(),plan[1].data_ptr(),mapped.data_ptr(),off,*(a.data_ptr() for a in args),variant,torch.cuda.current_stream().cuda_stream)
++ assert variant==21
++ rc=h12_pairmix.paired2(plan[0].data_ptr(),plan[1].data_ptr(),mapped.data_ptr(),off,*(a.data_ptr() for a in args),None,111182,torch.cuda.current_stream().cuda_stream)
+  if rc:raise RuntimeError(('mix2',rc))
+-def combine(ids,fmt,prob,y,out):
++def combine(ids,fmt,prob,y,out,logical,count):
+  assert out.shape==(8,2048) and out.dtype==torch.float16 and out.is_contiguous()
+- rc=lib.combine(*(a.data_ptr() for a in (ids,fmt,prob,y,out)),torch.cuda.current_stream().cuda_stream)
++ assert logical.dtype==ids.dtype==count.dtype==torch.int32 and logical.is_contiguous()
++ assert count.numel()>=6 and y.data_ptr()%8==out.data_ptr()%8==0
++ rc=h12sum.sum12_launch(*(a.data_ptr() for a in (ids,fmt,logical,count,prob,y,out)),22128,torch.cuda.current_stream().cuda_stream)
+  if rc:raise RuntimeError(('sum8',rc))
++
++h12merge=ct.CDLL(str(Path(__file__).resolve().with_name('h12_merge.so')))
++h12merge.merge13_call.argtypes=[P]*3+[I]+[P]*9+[I,P]
++def h12merged(plan,mapped,off,x,w8,s8,weights,act):
++ w4,s4,g=weights[:3]
++ assert x.shape==(8,2048) and act.shape==(64,256) and x.dtype==act.dtype==s8.dtype==torch.float16
++ assert w8.shape==(256,128,2048) and s8.shape==(256,16,512) and w4.shape[1:]==(128,1024) and s4.shape[1:]==(128,512) and s4.element_size()==1
++ assert g.dtype==torch.float32 and mapped.dtype==torch.int32 and plan[1].numel()>=6
++ args=(x,w8,s8,w4,s4,g,act)
++ assert all(u.is_contiguous() and u.is_cuda and u.device==x.device for u in args)
++ rc=h12_pairmix.paired13(plan[0].data_ptr(),plan[1].data_ptr(),mapped.data_ptr(),off,*(a.data_ptr() for a in args),None,None,110001,torch.cuda.current_stream().cuda_stream)
++ if rc:raise RuntimeError(('H12 merge13',rc))
+--- a/qsa10.py
++++ b/qsa10.py
+@@ -21,8 +21,17 @@
+                   mode,torch.cuda.current_stream().cuda_stream)
+     if err:raise RuntimeError('pre10 failed '+str(err))
+ 
++_h11_width=0
++_h11_audit=None
+ def try_prefill(q,k,t,v,z,o,m,order):
+     global _live_calls
++    if _h11_width and z.shape[1]>=_h11_width:
++        import h11qsa
++        if not h11qsa.compact(q,k,t,v,z,o,m,order):return False
++        if not _live_calls:print('H11 QSA11 compact prefill active',torch.cuda.current_device(),len(q),z.shape[1],flush=True)
++        _live_calls+=1
++        if _h11_audit is not None:h11qsa.audit(m,len(q),_h11_audit)
++        return True
+     if (not MODE or order!=2 or len(q)%16 or len(q)>4096 or z.shape[1]<MIN_WIDTH or
+         z.shape[1]>1048576 or z.shape[1]%64 or q.shape[1:]!=(4,128) or
+         q.dtype!=torch.float16 or k.dtype!=q.dtype or k.shape[1]%64 or
+@@ -59,8 +68,9 @@
+         import torch.distributed._symmetric_memory as sym
+         assert dist.get_world_size(group)==2 and not torch.cuda.is_current_stream_capturing()
+         self.rank=dist.get_rank(group)
+-        self.buf=sym.empty((8,512),dtype=torch.int64,device=torch.device('cuda',torch.cuda.current_device()))
+-        self.handle=sym.rendezvous(self.buf,group)
++        self.pair=sym.empty((2,8,512),dtype=torch.int64,device=torch.device('cuda',torch.cuda.current_device()))
++        self.buf=self.pair[0]
++        self.handle=sym.rendezvous(self.pair,group)
+         self.peer=self.handle.get_buffer(self.rank^1,(8,512),torch.int64)
+     def merge(self,out,mode):
+         # Keep the buffers alive across all graph replays. The second barrier
+@@ -76,15 +86,41 @@
+     if not JOIN.startswith('peer') or _link is not None:return
+     from vllm.distributed.parallel_state import get_tp_group
+     _link=SymmetricLink(get_tp_group().device_group)
++    global _h11_db
++    import h11qsa
++    assert JOIN=='peerhist' and not TRACE
++    _h11_db=h11qsa.DoubleBuffer(_link.pair,_link.handle,_link.rank,None)
+     print("H10 QSA TP2 symmetric buffers",_link.rank,flush=True)
+ 
++_h11_db=None
++_h11_count=-1
++def h11_begin():
++    global _h11_count
++    assert _h11_count==-1 and _h11_db is not None
++    _h11_count=0
++def h11_end():
++    global _h11_count
++    assert _h11_count==10,('expected ten ordered S layers',_h11_count)
++    _h11_count=-1
++    print('H11 QSA9 captured S',_link.rank,'10 publish barriers, 2 slots',flush=True)
+ def part_tensor(q):
++    if _h11_count>=0:
++        assert _h11_count<10 and _h11_db.buf.device==q.device
++        return _h11_db.local[_h11_count&1]
+     if JOIN.startswith('peer'):
+         assert _link is not None and _link.buf.device==q.device
+         return _link.buf
+     return q.new_empty((8,512),dtype=torch.int64)
+ 
+ def merge(tp,part,out):
++    global _h11_count
++    if _h11_count>=0:
++        slot=_h11_count&1
++        assert tp.rank_in_group==_h11_db.rank and _h11_db.local[slot] is part
++        _h11_db.handle.barrier(channel=slot)
++        join(part,_h11_db.peer[slot],out,1)
++        _h11_count+=1
++        return
+     if JOIN.startswith('peer'):
+         assert _link is not None and part is _link.buf
+         _link.merge(out,int(JOIN=='peerhist'))
+@@ -110,7 +146,10 @@
+ _audit=None
+ _live_calls=0
+ def report():
+-    global _audit,_live_calls
++    global _audit,_live_calls,_h11_audit
++    if _h11_audit is not None:
++        print("H11 QSA11 rows,under,over,bad,prior_replay,compact_replay",torch.cuda.current_device(),_h11_audit.tolist(),flush=True)
++        _h11_audit=None
+     if _live_calls:
+         print("H10 QSA calls",torch.cuda.current_device(),_live_calls,flush=True)
+     if _audit is not None:
+@@ -128,6 +167,13 @@
+     report()
+     cfg=json.loads(Path(__file__).with_name('qsa10-mode.json').read_text())
+     MODE={'off':0,'onepass':1,'stream':2,'adaptive':3}[cfg['prefill']]
++    global _h11_width,_h11_audit
++    test11=json.loads(Path(__file__).with_name('h11qsa.json').read_text())
++    _h11_width=int(test11['min_width'])
++    assert not _h11_width or (MODE==0 and 16384<=_h11_width<=1048576)
++    if _h11_width and test11.get('audit'):
++        _h11_audit=torch.zeros(6,dtype=torch.int64,device='cuda')
++    print('H11 QSA11 min width',torch.cuda.current_device(),_h11_width,flush=True)
+     EXTRA=int(cfg['extra_rows'])
+     MIN_WIDTH=int(cfg['min_width'])
+     assert EXTRA in (0,64,128) and 4096<=MIN_WIDTH<=1048576
+--- a/qwen4_sm75_gdn.py
++++ b/qwen4_sm75_gdn.py
+@@ -1,2 +1,13 @@
+ """Only on the isolated H7 L + H9 SM75 worker import path."""
+-from pipeline9 import gdn_forward, gdn_forward_varlen, gdn_forward_varlen_checkpoints
++import os
++os.environ['VLLM_QWEN4_SM75_GDN_WARPS']='4'
++from pipeline12b import gdn_forward as _dense, gdn_forward_varlen as _packed, gdn_forward_varlen_checkpoints as _check
++_seen=set()
++def _logged(f):
++    def forward(*a,**kw):
++        if f not in _seen:
++            print("H11 GDN carry",'shift4',f.__name__,flush=True)
++            _seen.add(f)
++        return f(*a,**kw)
++    return forward
++gdn_forward,gdn_forward_varlen,gdn_forward_varlen_checkpoints=map(_logged,(_dense,_packed,_check))
+--- a/rev2/cache_pool.py
++++ b/rev2/cache_pool.py
+@@ -149,6 +149,9 @@
+   # graph warmup only for safety. Invalid real routes fail the trace audit.
+   safe=logical if prepared else logical.clamp(0,255)
+   if l==0 and self.helper:safe=self.helper.start(self.current_input,safe)
++  if prepared and 1<=l<=38:
++   from vllm.h12route import finish_cache
++   if finish_cache(self,l,safe,out):return (l,*self.gemm[l])
+   check(self.lib.apply_cache(l,safe.data_ptr(),out.data_ptr(),stream()))
+   return (l,*self.gemm[l])
+  def align(self,l,first,second):
+--- a/rev2/k7_routes.py
++++ b/rev2/k7_routes.py
+@@ -70,6 +70,8 @@
+   pool=Pool(BANKS,ROOT,rank,model)
+   import mixed
+   mixed.install(pool)
++  from vllm.gate16_runtime import initialize as initialize_gate
++  initialize_gate(model,pool)
+   if CFG.get('HYBRID_BORROW')=='1':
+    global borrow
+    from borrow import Borrow

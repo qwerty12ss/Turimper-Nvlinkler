@@ -1,0 +1,7 @@
+k,task,cached13,cached14,n,m,common,positions,same_bits,bad_argmax,changed_ids,changed_logits,max_abs,mean,p95,max,cold_equal,replay13,replay14
+256,guide,260352,260352,6584,6584,6584,6584,6584,0,0,0,0.0,0.0,0.0,0.0,True,True,True
+256,print,260352,260352,10933,10933,10933,10933,10933,0,0,0,0.0,0.0,0.0,0.0,True,True,True
+256,scene,260352,260352,5171,5171,5171,5171,5171,0,0,0,0.0,0.0,0.0,0.0,True,True,True
+512,guide,523008,523008,2693,2693,2693,2693,2693,0,0,0,0.0,0.0,0.0,0.0,True,True,True
+512,print,523008,523008,9256,9256,9256,9256,9256,0,0,0,0.0,0.0,0.0,0.0,True,True,True
+512,scene,523008,523008,12592,12592,12592,12592,12592,0,0,0,0.0,0.0,0.0,0.0,True,True,True

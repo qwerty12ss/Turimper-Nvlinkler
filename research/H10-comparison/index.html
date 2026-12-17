@@ -1,0 +1,661 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H10 · H9 · H-strict</title><style>
+body{margin:0 auto;padding:24px 4vw 56px;max-width:1180px;background:#f8fafc;color:#152336;font:16px/1.53 system-ui,sans-serif}
+h1{font-size:clamp(23px,3vw,36px);line-height:1.15;letter-spacing:-.03em}h2{font-size:21px;margin-top:35px}
+strong,h2{color:#11365b}a{color:#075b96}p,li{max-width:1000px}li{margin:9px auto 9px 0}
+.scroll{overflow-x:auto;background:white;border:1px solid #d6e0e6;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:10px 12px;white-space:nowrap}th{font-size:13px;background:#1a3e59;color:white}td{border-bottom:1px solid #eef2f6}
+tbody tr:nth-child(even){background:#f5f8fc}tbody tr:hover{background:#d6efeb}
+button{color:#0a5163;background:white;border-radius:18px;border:1px solid #aebfc8;padding:6px 15px;cursor:pointer;margin:2px 6px 2px 0}
+button[aria-pressed=true]{color:white;background:#06665d;border-color:#06665d}
+nav{z-index:2;position:sticky;top:0;background:#f8fafcf5;padding:10px 0;border-bottom:1px solid #cfdde2}
+@media print{body{font-size:12px;padding:0;background:white}nav{display:none}.scroll{overflow:visible}td,th{font-size:10px;color:#112;white-space:normal;padding:5px}h2{break-after:avoid}tr{break-inside:avoid}@page{size:landscape}}
+</style><body><h1>H10 и H9 на двух RTX 2080 Ti 22 ГиБ с NVLink</h1><nav>Строки замеров &nbsp;<button aria-pressed="true" value="">Все</button><button aria-pressed="false" value="128">128К</button><button aria-pressed="false" value="256">256К</button><button aria-pressed="false" value="512">512К</button> · Сводки по 6 и 9 задачам остаются без изменений.</nav>
+<p>15–16 декабря 2026 года · Qwen4-35B-A3B · TP2 · DFlash2 K7 · один запрос · изображение во всех задачах.</p>
+<p><strong>Девять задач.</strong> Относительно H9 префил +0,32%, декод +1,06%, время до завершения 824,1 → 818,9 с (−0,64%). Медиана скорости декода выше на 9 из 9 задач. Префил быстрее на 7 из 9.</p>
+<p><strong>Шесть архивных задач.</strong> Относительно H9 префил +0,33%, декод +1,46%, время до завершения 644,2 → 639,3 с (−0,76%). Относительно H-strict префил +25,22%, декод +9,27%. У H-strict другие ответы и длины рассуждений.</p>
+<h2>Шесть общих проверок с изображением</h2>
+<p>В ячейках <strong>префил / декод</strong>, ток/с. H-strict взята из архива, один завершённый свободный запуск. H9 и H10 измерены заново, по три холодных запуска каждой задачи. В таблице приведены медианы, проценты рассчитаны до округления.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Вход</th>
+<th style="text-align:right">Задача</th>
+<th style="text-align:right">H-strict</th>
+<th style="text-align:right">H9</th>
+<th style="text-align:right">H10</th>
+<th style="text-align:right">Δ префила к H-strict</th>
+<th style="text-align:right">Δ декода к H-strict</th>
+<th style="text-align:right">Δ декода к H9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>256К</td>
+<td style="text-align:right">Аудиогид</td>
+<td style="text-align:right">5269 / 165,7</td>
+<td style="text-align:right">6487 / 176,9</td>
+<td style="text-align:right">6507 / 178,4</td>
+<td style="text-align:right">+23,5%</td>
+<td style="text-align:right">+7,7%</td>
+<td style="text-align:right">+0,86%</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">Расчёт типографии¹</td>
+<td style="text-align:right">5211 / 188,1</td>
+<td style="text-align:right">6513 / 191,5</td>
+<td style="text-align:right">6495 / 193,3</td>
+<td style="text-align:right">+24,6%</td>
+<td style="text-align:right">+2,8%</td>
+<td style="text-align:right">+0,96%</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">Сцена Three.js</td>
+<td style="text-align:right">5209 / 139,9</td>
+<td style="text-align:right">6501 / 174,9</td>
+<td style="text-align:right">6525 / 176,8</td>
+<td style="text-align:right">+25,3%</td>
+<td style="text-align:right">+26,3%</td>
+<td style="text-align:right">+1,06%</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">Аудиогид</td>
+<td style="text-align:right">4817 / 147,2</td>
+<td style="text-align:right">6008 / 149,7</td>
+<td style="text-align:right">6046 / 152,3</td>
+<td style="text-align:right">+25,5%</td>
+<td style="text-align:right">+3,5%</td>
+<td style="text-align:right">+1,76%</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">Расчёт типографии</td>
+<td style="text-align:right">4814 / 167,1</td>
+<td style="text-align:right">6038 / 183,9</td>
+<td style="text-align:right">6050 / 187,6</td>
+<td style="text-align:right">+25,7%</td>
+<td style="text-align:right">+12,3%</td>
+<td style="text-align:right">+2,01%</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">Сцена Three.js</td>
+<td style="text-align:right">4816 / 175,0</td>
+<td style="text-align:right">6020 / 187,7</td>
+<td style="text-align:right">6046 / 191,3</td>
+<td style="text-align:right">+25,5%</td>
+<td style="text-align:right">+9,3%</td>
+<td style="text-align:right">+1,92%</td>
+</tr>
+</tbody>
+</table></div>
+<p>В старом сравнении H-strict с H8 для Three.js на 256К исключили пару из-за цикла H8. В первичном журнале H-strict успешно завершила тот запрос и прошла 16 из 16 проверок. Этот результат здесь учтён. Контекст, изображение, входные ID и каноническое тело каждого запроса сверены по SHA-256.</p>
+<h2>Окно и принятие на всех задачах</h2>
+<p>Стрелка показывает переход H9 → H10. Значения окна в миллисекундах включают серверные накладные расходы. Указана доля принятых предложений K7 по счётчикам движка. KLD в натах сравнивается только с H9.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Вход</th>
+<th style="text-align:right">Задача</th>
+<th style="text-align:right">Граф</th>
+<th style="text-align:right">H9, ток/с</th>
+<th style="text-align:right">H10, ток/с</th>
+<th style="text-align:right">Окно, мс</th>
+<th style="text-align:right">Принятие, %</th>
+<th style="text-align:right">Δ декода</th>
+<th style="text-align:right">KLD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128К</td>
+<td style="text-align:right">HTML в JSON</td>
+<td style="text-align:right">B → B</td>
+<td style="text-align:right">6616 / 252,4</td>
+<td style="text-align:right">6613 / 254,4</td>
+<td style="text-align:right">16,637 → 16,678</td>
+<td style="text-align:right">45,80 → 46,43</td>
+<td style="text-align:right">+0,79%</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>128К</td>
+<td style="text-align:right">SEO-карточка</td>
+<td style="text-align:right">B → B</td>
+<td style="text-align:right">6660 / 150,7</td>
+<td style="text-align:right">6697 / 152,0</td>
+<td style="text-align:right">16,049 → 16,014</td>
+<td style="text-align:right">20,27 → 20,48</td>
+<td style="text-align:right">+0,84%</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>128К</td>
+<td style="text-align:right">Игра в браузере</td>
+<td style="text-align:right">B → B</td>
+<td style="text-align:right">6659 / 218,7</td>
+<td style="text-align:right">6681 / 218,9</td>
+<td style="text-align:right">16,580 → 16,585</td>
+<td style="text-align:right">37,52 → 37,59</td>
+<td style="text-align:right">+0,11%</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">Аудиогид</td>
+<td style="text-align:right">B → S</td>
+<td style="text-align:right">6487 / 176,9</td>
+<td style="text-align:right">6507 / 178,4</td>
+<td style="text-align:right">16,547 → 16,406</td>
+<td style="text-align:right">27,54 → 27,54</td>
+<td style="text-align:right">+0,86%</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">Расчёт типографии¹</td>
+<td style="text-align:right">B → S</td>
+<td style="text-align:right">6513 / 191,5</td>
+<td style="text-align:right">6495 / 193,3</td>
+<td style="text-align:right">16,710 → 16,555</td>
+<td style="text-align:right">31,43 → 31,44</td>
+<td style="text-align:right">+0,96%</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">Сцена Three.js</td>
+<td style="text-align:right">B → S</td>
+<td style="text-align:right">6501 / 174,9</td>
+<td style="text-align:right">6525 / 176,8</td>
+<td style="text-align:right">16,633 → 16,486</td>
+<td style="text-align:right">27,29 → 27,36</td>
+<td style="text-align:right">+1,06%</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">Аудиогид</td>
+<td style="text-align:right">S → S</td>
+<td style="text-align:right">6008 / 149,7</td>
+<td style="text-align:right">6046 / 152,3</td>
+<td style="text-align:right">16,967 → 16,643</td>
+<td style="text-align:right">22,02 → 21,95</td>
+<td style="text-align:right">+1,76%</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">Расчёт типографии</td>
+<td style="text-align:right">S → S</td>
+<td style="text-align:right">6038 / 183,9</td>
+<td style="text-align:right">6050 / 187,6</td>
+<td style="text-align:right">17,226 → 16,887</td>
+<td style="text-align:right">30,99 → 30,98</td>
+<td style="text-align:right">+2,01%</td>
+<td style="text-align:right">0.0</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">Сцена Three.js</td>
+<td style="text-align:right">S → S</td>
+<td style="text-align:right">6020 / 187,7</td>
+<td style="text-align:right">6046 / 191,3</td>
+<td style="text-align:right">17,318 → 16,996</td>
+<td style="text-align:right">32,16 → 32,18</td>
+<td style="text-align:right">+1,92%</td>
+<td style="text-align:right">0.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>¹ В калибровке D3 использовались три примера, включая расчёт типографии на 256К. Этот вход пересекается с проверкой. Остальные два примера калибровки были на 128К, анализ изображения и аудиогид. Без пересечения на восьми задачах префил +0,38%, декод +1,07%, время до завершения 726,4 → 721,6 с (−0,66%). На пяти из шести длинных задач префил +0,40%, декод +1,61%, время до завершения 546,5 → 542,0 с (−0,82%). Форматы похожи, поэтому эти срезы не заменяют независимый корпус.</p>
+<h2>Итоги по объёму работы</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Вход</th>
+<th style="text-align:right">Сборка</th>
+<th style="text-align:right">Префил, ток/с</th>
+<th style="text-align:right">Декод, ток/с</th>
+<th style="text-align:right">Окно, мс</th>
+<th style="text-align:right">Принято, %</th>
+<th style="text-align:right">Окон</th>
+<th style="text-align:right">Выход</th>
+<th style="text-align:right">Префил, с</th>
+<th style="text-align:right">Декод, с</th>
+<th style="text-align:right">Целиком, с</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128К</td>
+<td style="text-align:right">H9</td>
+<td style="text-align:right">6644,9</td>
+<td style="text-align:right">215,6</td>
+<td style="text-align:right">16,547</td>
+<td style="text-align:right">36,69</td>
+<td style="text-align:right">7247</td>
+<td style="text-align:right">25863</td>
+<td style="text-align:right">59,18</td>
+<td style="text-align:right">119,92</td>
+<td style="text-align:right">179,89</td>
+</tr>
+<tr>
+<td>128К</td>
+<td style="text-align:right">H10</td>
+<td style="text-align:right">6663,4</td>
+<td style="text-align:right">216,1</td>
+<td style="text-align:right">16,551</td>
+<td style="text-align:right">36,80</td>
+<td style="text-align:right">7232</td>
+<td style="text-align:right">25863</td>
+<td style="text-align:right">59,01</td>
+<td style="text-align:right">119,69</td>
+<td style="text-align:right">179,56</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">H9</td>
+<td style="text-align:right">6500,1</td>
+<td style="text-align:right">183,1</td>
+<td style="text-align:right">16,642</td>
+<td style="text-align:right">29,27</td>
+<td style="text-align:right">7443</td>
+<td style="text-align:right">22688</td>
+<td style="text-align:right">120,99</td>
+<td style="text-align:right">123,87</td>
+<td style="text-align:right">245,96</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">H10</td>
+<td style="text-align:right">6509,1</td>
+<td style="text-align:right">184,9</td>
+<td style="text-align:right">16,494</td>
+<td style="text-align:right">29,29</td>
+<td style="text-align:right">7439</td>
+<td style="text-align:right">22688</td>
+<td style="text-align:right">120,82</td>
+<td style="text-align:right">122,70</td>
+<td style="text-align:right">244,70</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">H9</td>
+<td style="text-align:right">6021,9</td>
+<td style="text-align:right">181,3</td>
+<td style="text-align:right">17,236</td>
+<td style="text-align:right">30,36</td>
+<td style="text-align:right">7854</td>
+<td style="text-align:right">24541</td>
+<td style="text-align:right">261,19</td>
+<td style="text-align:right">135,38</td>
+<td style="text-align:right">398,28</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">H10</td>
+<td style="text-align:right">6047,2</td>
+<td style="text-align:right">184,8</td>
+<td style="text-align:right">16,908</td>
+<td style="text-align:right">30,35</td>
+<td style="text-align:right">7855</td>
+<td style="text-align:right">24541</td>
+<td style="text-align:right">260,10</td>
+<td style="text-align:right">132,81</td>
+<td style="text-align:right">394,64</td>
+</tr>
+<tr>
+<td>6 задач</td>
+<td style="text-align:right">H-strict</td>
+<td style="text-align:right">4946,2</td>
+<td style="text-align:right">169,1</td>
+<td style="text-align:right">18,268</td>
+<td style="text-align:right">29,87</td>
+<td style="text-align:right">14100</td>
+<td style="text-align:right">43575</td>
+<td style="text-align:right">476,99</td>
+<td style="text-align:right">257,58</td>
+<td style="text-align:right">737,26</td>
+</tr>
+<tr>
+<td>6 задач</td>
+<td style="text-align:right">H9</td>
+<td style="text-align:right">6173,3</td>
+<td style="text-align:right">182,2</td>
+<td style="text-align:right">16,947</td>
+<td style="text-align:right">29,83</td>
+<td style="text-align:right">15297</td>
+<td style="text-align:right">47229</td>
+<td style="text-align:right">382,18</td>
+<td style="text-align:right">259,24</td>
+<td style="text-align:right">644,24</td>
+</tr>
+<tr>
+<td>6 задач</td>
+<td style="text-align:right">H10</td>
+<td style="text-align:right">6193,7</td>
+<td style="text-align:right">184,8</td>
+<td style="text-align:right">16,706</td>
+<td style="text-align:right">29,83</td>
+<td style="text-align:right">15294</td>
+<td style="text-align:right">47229</td>
+<td style="text-align:right">380,92</td>
+<td style="text-align:right">255,51</td>
+<td style="text-align:right">639,34</td>
+</tr>
+<tr>
+<td>9 задач</td>
+<td style="text-align:right">H9</td>
+<td style="text-align:right">6236,5</td>
+<td style="text-align:right">192,7</td>
+<td style="text-align:right">16,819</td>
+<td style="text-align:right">32,03</td>
+<td style="text-align:right">22544</td>
+<td style="text-align:right">73092</td>
+<td style="text-align:right">441,36</td>
+<td style="text-align:right">379,16</td>
+<td style="text-align:right">824,13</td>
+</tr>
+<tr>
+<td>9 задач</td>
+<td style="text-align:right">H10</td>
+<td style="text-align:right">6256,7</td>
+<td style="text-align:right">194,8</td>
+<td style="text-align:right">16,656</td>
+<td style="text-align:right">32,07</td>
+<td style="text-align:right">22526</td>
+<td style="text-align:right">73092</td>
+<td style="text-align:right">439,93</td>
+<td style="text-align:right">375,20</td>
+<td style="text-align:right">818,89</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Точность и повторяемость</h2>
+<p><strong>H-strict</strong>. На шести задачах строгая проверка 92/96, по архивным правилам с поправками 96/96.</p>
+<p><strong>H9</strong>. На шести задачах строгая проверка 91/96, по архивным правилам с поправками 95/96. Для 128К отдельные проверки 22/22.</p>
+<p><strong>H10</strong>. На шести задачах строгая проверка 91/96, по архивным правилам с поправками 95/96. Для 128К отдельные проверки 22/22.</p>
+<p>Для каждого ответа на 256К и 512К есть 16 проверок. В аудиогиде учитываются факты, видимые детали, автор и источники. В типографии проверяются расчёты и техническое письмо. Для Three.js проверяются структура сцены, камера, время и поведение кода в изолированном QuickJS. На 128К проверяются структура, требования задачи и синтаксис игры. Полноценный визуальный рендер и экспертная оценка стиля не проводились.</p>
+<p>Исходные правила типографии требовали 252 отпечатка и 22 без упаковки. При 21 листе допустимо также напечатать 249 и оставить 19 без упаковки. В аудиогиде принято допустимое описание дальнего плана со словом «гор». В типографии на 512К у H9 и H10 осталась реальная ошибка. При 249 отпечатках и 230 упакованных указано 4 875 вместо 19. Поправки одинаковы для всех версий.</p>
+<p>На шести задачах совпали 18 из 18 пар последовательностей H9 и H10. Во всех девяти сценариях за один проход получено 73 092 выходных ID, включая рассуждения. Повторы и видимый текст сверены по хешам. Для каждого сценария отдельно выполнен повтор с кэшем префикса и записью полных FP16-логитов вдоль принятого пути. Проверено 73 083 позиций со второй до последней, по 248 320 значений на позицию. Для доступных пар логиты сопоставлены побайтно, для остальных проверены SHA-256 каждой полной строки. Максимальный KL(H9 ‖ H10) равен 0.0 нат. Первая позиция, отклонённые ветки и H-strict в KLD не входят. Холодные запуски не профилировались записью логитов.</p>
+<h2>Разброс холодных запусков</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Вход</th>
+<th style="text-align:right">Задача</th>
+<th style="text-align:right">Префил H9</th>
+<th style="text-align:right">Префил H10</th>
+<th style="text-align:right">Декод H9</th>
+<th style="text-align:right">Декод H10</th>
+<th style="text-align:right">Время H9 → H10, с</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128К</td>
+<td style="text-align:right">HTML в JSON</td>
+<td style="text-align:right">6268–6651</td>
+<td style="text-align:right">6202–6645</td>
+<td style="text-align:right">252,1–252,8</td>
+<td style="text-align:right">254,2–254,7</td>
+<td style="text-align:right">24,94 → 24,91</td>
+</tr>
+<tr>
+<td>128К</td>
+<td style="text-align:right">SEO-карточка</td>
+<td style="text-align:right">6621–6749</td>
+<td style="text-align:right">6631–6756</td>
+<td style="text-align:right">150,6–151,7</td>
+<td style="text-align:right">151,4–152,3</td>
+<td style="text-align:right">27,71 → 27,56</td>
+</tr>
+<tr>
+<td>128К</td>
+<td style="text-align:right">Игра в браузере</td>
+<td style="text-align:right">6646–6733</td>
+<td style="text-align:right">6644–6735</td>
+<td style="text-align:right">218,6–219,5</td>
+<td style="text-align:right">218,6–219,2</td>
+<td style="text-align:right">127,24 → 127,08</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">Аудиогид</td>
+<td style="text-align:right">6473–6513</td>
+<td style="text-align:right">6452–6550</td>
+<td style="text-align:right">176,6–177,4</td>
+<td style="text-align:right">178,2–179,2</td>
+<td style="text-align:right">77,99 → 77,59</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">Расчёт типографии¹</td>
+<td style="text-align:right">6486–6524</td>
+<td style="text-align:right">6482–6553</td>
+<td style="text-align:right">191,3–191,6</td>
+<td style="text-align:right">193,0–193,4</td>
+<td style="text-align:right">97,72 → 97,30</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">Сцена Three.js</td>
+<td style="text-align:right">6477–6531</td>
+<td style="text-align:right">6491–6563</td>
+<td style="text-align:right">174,7–175,0</td>
+<td style="text-align:right">176,5–176,9</td>
+<td style="text-align:right">70,25 → 69,82</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">Аудиогид</td>
+<td style="text-align:right">5976–6049</td>
+<td style="text-align:right">6040–6052</td>
+<td style="text-align:right">149,6–149,9</td>
+<td style="text-align:right">152,3–152,6</td>
+<td style="text-align:right">105,84 → 104,99</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">Расчёт типографии</td>
+<td style="text-align:right">6016–6040</td>
+<td style="text-align:right">6045–6068</td>
+<td style="text-align:right">183,9–184,0</td>
+<td style="text-align:right">187,5–187,6</td>
+<td style="text-align:right">137,70 → 136,56</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">Сцена Three.js</td>
+<td style="text-align:right">6019–6063</td>
+<td style="text-align:right">6044–6079</td>
+<td style="text-align:right">187,7–187,9</td>
+<td style="text-align:right">191,3–191,6</td>
+<td style="text-align:right">154,74 → 153,09</td>
+</tr>
+</tbody>
+</table></div>
+<p>Вначале прошла серия H9, затем серия H10. Для каждого размера входа выполнялись три круга из трёх задач в одном порядке. Интервалы в таблице показывают минимум и максимум трёх замеров. Это ограниченная оценка разброса. Разницы порядка долей процента могут объясняться колебаниями частот и нагрузки. Две оптимизации включены одновременно, поэтому из сравнения нельзя выделить вклад каждой.</p>
+<h2>Телеметрия декода</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Вход</th>
+<th style="text-align:right">Сборка</th>
+<th style="text-align:right">GPU</th>
+<th style="text-align:right">RX, МБ/с</th>
+<th style="text-align:right">TX, МБ/с</th>
+<th style="text-align:right">Вт</th>
+<th style="text-align:right">Ядро, °C</th>
+<th style="text-align:right">Пик, °C</th>
+<th style="text-align:right">МГц</th>
+<th style="text-align:right">VRAM, МиБ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128К</td>
+<td style="text-align:right">H9</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">90,3</td>
+<td style="text-align:right">22,0</td>
+<td style="text-align:right">217,4</td>
+<td style="text-align:right">54,0</td>
+<td style="text-align:right">55,0</td>
+<td style="text-align:right">1950,0</td>
+<td style="text-align:right">22451</td>
+</tr>
+<tr>
+<td>128К</td>
+<td style="text-align:right">H9</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">88,6</td>
+<td style="text-align:right">21,9</td>
+<td style="text-align:right">219,2</td>
+<td style="text-align:right">62,0</td>
+<td style="text-align:right">65,0</td>
+<td style="text-align:right">1908,3</td>
+<td style="text-align:right">22451</td>
+</tr>
+<tr>
+<td>128К</td>
+<td style="text-align:right">H10</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">90,4</td>
+<td style="text-align:right">21,4</td>
+<td style="text-align:right">216,9</td>
+<td style="text-align:right">52,9</td>
+<td style="text-align:right">55,0</td>
+<td style="text-align:right">1954,0</td>
+<td style="text-align:right">22457</td>
+</tr>
+<tr>
+<td>128К</td>
+<td style="text-align:right">H10</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">90,7</td>
+<td style="text-align:right">21,6</td>
+<td style="text-align:right">219,2</td>
+<td style="text-align:right">61,6</td>
+<td style="text-align:right">65,0</td>
+<td style="text-align:right">1910,6</td>
+<td style="text-align:right">22457</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">H9</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">70,7</td>
+<td style="text-align:right">19,4</td>
+<td style="text-align:right">218,2</td>
+<td style="text-align:right">55,0</td>
+<td style="text-align:right">56,0</td>
+<td style="text-align:right">1950,2</td>
+<td style="text-align:right">22451</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">H9</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">72,1</td>
+<td style="text-align:right">19,6</td>
+<td style="text-align:right">219,1</td>
+<td style="text-align:right">64,5</td>
+<td style="text-align:right">66,0</td>
+<td style="text-align:right">1899,7</td>
+<td style="text-align:right">22451</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">H10</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">71,1</td>
+<td style="text-align:right">19,0</td>
+<td style="text-align:right">216,0</td>
+<td style="text-align:right">54,6</td>
+<td style="text-align:right">55,0</td>
+<td style="text-align:right">1950,0</td>
+<td style="text-align:right">22457</td>
+</tr>
+<tr>
+<td>256К</td>
+<td style="text-align:right">H10</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">73,5</td>
+<td style="text-align:right">19,4</td>
+<td style="text-align:right">219,2</td>
+<td style="text-align:right">64,0</td>
+<td style="text-align:right">66,0</td>
+<td style="text-align:right">1908,0</td>
+<td style="text-align:right">22457</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">H9</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4702,4</td>
+<td style="text-align:right">604,3</td>
+<td style="text-align:right">218,4</td>
+<td style="text-align:right">55,0</td>
+<td style="text-align:right">56,0</td>
+<td style="text-align:right">1957,8</td>
+<td style="text-align:right">22453</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">H9</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4895,7</td>
+<td style="text-align:right">630,2</td>
+<td style="text-align:right">219,1</td>
+<td style="text-align:right">65,2</td>
+<td style="text-align:right">66,0</td>
+<td style="text-align:right">1898,0</td>
+<td style="text-align:right">22453</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">H10</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">69,3</td>
+<td style="text-align:right">18,5</td>
+<td style="text-align:right">217,4</td>
+<td style="text-align:right">55,0</td>
+<td style="text-align:right">55,0</td>
+<td style="text-align:right">1949,9</td>
+<td style="text-align:right">22459</td>
+</tr>
+<tr>
+<td>512К</td>
+<td style="text-align:right">H10</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">70,0</td>
+<td style="text-align:right">19,1</td>
+<td style="text-align:right">219,1</td>
+<td style="text-align:right">65,5</td>
+<td style="text-align:right">66,0</td>
+<td style="text-align:right">1894,6</td>
+<td style="text-align:right">22459</td>
+</tr>
+</tbody>
+</table></div>
+<p>GPU 0 и 1 указывают порядок двух карт в стенде. Счётчики PCIe взяты из NVML и делятся на 1 000 для МБ/с. Среднее по отсчётам внутри каждого запроса, затем медиана девяти запросов на сборку и длину. Для пиков температуры и VRAM взят максимум. Из декода исключены первые 180 мс и последние 150 мс, из префила первая секунда и последние 180 мс до первого токена. Это оценка общего трафика PCIe на карте. По ней нельзя напрямую измерить NVLink или долю времени конкретного ядра.</p>
+<h2>Условия и подсчёт</h2>
+<ul>
+<li>Один запрос, greedy, температура 0, top_p 1, seed 7, рассуждения high. Предел сервера в тесте 546 816 токенов. Промпты занимали ровно 131 072, 262 144 и 524 288 токенов с картинкой на 1 024 токена. Дополнительного ограничения на ответ нет. Суммарный контекст рабочего маршрута 524 288 токенов.</li>
+<li>H9 и H10 используют одни смешанные веса FP8 с 3 072 экспертами NVFP4 из 10 240. Параметры LRU, KV и K7 совпадают. APC включён, для замеров скорости подтверждён нулевой повторно использованный префикс. У H-strict APC выключен.</li>
+<li>Префил равен входу, делённому на серверное время префила. Декод равен выходу без первого токена, делённому на время декода. Окно равно времени декода, делённому на число предложений K7. Принятие равно сумме принятых токенов, делённой на число предложенных. В конце ответа счётчики движка могут учитывать токены до обрезки по stop. Метка <code>windows</code> в аудите относится к записанным путям, включая дополнительную запись. В скорости участвуют только окна из холодных запусков.</li>
+<li>Итоговая скорость получена из суммы токенов и суммы медиан времени по задачам. Аналогично суммируются окна и счётчики. Полное время измерялось со стороны клиента, включает подготовку и выдачу по сети. Из-за округления, разных длительностей и независимых медиан суммы столбцов могут отличаться.</li>
+</ul>
+<p><a href="results/cold.csv">Все холодные замеры</a> · <a href="results/medians.csv">Медианы</a> · <a href="results/comparisons.csv">Разницы</a> · <a href="results/overall.csv">Сводка</a> · <a href="results/audit.csv">Логиты</a> · <a href="results/quality-summary.csv">Проверки</a> · <a href="results/quality128.csv">128К</a> · <a href="results/telemetry.csv">Телеметрия</a> · <a href="verify.py">Пересчёт</a></p>
+<script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+document.querySelectorAll('tbody tr').forEach(r=>{
+const t=r.cells[0].innerText.trim();
+r.hidden=!!b.value && /^(128|256|512)К$/.test(t) && t!==b.value+'К';
+});
+});</script></body></html>

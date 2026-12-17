@@ -1,0 +1,5 @@
+case,gpu,variant,bitdiff,output_err,state_err,checkpoint_err,lengths,tokens,checkpoint_count,timed,us,saving_us,wins,rounds
+scan_1024,3,H10,0,0,0,0,1,1024,8,dense,707.552036,0.0,0,13
+scan_1024,3,carry,0,0,0,0,1,1024,8,dense,753.62134,-44.319948,1,13
+scan_1024,4,H10,0,0,0,0,1,1024,8,dense,712.853352,0.0,0,13
+scan_1024,4,carry,0,0,0,0,1,1024,8,dense,757.322629,-37.024021,1,13

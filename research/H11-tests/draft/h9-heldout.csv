@@ -1,0 +1,10 @@
+hold,method,rows,previous,new,gain,lost,net
+128-art,original,2215,1149,1149,0,0,0
+128-art,localCE,2215,1149,1149,1,1,0
+128-art,boundary,2215,1149,1146,1,4,-3
+128-guide,original,3198,2112,2112,0,0,0
+128-guide,localCE,3198,2112,2114,4,2,2
+128-guide,boundary,3198,2112,2117,7,2,5
+256-print,original,10450,7517,7517,0,0,0
+256-print,localCE,10450,7517,7519,5,3,2
+256-print,boundary,10450,7517,7523,14,8,6

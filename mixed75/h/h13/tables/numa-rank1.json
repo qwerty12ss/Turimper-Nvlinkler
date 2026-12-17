@@ -1,0 +1,32 @@
+{
+  "FP8": {
+    "expected": 16106127360,
+    "addresses_covered": 16106127360,
+    "vm_bytes": 16106127360,
+    "mapped_node_bytes": [
+      944832512,
+      15161294848
+    ],
+    "count": 80
+  },
+  "scales": {
+    "expected": 251658240,
+    "addresses_covered": 251658240,
+    "vm_bytes": 251658240,
+    "mapped_node_bytes": [
+      166686720,
+      84971520
+    ],
+    "count": 80
+  },
+  "LM_head": {
+    "expected": 508559360,
+    "addresses_covered": 508559360,
+    "vm_bytes": 508559360,
+    "mapped_node_bytes": [
+      290217984,
+      218341376
+    ],
+    "count": 1
+  }
+}

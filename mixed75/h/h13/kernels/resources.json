@@ -1,0 +1,118 @@
+{
+  "score11<false, 3, true, true, true, true>": {
+    "R6": null,
+    "candidate": {
+      "registers": 59,
+      "shared": 21760,
+      "stack": 0,
+      "local": 0,
+      "instructions": 600,
+      "sass": "28e57d55fb91f291ce83d0bf13562603f2193cdb2ee60b365af74a41262d31db"
+    }
+  },
+  "score11<false, 4, true, true, true, true>": {
+    "R6": {
+      "registers": 59,
+      "shared": 26112,
+      "stack": 0,
+      "local": 0,
+      "instructions": 592,
+      "sass": "1a8adcdc5d23a3b99f0464cbc83e56aca2b6562dc731af9198814aa4c3c09fa6"
+    },
+    "candidate": {
+      "registers": 59,
+      "shared": 26112,
+      "stack": 0,
+      "local": 0,
+      "instructions": 592,
+      "sass": "1a8adcdc5d23a3b99f0464cbc83e56aca2b6562dc731af9198814aa4c3c09fa6"
+    }
+  },
+  "score11<false, 5, true, true, true, true>": {
+    "R6": null,
+    "candidate": {
+      "registers": 59,
+      "shared": 30464,
+      "stack": 0,
+      "local": 0,
+      "instructions": 600,
+      "sass": "54c5bd322906a16f3a5a06695b960c1e892aad8c260acec3d181a9694017a6ee"
+    }
+  },
+  "score11<true, 3, true, true, true, true>": {
+    "R6": null,
+    "candidate": {
+      "registers": 59,
+      "shared": 21760,
+      "stack": 0,
+      "local": 0,
+      "instructions": 616,
+      "sass": "d12cbe3d51929e353c1cdb8ce0ea34c3753dc1e347158986c5d01e57b9df5f16"
+    }
+  },
+  "score11<true, 4, true, true, true, true>": {
+    "R6": {
+      "registers": 59,
+      "shared": 26112,
+      "stack": 0,
+      "local": 0,
+      "instructions": 616,
+      "sass": "514227348898021758947cd6fe543cccdbb4500bcb2eb8eb1c6d211480ab0924"
+    },
+    "candidate": {
+      "registers": 59,
+      "shared": 26112,
+      "stack": 0,
+      "local": 0,
+      "instructions": 616,
+      "sass": "514227348898021758947cd6fe543cccdbb4500bcb2eb8eb1c6d211480ab0924"
+    }
+  },
+  "score11<true, 5, true, true, true, true>": {
+    "R6": null,
+    "candidate": {
+      "registers": 59,
+      "shared": 30464,
+      "stack": 0,
+      "local": 0,
+      "instructions": 616,
+      "sass": "be8f09113fb030fe9bd6e56c982ebc2765edaa04ef04329264d7389be09aa8d9"
+    }
+  },
+  "h13::merge13<0, 0, 0, 1>": {
+    "R6": {
+      "registers": 65,
+      "shared": 16384,
+      "stack": 0,
+      "local": 0,
+      "instructions": 1720,
+      "sass": "0d858d697bca721d0ff11e9f999c6168d91b7deb4f02beb16778f6f0138da25a"
+    },
+    "candidate": {
+      "registers": 64,
+      "shared": 16384,
+      "stack": 0,
+      "local": 0,
+      "instructions": 1752,
+      "sass": "3741d8031940b496e7a9d39fec5b5706aaa872098c252f34e0b4c59fbc4c5f1a"
+    }
+  },
+  "h2::grouped2<1, 1, 8, 2>": {
+    "R6": {
+      "registers": 64,
+      "shared": 4096,
+      "stack": 0,
+      "local": 0,
+      "instructions": 1056,
+      "sass": "7aace372527af7aa97304b8fcb7999dc6d957287559b1321aa9660f04764ddbb"
+    },
+    "candidate": {
+      "registers": 64,
+      "shared": 4096,
+      "stack": 0,
+      "local": 0,
+      "instructions": 1056,
+      "sass": "7aace372527af7aa97304b8fcb7999dc6d957287559b1321aa9660f04764ddbb"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+case,gpu,variant,bitdiff,output_err,gate_err,down_err,padded,dummy,layer,tokens,archive_chunk,archive_dummy,us,saving_us,wins,rounds
+fp8tile,3,H10,0,0,0,0,42368,4142,20,4608,22,3680,3030.895948,0.0,0,13
+fp8tile,3,skip,0,0,0,0,38272,4142,20,4608,22,3680,2807.807922,224.159956,13,13
+fp8tile,4,H10,0,0,0,0,42368,4142,20,4608,22,3680,3038.208008,0.0,0,13
+fp8tile,4,skip,0,0,0,0,38272,4142,20,4608,22,3680,2857.487917,198.704004,13,13

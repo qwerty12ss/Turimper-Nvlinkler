@@ -1,0 +1,13 @@
+task,split,method,windows,baseline,new,net,wins,loss,recover,lost,pp,delta_useful,tree_mismatch,accept_mismatch
+seo,train,path,356,560,581,21,26,7,29,8,0.842697,2.292576,0,0
+seo,internal,path,119,128,133,5,5,1,6,1,0.60024,2.024291,0,0
+seo,train,local,356,560,567,7,7,0,7,0,0.280899,0.764192,0,0
+seo,internal,local,119,128,132,4,3,0,4,0,0.480192,1.619433,0,0
+scene,train,path,1329,2486,2506,20,58,37,66,46,0.214984,0.524246,0,0
+scene,internal,path,442,904,911,7,15,11,18,11,0.226244,0.520059,0,0
+scene,train,local,1329,2486,2500,14,27,13,27,13,0.150489,0.366972,0,0
+scene,internal,local,442,904,907,3,5,2,5,2,0.096962,0.222883,0,0
+jsonedit,heldout,path,287,933,930,-3,7,10,7,10,-0.149328,-0.245902,0,0
+jsonedit,heldout,local,287,933,925,-8,0,8,0,8,-0.398208,-0.655738,0,0
+guide,heldout,path,1062,1632,1630,-2,40,36,40,42,-0.026903,-0.074239,0,0
+guide,heldout,local,1062,1632,1640,8,19,11,19,11,0.107614,0.296956,0,0

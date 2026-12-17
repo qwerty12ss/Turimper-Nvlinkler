@@ -1,0 +1,222 @@
+--- a/.build/site/vllm/renderers/qwen4.py
++++ b/.build/site/vllm/renderers/qwen4.py
+@@ -75,6 +75,7 @@
+         self,
+         conversation: list[ConversationMessage],
+         params: ChatParams,
++        h14_scope: str | None = None,
+     ) -> list[int]:
+         tokenizer = self.get_tokenizer()
+         tokenizer_cls: type[PreTrainedTokenizerBase] = type(tokenizer)
+@@ -116,7 +117,8 @@
+             )
+         }
+         kwargs["tokenize"] = True
+-        return tokenizer.apply_chat_template(conversation, tools=tools, **kwargs)
++        import tok14
++        return tok14.run(tokenizer,tokenizer_cls,conversation,tools,kwargs,h14_scope)
+ 
+     def render_messages(
+         self,
+@@ -157,7 +159,10 @@
+             # Jinja-oriented joining changes its token IDs.
+             normalize_for_jinja=False,
+         )
+-        token_ids = await self._apply_chat_template_async(conversation, params)
++        import tok14
++        token_ids = await self._apply_chat_template_async(
++            conversation, params, tok14.CURRENT.get()
++        )
+         prompt = parse_dec_only_prompt(token_ids)
+         if mm_data is not None:
+             prompt["multi_modal_data"] = mm_data
+--- a/rev2/k7_routes.py
++++ b/rev2/k7_routes.py
+@@ -97,6 +97,8 @@
+     if pool.hot.live:
+         if collector is not None:
+             collector.before(layer, original)
++        if getattr(pool,"_quick14",False):
++            return pool.hot.before(layer, ids)
+         if layer != pool.hot.full:
+             return pool.hot.before(layer, ids)
+         return None, *pool.prefill[layer]
+@@ -156,6 +158,8 @@
+         collector.start(request)
+     COUNT = (remaining + CHUNK - 1) // CHUNK
+     tag = True
++    import boot14
++    boot14.begin(pool,borrow,remaining,CHUNK,rank,scheduler)
+     h13.start(pool,borrow,remaining,CHUNK,rank)
+     import k6audit
+     k6audit.start()
+--- a/h13.py
++++ b/h13.py
+@@ -45,7 +45,12 @@
+     else:hcfast.layout(False)
+     mark('hc_start_done')
+ def enter(p,b):
++    import boot14
+     mark('before_prepare')
++    if boot14.enter(p,b,mark,rec,verify):
++        rec['reuse']=True
++        mark('prepared')
++        return
+     if mode or 'resident13' in sys.modules:
+         import resident13
+         rec['reuse']=bool(resident13.begin(p,b,mode,verify,mark))
+@@ -58,6 +63,12 @@
+     global pending
+     import hcfast
+     mark('last_chunk')
++    if getattr(p,'_quick14',False):
++        import boot14
++        boot14.handoff(p,b,mark,rec,verify)
++        mark('handoff')
++        pending=0
++        return
+     if mode or 'resident13' in sys.modules:
+         import resident13 as rs
+         end=lambda:rs.end(p)
+@@ -90,6 +101,8 @@
+     global active,pending
+     if not active:return
+     import hcfast
++    import boot14
++    boot14.finish(p,b,rec)
+     mark('end')
+     if plugin is not None:plugin.finish(p,b,mode,pending)
+     else:hcfast.layout(False)
+--- a/qwen4_sm75_gdn.py
++++ b/qwen4_sm75_gdn.py
+@@ -8,6 +8,17 @@
+         if f not in _seen:
+             print("H11 GDN carry",'shift4',f.__name__,flush=True)
+             _seen.add(f)
++        import boot14
++        if boot14.duo and a and 4608 in a[0].shape:
++            import pipeline12c
++            os.environ['VLLM_QWEN4_SM75_GDN_WARPS']='8'
++            try:
++                boot14.count+=1
++                if boot14.cfg.get('gdn14'):
++                    import gdn14
++                    return gdn14.forward(f,a,kw)
++                return getattr(pipeline12c,f.__name__)(*a,**kw)
++            finally:os.environ['VLLM_QWEN4_SM75_GDN_WARPS']='4'
+         return f(*a,**kw)
+     return forward
+ gdn_forward,gdn_forward_varlen,gdn_forward_varlen_checkpoints=map(_logged,(_dense,_packed,_check))
+--- a/.build/site/vllm/v1/worker/gpu/cudagraph_utils.py
++++ b/.build/site/vllm/v1/worker/gpu/cudagraph_utils.py
+@@ -545,7 +545,12 @@
+                         import d7
+                         drafter=('dflash' in progress_bar_desc.lower() and desc.cg_mode==CUDAGraphMode.FULL)
+                         if drafter:self.h7={}
+-                        for arm in (wide.variants if multi else (d7.variants if drafter else ('A',))):
++                        for key14 in ('ABSbsUV' if multi else (d7.variants if drafter else ('A',))):
++                            arm=key14
++                            if multi:
++                                import graph14
++                                arm={'b':'B','s':'S','U':'B','V':'S'}.get(key14,key14)
++                                graph14.prepare(key14)
+                             if drafter:
+                                 d7.mode=arm
+                                 if arm!='R':create_forward_fn(desc,warmup=True)(CUDAGraphMode.NONE)
+@@ -597,13 +602,15 @@
+                             if multi:
+                                 assert wide.prepared is None
+                                 wide.prepare_tables()
+-                                wide.banks[arm]=(wide.bindings,wide.tables)
+-                                self.h6[arm]=graph
++                                wide.banks[key14]=(wide.bindings,wide.tables)
++                                self.h6[key14]=graph
++                                graph14.report(key14)
+                                 print('H6 captured',arm,len(wide.bindings),flush=True)
+                         if drafter:
+                             d7.mode='R'
+                             self.graphs[desc]=self.h7['R']
+                         if multi:
++                            graph14.prepare('A')
+                             wide.activate('A')
+                             self.graphs[desc]=self.h6['A']
+                         compilation_counter.num_cudagraph_captured += 1
+@@ -697,7 +704,7 @@
+             d7.play(self.h7[d7.mode])
+         elif hasattr(self,'h6') and desc.num_tokens==8:
+             import wide
+-            self.h6[wide.mode].replay()
++            self.h6[wide.graph14_key].replay()
+         else:
+             self.graphs[desc].replay()
+ 
+--- a/wide.py
++++ b/wide.py
+@@ -254,11 +254,13 @@
+ prepared=None
+ banks={}
+ def activate(which):
+-    global mode,tables,bindings
+-    assert which in variants and which in banks,which
+-    mode=which
+-    bindings,tables=banks[mode]
++    global mode,tables,bindings,graph14_key
++    assert which in banks,which
++    graph14_key=which
++    mode={'b':'B','s':'S','U':'B','V':'S'}.get(which,which)
++    bindings,tables=banks[which]
++    print('H14 key',which,flush=True)
+     import qsa10
+-    qsa10.configure(which)
++    qsa10.configure(mode)
+     print("H6 graph selected",mode,flush=True)
+ 
+--- a/mixwrap.py
++++ b/mixwrap.py
+@@ -57,6 +57,8 @@
+ 
+ h12merge=ct.CDLL(str(Path(__file__).resolve().with_name('h12_merge.so')))
+ h12merge.merge13_call.argtypes=[P]*3+[I]+[P]*9+[I,P]
++proj14=h12_pairmix.paired13
++n14=0
+ def h12merged(plan,mapped,off,x,w8,s8,weights,act):
+  w4,s4,g=weights[:3]
+  assert x.shape==(8,2048) and act.shape==(64,256) and x.dtype==act.dtype==s8.dtype==torch.float16
+@@ -64,5 +66,7 @@
+  assert g.dtype==torch.float32 and mapped.dtype==torch.int32 and plan[1].numel()>=6
+  args=(x,w8,s8,w4,s4,g,act)
+  assert all(u.is_contiguous() and u.is_cuda and u.device==x.device for u in args)
+- rc=h12_pairmix.paired13(plan[0].data_ptr(),plan[1].data_ptr(),mapped.data_ptr(),off,*(a.data_ptr() for a in args),None,None,110001,torch.cuda.current_stream().cuda_stream)
++ global n14
++ if torch.cuda.is_current_stream_capturing():n14+=1
++ rc=proj14(plan[0].data_ptr(),plan[1].data_ptr(),mapped.data_ptr(),off,*(a.data_ptr() for a in args),None,None,110001,torch.cuda.current_stream().cuda_stream)
+  if rc:raise RuntimeError(('H12 merge13',rc))
+--- a/.build/site/vllm/models/qwen4_exp/nvidia/ple_layer.py
++++ b/.build/site/vllm/models/qwen4_exp/nvidia/ple_layer.py
+@@ -460,7 +460,14 @@
+         )
+         assert embeddings.shape[0] == hidden_states.shape[0]
+         embeddings = self._dequantize_embeddings(embeddings, hidden_states.dtype)
+-        kv, _ = self.kv_proj(embeddings)
++        if embeddings.shape==(8,2048) and torch.cuda.is_current_stream_capturing():
++            import graph14
++            if graph14.split:
++                kv = graph14.project(self,embeddings)
++            else:
++                kv, _ = self.kv_proj(embeddings)
++        else:
++            kv, _ = self.kv_proj(embeddings)
+         key, value = kv.split(self.kv_proj.output_sizes, dim=-1)
+         gated_output, conv_input = ple_gate(
+             key,
+--- a/.build/site/vllm/entrypoints/openai/chat_completion/serving.py
++++ b/.build/site/vllm/entrypoints/openai/chat_completion/serving.py
+@@ -300,5 +300,7 @@
+         if self.parser_cls is not None:
+             parser = self._make_parser(request, tokenizer, chat_template_kwargs)
+-        result = await self.render_chat_request(request)
++        import tok14
++        with tok14.rendering(raw_request, request):
++            result = await self.render_chat_request(request)
+         if isinstance(result, ErrorResponse):
+             return result

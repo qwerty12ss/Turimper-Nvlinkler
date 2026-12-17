@@ -1,0 +1,9 @@
+message,count
+H11 BA K7 capture ba_first,60
+H11 GDN carry shift4 gdn_forward,2
+H11 QSA8 parallel tail captured,4
+H11 QSA9 captured S,2
+H11 fused scale 256,2
+H11 router top8 K7 exact 1,2
+H11 skip FP8 dummy prefill 4608,2
+H11 QSA11 compact prefill active,12

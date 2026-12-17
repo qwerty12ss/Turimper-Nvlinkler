@@ -1,0 +1,7 @@
+gpu,scenario,active_pairs_checked,logical,cap,baseline_err,filtered_err,mixed_err
+3,mixed,1032192,10240,175,0,0,0
+3,only_nv4,1032192,10240,175,0,0,0
+3,only_fp8,1032192,10240,175,0,0,0
+4,mixed,1032192,10240,175,0,0,0
+4,only_nv4,1032192,10240,175,0,0,0
+4,only_fp8,1032192,10240,175,0,0,0

@@ -1,0 +1,7 @@
+mode,trial,role,job,tag,accepted,drafted,aborted,ttft,wall,reuse,verifies,cached,ids,same,valid,early_close,chunks,steps,expected_steps,received,idle,partial,rows_log_lines
+4,0,prime,fox,link-965198-000-4-fox,49.0,133.0,,1155.8611280051991,1414.848938002251,2,0,129024,66,True,True,,,,,,,,
+4,0,abort_decode,fields,link-965198-001-4-fields,5.0,14.0,False,1051.8105740193278,1052.0202570187394,2,0,,,,,True,1,4,37,1,True,,
+4,0,check_decode,fox,link-965198-002-4-fox,49.0,133.0,,4119.970091996947,4372.811745997751,2,4,129024,66,True,True,,,,,,,,
+4,0,abort_prefill,fox,link-965198-abortprefill,,,False,,,2,,,,,,,12,0,,,True,True,0
+4,0,check_prefill,fox,link-965198-004-4-fox,49.0,133.0,,4094.9316259939224,4348.451608995674,0,4,129024,66,True,True,,,,,,,,
+4,0,check_resume,fox,link-965198-005-4-fox,49.0,133.0,,4068.42881598277,4324.005807982758,2,4,129024,66,True,True,,,,,,,,

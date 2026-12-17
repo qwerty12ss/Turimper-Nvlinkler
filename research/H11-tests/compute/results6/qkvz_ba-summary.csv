@@ -1,0 +1,7 @@
+case,gpu,variant,bitdiff,layers,records,graph_check,us,saving_us,wins,rounds
+qkvz_ba,3,H10,0,30,3,1,55.507199,0.0,0,13
+qkvz_ba,3,ba_first,0,30,3,1,52.224,3.282489,13,13
+qkvz_ba,3,qkvz_first,0,30,3,1,52.699735,2.881421,13,13
+qkvz_ba,4,H10,0,30,3,1,55.796623,0.0,0,13
+qkvz_ba,4,ba_first,0,30,3,1,52.413331,3.408003,13,13
+qkvz_ba,4,qkvz_first,0,30,3,1,52.83929,3.014225,13,13

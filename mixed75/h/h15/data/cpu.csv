@@ -1,0 +1,120 @@
+test,hook,ms,top_self,self_ms,n_calls
+f128,mm,60.5391,split,18.3958,1
+f128,mm,60.5391,<built-in method torch._C._nn._upsample_bicubic2d_aa>,9.1139,1
+f128,mm,60.5391,<method 'items' of 'dict' objects>,3.7748,14520
+f128,mm,60.5391,<method 'index' of 'list' objects>,2.7942,1
+f128,mm,60.5391,<method 'reshape' of 'torch._C.TensorBase' objects>,2.3924,4
+f128,mm,60.5391,tokenize,2.0417,1
+f128,mm,60.5391,<method 'update' of 'blake3.blake3.blake3' objects>,1.7884,13
+f128,hash,16.7364,<built-in method _pickle.dumps>,5.8685,56
+f128,hash,16.7364,hash_block_tokens,3.9501,56
+f128,hash,16.7364,request_block_hasher,3.0698,1
+f128,hash,16.7364,<built-in method _hashlib.openssl_sha256>,2.5255,56
+f128,hash,16.7364,token_slice,0.2287,56
+f128,hash,16.7364,generate_block_hash_extra_keys,0.2005,56
+f128,hash,16.7364,_gen_mm_extra_hash_keys,0.1892,56
+f256,mm,63.8682,split,17.7545,1
+f256,mm,63.8682,<built-in method torch._C._nn._upsample_bicubic2d_aa>,8.6369,1
+f256,mm,63.8682,<method 'index' of 'list' objects>,5.3687,1
+f256,mm,63.8682,<method 'items' of 'dict' objects>,3.6683,14520
+f256,mm,63.8682,<method 'reshape' of 'torch._C.TensorBase' objects>,2.3282,4
+f256,mm,63.8682,_apply_token_matches_with_placeholders,2.2416,1
+f256,mm,63.8682,tokenize,2.1175,1
+f256,hash,33.318,<built-in method _pickle.dumps>,11.6943,113
+f256,hash,33.318,hash_block_tokens,7.9926,113
+f256,hash,33.318,request_block_hasher,6.1443,1
+f256,hash,33.318,<built-in method _hashlib.openssl_sha256>,5.0858,113
+f256,hash,33.318,token_slice,0.4347,113
+f256,hash,33.318,generate_block_hash_extra_keys,0.3855,113
+f256,hash,33.318,_gen_mm_extra_hash_keys,0.3692,113
+f512,mm,68.0308,split,17.2375,1
+f512,mm,68.0308,<method 'index' of 'list' objects>,9.5209,1
+f512,mm,68.0308,<built-in method torch._C._nn._upsample_bicubic2d_aa>,6.9323,1
+f512,mm,68.0308,_apply_token_matches_with_placeholders,4.4463,1
+f512,mm,68.0308,<method 'items' of 'dict' objects>,3.539,14524
+f512,mm,68.0308,<method 'encode' of 'ImagingEncoder' objects>,2.5335,74
+f512,mm,68.0308,<method 'reshape' of 'torch._C.TensorBase' objects>,2.3575,4
+f512,hash,47.4426,<built-in method _pickle.dumps>,16.5661,227
+f512,hash,47.4426,hash_block_tokens,11.4591,227
+f512,hash,47.4426,request_block_hasher,8.9007,1
+f512,hash,47.4426,<built-in method _hashlib.openssl_sha256>,7.243,227
+f512,hash,47.4426,token_slice,0.6479,227
+f512,hash,47.4426,generate_block_hash_extra_keys,0.5218,227
+f512,hash,47.4426,_gen_mm_extra_hash_keys,0.5082,227
+links14f512,mm,63.0262,split,13.9231,1
+links14f512,mm,63.0262,<method 'index' of 'list' objects>,9.4568,1
+links14f512,mm,63.0262,<built-in method torch._C._nn._upsample_bicubic2d_aa>,6.8062,1
+links14f512,mm,63.0262,_apply_token_matches_with_placeholders,5.3145,1
+links14f512,mm,63.0262,<method 'items' of 'dict' objects>,2.8431,14520
+links14f512,mm,63.0262,<method 'extend' of 'list' objects>,2.505,6
+links14f512,mm,63.0262,<method 'encode' of 'ImagingEncoder' objects>,2.4338,74
+links14f512,hash,44.947,<built-in method _pickle.dumps>,15.7541,227
+links14f512,hash,44.947,hash_block_tokens,10.8161,227
+links14f512,hash,44.947,request_block_hasher,8.43,1
+links14f512,hash,44.947,<built-in method _hashlib.openssl_sha256>,6.8219,227
+links14f512,hash,44.947,token_slice,0.5964,227
+links14f512,hash,44.947,generate_block_hash_extra_keys,0.5036,227
+links14f512,hash,44.947,_gen_mm_extra_hash_keys,0.5004,227
+links14test128,mm,63.093,split,18.761,1
+links14test128,mm,63.093,<built-in method torch._C._nn._upsample_bicubic2d_aa>,9.1875,1
+links14test128,mm,63.093,<method 'items' of 'dict' objects>,3.802,14520
+links14test128,mm,63.093,<method 'update' of 'blake3.blake3.blake3' objects>,2.8651,13
+links14test128,mm,63.093,<method 'index' of 'list' objects>,2.8495,1
+links14test128,mm,63.093,<method 'reshape' of 'torch._C.TensorBase' objects>,2.3959,4
+links14test128,mm,63.093,tokenize,2.168,1
+links14test256,mm,68.4786,split,18.846,1
+links14test256,mm,68.4786,<built-in method torch._C._nn._upsample_bicubic2d_aa>,7.3383,1
+links14test256,mm,68.4786,<method 'index' of 'list' objects>,5.7062,1
+links14test256,mm,68.4786,<method 'items' of 'dict' objects>,3.822,14520
+links14test256,mm,68.4786,<method 'update' of 'blake3.blake3.blake3' objects>,3.3073,13
+links14test256,mm,68.4786,<method 'reshape' of 'torch._C.TensorBase' objects>,2.4513,4
+links14test256,mm,68.4786,_apply_token_matches_with_placeholders,2.2773,1
+links14test512,mm,63.3591,split,13.202,1
+links14test512,mm,63.3591,<method 'index' of 'list' objects>,11.2422,1
+links14test512,mm,63.3591,<built-in method torch._C._nn._upsample_bicubic2d_aa>,6.4854,1
+links14test512,mm,63.3591,_apply_token_matches_with_placeholders,3.9754,1
+links14test512,mm,63.3591,<method 'update' of 'blake3.blake3.blake3' objects>,3.1868,13
+links14test512,mm,63.3591,<method 'encode' of 'ImagingEncoder' objects>,2.718,74
+links14test512,mm,63.3591,<method 'items' of 'dict' objects>,2.673,14520
+shadow128,mm,69.7963,split,21.0314,1
+shadow128,mm,69.7963,<built-in method torch._C._nn._upsample_bicubic2d_aa>,11.896,1
+shadow128,mm,69.7963,<method 'items' of 'dict' objects>,4.3234,14520
+shadow128,mm,69.7963,<method 'index' of 'list' objects>,2.7286,1
+shadow128,mm,69.7963,<method 'encode' of 'ImagingEncoder' objects>,2.5328,74
+shadow128,mm,69.7963,<method 'reshape' of 'torch._C.TensorBase' objects>,2.417,4
+shadow128,mm,69.7963,tokenize,2.0343,1
+shadow128,hash,16.8751,<built-in method _pickle.dumps>,5.8941,56
+shadow128,hash,16.8751,hash_block_tokens,4.0215,56
+shadow128,hash,16.8751,request_block_hasher,3.0987,1
+shadow128,hash,16.8751,<built-in method _hashlib.openssl_sha256>,2.523,56
+shadow128,hash,16.8751,token_slice,0.2377,56
+shadow128,hash,16.8751,_gen_mm_extra_hash_keys,0.1941,56
+shadow128,hash,16.8751,generate_block_hash_extra_keys,0.1929,56
+shadow256,mm,61.4145,split,16.8465,1
+shadow256,mm,61.4145,<built-in method torch._C._nn._upsample_bicubic2d_aa>,8.2183,1
+shadow256,mm,61.4145,<method 'index' of 'list' objects>,4.9413,1
+shadow256,mm,61.4145,<method 'items' of 'dict' objects>,3.4388,14520
+shadow256,mm,61.4145,<method 'reshape' of 'torch._C.TensorBase' objects>,2.5031,4
+shadow256,mm,61.4145,_apply_token_matches_with_placeholders,2.3362,1
+shadow256,mm,61.4145,tokenize,1.9414,1
+shadow256,hash,33.8299,<built-in method _pickle.dumps>,11.7723,113
+shadow256,hash,33.8299,hash_block_tokens,8.0753,113
+shadow256,hash,33.8299,request_block_hasher,6.2508,1
+shadow256,hash,33.8299,<built-in method _hashlib.openssl_sha256>,5.1195,113
+shadow256,hash,33.8299,token_slice,0.4712,113
+shadow256,hash,33.8299,generate_block_hash_extra_keys,0.4092,113
+shadow256,hash,33.8299,_gen_mm_extra_hash_keys,0.403,113
+shadow512,mm,71.3775,split,17.5072,1
+shadow512,mm,71.3775,<method 'index' of 'list' objects>,9.7612,1
+shadow512,mm,71.3775,<built-in method torch._C._nn._upsample_bicubic2d_aa>,9.0938,1
+shadow512,mm,71.3775,_apply_token_matches_with_placeholders,4.2942,1
+shadow512,mm,71.3775,<method 'items' of 'dict' objects>,3.6148,14520
+shadow512,mm,71.3775,<method 'encode' of 'ImagingEncoder' objects>,2.9128,74
+shadow512,mm,71.3775,<method 'reshape' of 'torch._C.TensorBase' objects>,2.3546,4
+shadow512,hash,45.8392,<built-in method _pickle.dumps>,15.868,227
+shadow512,hash,45.8392,hash_block_tokens,10.9781,227
+shadow512,hash,45.8392,request_block_hasher,8.5307,1
+shadow512,hash,45.8392,<built-in method _hashlib.openssl_sha256>,6.99,227
+shadow512,hash,45.8392,token_slice,0.6662,227
+shadow512,hash,45.8392,_gen_mm_extra_hash_keys,0.5752,227
+shadow512,hash,45.8392,generate_block_hash_extra_keys,0.5349,227

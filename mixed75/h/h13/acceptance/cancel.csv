@@ -1,0 +1,7 @@
+mode,trial,role,job,tag,accepted,drafted,aborted,ttft,wall,reuse,verifies,cached,ids,same,valid,early_close,chunks,steps,expected_steps,received,idle,partial,rows_log_lines
+2,0,prime,fox,link-518ad3-000-2-fox,49.0,133.0,,1068.9056040137075,1329.910258995369,2,0,129024,66,True,True,,,,,,,,
+2,0,abort_decode,fields,link-518ad3-001-2-fields,5.0,14.0,False,1020.9893980063498,1021.1759929952677,2,0,,,,,True,1,4,37,1,True,,
+2,0,check_decode,fox,link-518ad3-002-2-fox,49.0,133.0,,4117.56055301521,4359.39589102054,2,4,129024,66,True,True,,,,,,,,
+2,0,abort_prefill,fox,link-518ad3-abortprefill,,,False,,,2,,,,,,,12,0,,,True,True,0
+2,0,check_prefill,fox,link-518ad3-004-2-fox,49.0,133.0,,4114.737525989767,4368.980088998796,0,4,129024,66,True,True,,,,,,,,
+2,0,check_resume,fox,link-518ad3-005-2-fox,49.0,133.0,,4043.5186230170075,4294.012764003128,2,4,129024,66,True,True,,,,,,,,

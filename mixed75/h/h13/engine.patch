@@ -1,0 +1,146 @@
+--- a/d7.py
++++ b/d7.py
+@@ -164,6 +164,7 @@
+ def restore(idx):
+     return index7.recover(idx.contiguous(),chosen)
+ def prepare(req):
++    import apc13;apc13.install()
+     global mode,dest,events,metrics,updating,rank_base,slots,present,cursor
+     config=json.loads((root/'active7.json').read_text())
+     mode=config['mode']
+--- a/rev2/k7_routes.py
++++ b/rev2/k7_routes.py
+@@ -3,6 +3,7 @@
+ from pathlib import Path
+ import torch
+ import check_projection
++import h13
+ ROOT=Path(os.environ['ART_RUN'])
+ CFG=json.loads((ROOT/'env.json').read_text())
+ MODE=CFG['Q4_CACHE_ARM']
+@@ -122,8 +123,7 @@
+         borrow.slice.copy_(borrow.back, non_blocking=True)
+         pool.prefill.pop(borrow.index)
+         borrow.active = False
+-    import hcfast
+-    hcfast.layout(False)
++    h13.finish(pool,borrow)
+     pool.hot.live = False
+     pool.ready = False
+     if rank == 0:
+@@ -156,8 +156,7 @@
+         collector.start(request)
+     COUNT = (remaining + CHUNK - 1) // CHUNK
+     tag = True
+-    import hcfast
+-    hcfast.layout(False)
++    h13.start(pool,borrow,remaining,CHUNK,rank)
+     import k6audit
+     k6audit.start()
+     import k7log
+@@ -171,9 +170,7 @@
+     pool.hot.counts.zero_()
+     pool.hot.calls = [0]*40
+     pool.hot.chunks = pool.hot.counts.shape[1]
+-    pool.restore(weights=False)
+-    borrow.enter()
+-    pool.hot.enter()
++    h13.enter(pool,borrow)
+ 
+ 
+ def end(padded, full, real):
+@@ -188,13 +185,7 @@
+             # Hot counts are bounded diagnostic scratch. The real number of
+             # chunks also depends on the multimodal scheduler.
+             pool.hot.chunks = borrow.calls
+-            pool.hot.end()
+-            import hcfast
+-            hcfast.layout(True)
+-            pool.seed()
+-            borrow.blocks = borrow.calls
+-            borrow.calls -= 1
+-            borrow.end_chunk()
++            h13.handoff(pool,borrow)
+     else:
+         if collector is not None:
+             collector.decode(current, real)
+--- a/.build/site/vllm/v1/worker/gpu/model_runner.py
++++ b/.build/site/vllm/v1/worker/gpu/model_runner.py
+@@ -1796,6 +1796,7 @@
+         else:
+             sample_hidden_states = hidden_states[input_batch.logits_indices]
+             logits = self.model_state.compute_sample_logits(sample_hidden_states)
++            import h13; h13.observe(logits)
+ 
+         # A diffusion prefill has no logit rows even when a bitmask row
+         # arrived for it.
+@@ -2362,6 +2363,7 @@
+             hidden_states, input_batch, grammar_output
+         )
+ 
++        import h13; h13.sampled()
+         # Only a full K7 window has an eight-row path. The linear tail
+         # at the end of the context is already ordered by the native sampler.
+         if os.getenv("HYBRID_TREE")=="1" and input_batch.num_draft_tokens == 7:
+@@ -2500,6 +2502,7 @@
+                     import history_k7
+                     history_k7.predict(draft_tokens, sampler_output.sampled_token_ids, num_sampled)
+             self.req_states.draft_tokens[input_batch.idx_mapping] = draft_tokens
++            import h13; h13.drafted()
+             if self.adaptive_verification is not None:
+                 self.adaptive_verification.record_confidences(
+                     self.speculator.draft_token_confidence_probs, input_batch
+--- a/.build/site/vllm/v1/request.py
++++ b/.build/site/vllm/v1/request.py
+@@ -235,6 +235,9 @@
+         # Prompt block hashes precomputed by the frontend; the hasher continues
+         # from the first block they don't cover. Hidden from the cyclic GC: it
+         # only holds bytes, one per block.
++        if self.mm_features and block_hasher is not None and not resumable:
++            from apc13_sched import capture as capture_apc13
++            block_hashes = capture_apc13(self, block_hashes)
+         self.block_hashes: list[BlockHash] = gc_untrack(block_hashes or [])
+         # Store the block hasher without binding self to avoid creating a
+         # reference cycle (Request -> partial -> Request) that prevents
+--- a/.build/site/vllm/v1/core/sched/scheduler.py
++++ b/.build/site/vllm/v1/core/sched/scheduler.py
+@@ -710,6 +710,11 @@
+         blocks, num_local, shared_prefix_boundary = (
+             self.kv_cache_manager.get_computed_blocks(request, max_cache_hit_length)
+         )
++        if connector is None and self.need_mamba_block_aligned_split and request.mm_features:
++            from apc13_sched import filter_junction
++            shared_prefix_boundary = filter_junction(
++                self, request, num_local, shared_prefix_boundary
++            )
+         return blocks, num_local, shared_prefix_boundary, False
+ 
+     def _reserve_prefill_lookahead(
+@@ -1956,6 +1961,9 @@
+         num_scheduled_tokens = scheduler_output.num_scheduled_tokens
+         for req_id, num_scheduled_token in num_scheduled_tokens.items():
+             request = self.requests[req_id]
++            if request.num_computed_tokens < request.num_prompt_tokens and request.mm_features:
++                from apc13_sched import grid
++                grid(request, num_scheduled_token)
+             request.num_computed_tokens += num_scheduled_token
+             request.num_in_flight_tokens += num_scheduled_token
+             if self.defer_block_free:
+--- a/.build/site/vllm/v1/core/kv_cache_utils.py
++++ b/.build/site/vllm/v1/core/kv_cache_utils.py
+@@ -1017,6 +1017,15 @@
+                     request, start_token_idx, end_token_idx, curr_mm_idx
+                 )
+ 
++            # Keep client salt, LoRA, embeddings, lookahead and existing MM keys.
++            # Only fork the chain when this block first touches the MM sequence.
++            scope13 = getattr(request, "_apc13_scope", ())
++            if scope13:
++                first13 = scope13[0][2]
++                if (max(0, first13 - num_hash_lookahead_tokens) // hash_block_size
++                        == start_token_idx // hash_block_size):
++                    extra_keys = ("apc13-mm-v1", scope13, extra_keys)
++                    request._apc13_scoped = True
+             # Compute the hash of the current block.
+             block_tokens = token_slice(
+                 request._all_token_ids, start_token_idx, end_token_idx

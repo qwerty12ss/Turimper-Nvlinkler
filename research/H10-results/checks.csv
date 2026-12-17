@@ -1,0 +1,41 @@
+name,k,passed,nchecks,git_apply,json,tool,path,exact,fox,lamp,header,hunk,exact_deletion,figure,direction
+apcPB,128,6,6,,True,True,True,True,True,True,,,,,
+apcPB,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+apcPB,512,6,6,,True,True,True,True,True,True,,,,,
+apcPS,128,6,6,,True,True,True,True,True,True,,,,,
+apcPS,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+apcPS,512,6,6,,True,True,True,True,True,True,,,,,
+apcProbeQ6,512,6,6,,True,True,True,True,True,True,,,,,
+apcTB,128,6,6,,True,True,True,True,True,True,,,,,
+apcTB,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+apcTB,512,6,6,,True,True,True,True,True,True,,,,,
+apcTS,128,6,6,,True,True,True,True,True,True,,,,,
+apcTS,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+apcTS,512,6,6,,True,True,True,True,True,True,,,,,
+coldC4,128,6,6,,True,True,True,True,True,True,,,,,
+coldC4,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+coldC4,512,6,6,,True,True,True,True,True,True,,,,,
+coldD1,128,6,6,,True,True,True,True,True,True,,,,,
+coldD1,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+coldD1,512,6,6,,True,True,True,True,True,True,,,,,
+coldD2,128,6,6,,True,True,True,True,True,True,,,,,
+coldD2,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+coldD2,512,6,6,,True,True,True,True,True,True,,,,,
+coldD3,128,6,6,,True,True,True,True,True,True,,,,,
+coldD3,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+coldD3,512,6,6,,True,True,True,True,True,True,,,,,
+coldG5,128,6,6,,True,True,True,True,True,True,,,,,
+coldG5,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+coldG5,512,6,6,,True,True,True,True,True,True,,,,,
+coldH9,128,6,6,,True,True,True,True,True,True,,,,,
+coldH9,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+coldH9,512,6,6,,True,True,True,True,True,True,,,,,
+coldL8,128,6,6,,True,True,True,True,True,True,,,,,
+coldL8,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+coldL8,512,6,6,,True,True,True,True,True,True,,,,,
+coldP7,128,6,6,,True,True,True,True,True,True,,,,,
+coldP7,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+coldP7,512,6,6,,True,True,True,True,True,True,,,,,
+coldQ6,128,6,6,,True,True,True,True,True,True,,,,,
+coldQ6,256,7,7,needs LF,,,,,True,True,True,True,True,True,True
+coldQ6,512,6,6,,True,True,True,True,True,True,,,,,

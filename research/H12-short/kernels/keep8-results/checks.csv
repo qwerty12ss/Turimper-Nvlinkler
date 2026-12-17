@@ -1,0 +1,7 @@
+k,gpu,modes,edge_cases,windows,layers,misses,miss_layers,id_diff,logical_diff,probability_bitdiff,route_bitdiff,metadata_bitdiff,weight_and_scale_bitdiff
+128,3,8,13,192,7296,101,88,0,0,0,0,0,0
+128,4,8,13,192,7296,101,88,0,0,0,0,0,0
+256,3,8,13,192,7296,140,131,0,0,0,0,0,0
+256,4,8,13,192,7296,140,131,0,0,0,0,0,0
+512,3,8,13,192,7296,30,23,0,0,0,0,0,0
+512,4,8,13,192,7296,30,23,0,0,0,0,0,0

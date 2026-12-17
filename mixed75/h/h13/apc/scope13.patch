@@ -1,0 +1,30 @@
+--- a/.build/site/vllm/v1/request.py
++++ b/.build/site/vllm/v1/request.py
+@@ -235,6 +235,9 @@
+         # Prompt block hashes precomputed by the frontend; the hasher continues
+         # from the first block they don't cover. Hidden from the cyclic GC: it
+         # only holds bytes, one per block.
++        if self.mm_features and block_hasher is not None and not resumable:
++            from apc13_sched import capture as capture_apc13
++            block_hashes = capture_apc13(self, block_hashes)
+         self.block_hashes: list[BlockHash] = gc_untrack(block_hashes or [])
+         # Store the block hasher without binding self to avoid creating a
+         # reference cycle (Request -> partial -> Request) that prevents
+--- a/.build/site/vllm/v1/core/kv_cache_utils.py
++++ b/.build/site/vllm/v1/core/kv_cache_utils.py
+@@ -1017,6 +1017,15 @@
+                     request, start_token_idx, end_token_idx, curr_mm_idx
+                 )
+ 
++            # Keep client salt, LoRA, embeddings, lookahead and existing MM keys.
++            # Only fork the chain when this block first touches the MM sequence.
++            scope13 = getattr(request, "_apc13_scope", ())
++            if scope13:
++                first13 = scope13[0][2]
++                if (max(0, first13 - num_hash_lookahead_tokens) // hash_block_size
++                        == start_token_idx // hash_block_size):
++                    extra_keys = ("apc13-mm-v1", scope13, extra_keys)
++                    request._apc13_scoped = True
+             # Compute the hash of the current block.
+             block_tokens = token_slice(
+                 request._all_token_ids, start_token_idx, end_token_idx
