@@ -1,0 +1,7 @@
+{
+  "prefill": "off",
+  "min_width": 16384,
+  "merge": "peerhist",
+  "extra_rows": 64,
+  "trace": false
+}

@@ -1,0 +1,34 @@
+--- a/mixed75/h/h20-prefill/src/short20.py
++++ b/mixed75/h/h20-prefill/src/short20.py
+@@ -4,7 +4,7 @@
+ import torch as t
+ cache={}
+ def enable(engine):
+-    if getattr(engine,'short20',False):return
++    if getattr(engine,'_short20_enabled',False):return
+     begin=engine.begin
+     def route(cfg,rank):
+         if cfg.get('pp20',0)!=9979:return begin(cfg,rank)
+@@ -55,4 +55,4 @@
+         ext.gdn_forward=scan
+         engine.hook=close
+     engine.begin=route
+-    engine.short20=True
++    engine._short20_enabled=True
+--- a/mixed75/h/h20-prefill/src/policy20.py
++++ b/mixed75/h/h20-prefill/src/policy20.py
+@@ -5,7 +5,7 @@
+     if n in FAST_TAILS:return 9979
+     return 0
+ def enable(engine):
+-    if getattr(engine,'policy20',False):return
++    if getattr(engine,'_policy20_enabled',False):return
+     begin=engine.begin
+     def route(cfg,rank):
+         if cfg.get('pp20',0)!=18171:return begin(cfg,rank)
+@@ -16,4 +16,4 @@
+             print('PP20 policy',rank,18171,n,path,flush=True)
+         return begin(dict(cfg,pp20=path),rank)
+     engine.begin=route
+-    engine.policy20=True
++    engine._policy20_enabled=True

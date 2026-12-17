@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+cd -- "$(dirname -- "$0")"
+image=ghcr.io/weicj/vllm-2080ti-definitive@sha256:661e9b1ac745c46ed86b26cc7c962c83a481a348f6e4b0fe41295b08d7664fda
+name=${H25_CONTAINER:-turimper-h25-$(id -u)}
+models=${MODELS:-"$PWD/models"}
+case ${1:-help} in
+  request)
+    shift
+    exec docker exec -i "$name" python3 -B /h25/runtime.py request "$@";;
+  verify)
+    exec sha256sum --quiet -c SHA256SUMS;;
+  setup|build|check|serve|fetch|pack) ;;
+  *) echo "Usage: ./h25 {verify|build|fetch|pack|setup|check|serve|request [session]}"; exit 2;;
+esac
+sha256sum --quiet -c SHA256SUMS
+mkdir -p "$models" "$PWD/cache"
+models=$(realpath "$models")
+common=(--rm --init --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1
+ -e HF_HOME=/tmp/hf -e XDG_CACHE_HOME=/h25/cache -v "$PWD:/h25" -w /h25 --entrypoint python3)
+gpu=(--gpus "\"device=${GPUS:-0,1}\"" --shm-size=64g --ulimit memlock=-1:-1 -e CUDA_DEVICE_ORDER=PCI_BUS_ID)
+execute() {
+ local step=$1
+ local args=() access=ro
+ case $step in
+   fetch) args+=(-e HF_TOKEN); access=rw;;
+   build) args+=(--network none);;
+   pack) args+=("--network" none "${gpu[@]}"); access=rw;;
+   check) args+=("--network" none "${gpu[@]}");;
+   serve)
+     : "${VLLM_API_KEY:?export a private VLLM_API_KEY first}"
+     args+=("--network" host "${gpu[@]}" --name "$name" -e VLLM_API_KEY -e Q4_TP_CORES -e PORT);;
+ esac
+ docker run "${common[@]}" "${args[@]}" -v "$models:/models:$access" "$image" -B /h25/runtime.py "$step"
+}
+if [[ $1 == setup ]]; then
+ for step in build fetch pack check; do execute "$step"; done
+else
+ execute "$1"
+fi
