@@ -5,7 +5,7 @@ import hashlib
 P=ct.c_void_p
 I=ct.c_int
 Z=ct.c_size_t
-RUNTIME_SHA='0ddf34d2c76af831841fd050c5dc4628374522f5effc88d257fb2d453abf2719'
+RUNTIME_SHA='34cbdeb649c576e67613b160e2f72a998bf9318bcea530f9f241bcddbb6e61d2'
 def op(dll,key,args):
     v=getattr(dll,key);v.argtypes=args;v.restype=I;return v
 class Keep:

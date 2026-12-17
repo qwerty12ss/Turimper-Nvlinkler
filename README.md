@@ -3,7 +3,7 @@
 **Qwen4-35B-A3B на двух RTX 2080 Ti по 22 ГиБ с NVLink**  
 H25 · Turing SM75 · TP2 · DFlash2 K7 · один активный запрос · 17 декабря 2026
 
-[**Скачать H25 для Linux x86-64**](https://github.com/qwerty12ss/Turimper-Nvlinkler/releases/tag/sm75-h25-2026.12.17) · [Установка](release/h25/README.md) · [Как оптимизировать Turing](docs/TURING.md) · [История экспериментов](docs/HISTORY.md) · [Статьи](docs/LITERATURE.md)
+[**Скачать H25 r2 для Linux x86-64**](https://github.com/qwerty12ss/Turimper-Nvlinkler/releases/tag/sm75-h25-2026.12.17-r2) · [Установка](release/h25/README.md) · [Как оптимизировать Turing](docs/TURING.md) · [История экспериментов](docs/HISTORY.md) · [Статьи](docs/LITERATURE.md)
 
 | Декод | Префил | Окно K7 | Принятие | Первый токен с кэшем |
 |---:|---:|---:|---:|---:|
@@ -33,6 +33,8 @@ H25 · Turing SM75 · TP2 · DFlash2 K7 · один активный запро�
 
 **Качество.** На шести заданиях H25 получила 91 из 96 по исходной автоматической проверке и 95 из 96 после пересмотра критериев. Осталась ошибка в количестве неупакованных отпечатков на 512К. Совпадение с H15 проверено по выданным токенам и тексту. Побитовая идентичность всех логитов H25 не проверялась. [Разбивка ошибок](mixed75/h/h25/data/quality.csv)
 
+**[Проверка релиза r2 в Docker](mixed75/h/h25/docker-r2/README.md)** · Установщик скачали с GitHub и проверили на тех же шести задачах. Совпали все 94 458 токенов за 12 запросов. В итоговой серии получили 236,35 ток/с декода, 7 388 ток/с префила и 1 036 мс до первого токена рассуждений с кешем. Крупные файлы весов брали из проверенного локального кеша. [Таблица по задачам](mixed75/h/h25/docker-r2/H25-docker-vs-lab.png)
+
 ## Установить H25
 
 Нужны Linux x86-64, Docker с NVIDIA Container Toolkit, две SM75 по 22 ГиБ с двусторонним P2P и место под модели. На стенде использовались NVLink NV2, 128 ГиБ RAM и 220 Вт на карту. Для обычных RTX 2080 Ti по 11 ГиБ этот профиль не проверен. Установщик скачивает образ и закреплённые версии весов, подготавливает смешанные пакеты и проверяет сборку. [Требования, лицензии и офлайн-режим](release/h25/README.md)
@@ -40,7 +42,7 @@ H25 · Turing SM75 · TP2 · DFlash2 K7 · один активный запро�
 ```bash
 set -eu
 nvidia-smi topo -m
-url=https://github.com/qwerty12ss/Turimper-Nvlinkler/releases/download/sm75-h25-2026.12.17
+url=https://github.com/qwerty12ss/Turimper-Nvlinkler/releases/download/sm75-h25-2026.12.17-r2
 bin=turimper-h25-linux-x86_64
 curl -fLO "$url/$bin"
 curl -fLO "$url/$bin.sha256"

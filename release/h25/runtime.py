@@ -1,4 +1,5 @@
 """Materialize H25 over the exact post4 Python base, or run a verified installation."""
+import ast
 import hashlib
 import importlib.util
 import json
@@ -39,11 +40,25 @@ def snapshot():
     return {k[9:]: v for k, v in pins('snapshot').items() if k.startswith('snapshot/')}
 
 
+def verify_overlay(root):
+    entries = snapshot()
+    verify(root, entries)
+    # Both cache adapters pin the shipped ELF independently of the manifest.
+    for source, key in (('.build/site/vllm/keep_runtime.py', 'RUNTIME_SHA'),
+                        ('resident13.py', '_STAGE_SHA')):
+        tree = ast.parse((root / source).read_text())
+        pins = [ast.literal_eval(node.value) for node in tree.body
+                if isinstance(node, ast.Assign)
+                and any(isinstance(t, ast.Name) and t.id == key for t in node.targets)]
+        if pins != [entries['.build/libstage.so']]:
+            raise RuntimeError(f'{source} does not match the shipped libstage.so')
+
+
 def build():
     base = Path(importlib.util.find_spec('vllm').origin).resolve().parent
     verify(base.parent, json.loads((HERE / 'base.json').read_text()))
     if ENGINE.exists():
-        verify(ENGINE, snapshot())
+        verify_overlay(ENGINE)
         if (ENGINE / 'runtime').read_text().strip() != str(ENGINE / '.build'):
             raise RuntimeError('Installation path changed. Build in a fresh directory.')
         print('H25 engine already installed')
@@ -55,7 +70,7 @@ def build():
         shutil.copytree(HERE / 'snapshot', stage, dirs_exist_ok=True)
         (stage / 'runtime').write_text(str(ENGINE / '.build'))
         (stage / 'state').mkdir(mode=0o700)
-        verify(stage, snapshot())
+        verify_overlay(stage)
         stage.rename(ENGINE)
     print('H25 engine assembled and verified')
 
@@ -95,7 +110,7 @@ def pack():
 
 
 def prepare(check=False):
-    verify(ENGINE, snapshot())
+    verify_overlay(ENGINE)
     for name in ('target','draft'):
         verify(MODELS/name, pins(name))
     verify(MODELS/'packs-d', packs())
@@ -152,6 +167,7 @@ def serve():
 
 def request():
     import http.client
+    from contextlib import redirect_stdout
     sys.path.insert(0,str(ENGINE))
     from bank18 import Bank
     from session14 import read_key
@@ -171,8 +187,10 @@ def request():
         data = json.load(response)
         if response.status != 200:
             raise ValueError(data)
+        # Keep H19 diagnostics separate from the machine-readable response.
+        with redirect_stdout(sys.stderr):
+            bank.finish(ticket,data['choices'][0]['finish_reason'],delivered=data['usage']['completion_tokens'])
         print(json.dumps(data,ensure_ascii=False),flush=True)
-        bank.finish(ticket,data['choices'][0]['finish_reason'],delivered=data['usage']['completion_tokens'])
     finally:
         if not ticket.closed:
             bank.finish(ticket,'error')

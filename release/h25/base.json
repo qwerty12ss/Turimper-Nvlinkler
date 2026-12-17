@@ -1,7 +1,10 @@
 {
   "vllm/_custom_ops.py": "2a50926674fe790949ef5cff947e3e0260e91d44112a1333bcc1f39c3b80425c",
-  "vllm/entrypoints/openai/chat_completion/serving.py": "afd5c84d1ed42a267c15f17d4e5beed3175f9320304d2a96dd09f16dbc4e037a",
+  "vllm/entrypoints/openai/chat_completion/serving.py": "e1963254a29c630dfc558a1b8e7d0e3f2e3c6843f34984f96207032102d166bf",
+  "vllm/entrypoints/openai/responses/context.py": "0f32465fd0192c637f863cc21964c17cf6698529b2e043aa75094bd504ec99d2",
   "vllm/entrypoints/openai/responses/protocol.py": "93b5df7762c9cf899bf52792a6041aa221eff913d120ed4a3dcb9ede0e9e58cb",
+  "vllm/entrypoints/openai/responses/serving.py": "53869457dcc1767f9848fd1b8bdd257dca12982b7eebcc8568c2043e3e501945",
+  "vllm/entrypoints/serve/utils/api_utils.py": "a7a048dc24f7ec454a3c45cea7d6fb80dcafeef2e22e3b0112ba3b24d5ad728d",
   "vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py": "75672af703479083ce135730d780f54af23ecf2dd10a12759ad82d2d4215e929",
   "vllm/model_executor/layers/fused_moe/experts/marlin_moe.py": "29e04ba6bf91193c6cb0c25708c6d18ebc7628490e070d02998fee9b8a503c42",
   "vllm/model_executor/layers/fused_moe/router/gate_linear.py": "18583f5a25cb2c64fc6708923ec0bf601815629fc7f72659ab2d50ecfc891575",

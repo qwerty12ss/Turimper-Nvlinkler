@@ -16,7 +16,7 @@ import torch
 
 _WEIGHTS = ('w13_weight', 'w2_weight')
 _SCALES = ('w13_weight_scale', 'w2_weight_scale')
-_STAGE_SHA = '0ddf34d2c76af831841fd050c5dc4628374522f5effc88d257fb2d453abf2719'
+_STAGE_SHA = '34cbdeb649c576e67613b160e2f72a998bf9318bcea530f9f241bcddbb6e61d2'
 _LAYERS = range(40)
 _IDS = list(range(256))
 

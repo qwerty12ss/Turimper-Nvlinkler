@@ -1,0 +1,13 @@
+k,task,phase,first_id,first_len,first_reasoning,h17,same_feedback,exact_ids,exact_text,exact_hashes,exact_counts,exact_cache,graph_v,mask11,feedback,h15_repair,clean
+256,guide,cold,9764,1,True,2,True,True,True,True,True,True,2,2,2,0,True
+256,guide,warm,9764,1,True,2,True,True,True,True,True,True,2,2,2,2,True
+256,print,cold,9764,1,True,2,True,True,True,True,True,True,2,2,2,0,True
+256,print,warm,9764,1,True,2,True,True,True,True,True,True,2,2,2,2,True
+256,scene,cold,19582,1,True,2,True,True,True,True,True,True,2,2,2,0,True
+256,scene,warm,19582,1,True,2,True,True,True,True,True,True,2,2,2,2,True
+512,guide,cold,19736,1,True,2,True,True,True,True,True,True,2,2,2,0,True
+512,guide,warm,19736,1,True,2,True,True,True,True,True,True,2,2,2,2,True
+512,print,cold,9764,1,True,2,True,True,True,True,True,True,2,2,2,0,True
+512,print,warm,9764,1,True,2,True,True,True,True,True,True,2,2,2,2,True
+512,scene,cold,9764,1,True,2,True,True,True,True,True,True,2,2,2,0,True
+512,scene,warm,9764,1,True,2,True,True,True,True,True,True,2,2,2,2,True

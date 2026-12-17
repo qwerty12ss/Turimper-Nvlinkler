@@ -1,10 +1,12 @@
 {
   ".build/libstage.so": "0ddf34d2c76af831841fd050c5dc4628374522f5effc88d257fb2d453abf2719",
+  ".build/site/vllm/keep_runtime.py": "2ce7f495ab9ea68f0df438859b153d4bc9b26b78c2e1c537ad7967bd4e36870b",
   ".build/site/vllm/models/qwen4_exp/nvidia/ops/qwen4_sm75_qsa_paged.so": "030abcc5ca5510c2cd183483f24751756f320abc12a9aa208bb608e80751d9ef",
   "apc13.py": "1a67dca7db304aa06ef55ece274f44f1cc6c8e05d4202e0c959c22c171da7eac",
   "libscale15.so": "4e8f0f77b9ce3bc3502d860ff323e78581643c93e94223200b7992c6e98d6752",
   "pipeline12b.so": "3c483ffc1f94b19d33ca9add4ae99a41c7da584cbe1abd47389d65e8e3162394",
   "pipeline12c.so": "839f86a46c213e1ca87f5e6d319baa7201ff6cb6b71015053076e710a4db85a7",
   "pipeline14.so": "bcee77ac56db17555646e1b91563acfb6bf8c827ccda4aaff891a6499c36d98a",
-  "pipeline9.so": "9fff025982bf6f8c9d1a6d6f0b7cf717f87a6c2835eaeb36ba01ae34ca791408"
+  "pipeline9.so": "9fff025982bf6f8c9d1a6d6f0b7cf717f87a6c2835eaeb36ba01ae34ca791408",
+  "resident13.py": "ce03ea0913f13785f61f3426d794c3c5377cf2ec5464bbea3726c011f49610d9"
 }

@@ -1,5 +1,7 @@
 """Recompute H25/H15 from the released counters, without model inputs or a GPU."""
+import ast
 import csv
+import hashlib
 import json
 from math import isclose
 from pathlib import Path
@@ -56,6 +58,81 @@ class Measurements(unittest.TestCase):
                 ref, = (r for r in load('versions') if (r['set'],r['build'])==(k,build))
                 for col,v in values.items():
                     self.assertTrue(isclose(v,float(ref[col]),rel_tol=1e-8),(k,build,col,v,ref[col]))
+
+    def test_docker(self):
+        for prefix in ('pre-', ''):
+            with self.subTest(prefix=prefix):
+                self.check_docker(prefix)
+
+    def check_docker(self, prefix):
+        def read(name):
+            with (DATA.parent / 'docker-r2' / f'{prefix}h25-{name}.csv').open(encoding='utf-8', newline='') as f:
+                return list(csv.DictReader(f))
+
+        counters = read('counters')
+        checks = read('checks')
+        pairs = read('pairs')
+        ref = {(r['k'], r['task'], r['phase']): r for r in load('six')}
+        self.assertEqual(len(checks), 12)
+        self.assertEqual(len(counters), 24)
+        self.assertEqual({(r['k'], r['task'], r['phase']) for r in checks}, set(ref))
+        self.assertEqual({(r['build'], (r['context_k'], r['task'], r['phase'])) for r in counters},
+                         {(build, key) for build in ('lab','docker') for key in ref})
+        for row in counters:
+            original = ref[row['context_k'], row['task'], row['phase']]
+            self.assertEqual(row['finish'], 'stop')
+            for key in ('prompt','image','generated','reasoning_tokens','cached','windows','proposed','accepted'):
+                self.assertEqual(float(row[key]), float(original[key]))
+            if row['build'] == 'lab':
+                for key in ('prefill_s','decode_s','ttft_s','visible_stream','wall_s'):
+                    self.assertEqual(float(row[key]), float(original[key]))
+        for row in checks:
+            for check in ('exact_ids','exact_text','exact_counts','exact_hashes','exact_cache','clean','same_feedback','first_reasoning'):
+                self.assertEqual(row[check], 'True')
+            self.assertEqual(int(row['first_len']), 1)
+            for check in ('h17','graph_v','mask11','feedback'):
+                self.assertEqual(int(row[check]), 2)
+            self.assertEqual(int(row['h15_repair']), 2 if row['phase']=='warm' else 0)
+        self.assertEqual(len(pairs), len({(r['context_k'],r['task'],r['metric']) for r in pairs}))
+        for context, task in {(k,t) for k,t,_ in ref} | {('all','all')}:
+            summary = {r['metric']: r for r in pairs if (r['context_k'],r['task']) == (context,task)}
+            for build in ('lab','docker'):
+                subset = [r for r in counters if r['build']==build and
+                          (context=='all' or (r['context_k'],r['task']) == (context,task))]
+                cold = [r for r in subset if r['phase']=='cold']
+                warm = [r for r in subset if r['phase']=='warm']
+                def total(column, group=cold):
+                    return sum(float(row[column]) for row in group)
+                values = {
+                    'prefill_tps':total('prompt') / total('prefill_s'),
+                    'decode_tps':(total('generated') - len(cold)) / total('decode_s'),
+                    'window_ms':1000 * total('decode_s') / total('windows'),
+                    'accept_pct':100 * total('accepted') / total('proposed'),
+                    'warm_ttft_ms':1000 * total('ttft_s',warm) / len(warm),
+                    'cold_wall_s':total('wall_s'),
+                    'warm_wall_s':total('wall_s',warm),
+                }
+                for name, value in values.items():
+                    self.assertTrue(isclose(value,float(summary[name][build])),(context,task,build,name))
+            for row in summary.values():
+                a,b = float(row['lab']),float(row['docker'])
+                self.assertAlmostEqual(b-a, float(row['delta']))
+                self.assertAlmostEqual(100*(b/a-1), float(row['relative_pct']))
+
+    def test_packaged_hashes(self):
+        manifest = {name: h for h, name in (line.split('  ', 1) for line in
+                    (HOME / 'snapshot.sha256').read_text().splitlines())}
+        self.assertEqual(len(manifest), 285)
+        self.assertEqual(sum(name.endswith('.so') for name in manifest), 95)
+        for name, value in manifest.items():
+            if not name.endswith('.so'):
+                self.assertEqual(hashlib.sha256((HOME / name).read_bytes()).hexdigest(), value, name)
+        for file, key in [('resident13.py','_STAGE_SHA'), ('.build/site/vllm/keep_runtime.py','RUNTIME_SHA')]:
+            tree = ast.parse((HOME / 'snapshot' / file).read_text())
+            pins = [ast.literal_eval(node.value) for node in tree.body
+                    if isinstance(node, ast.Assign)
+                    and any(isinstance(t, ast.Name) and t.id == key for t in node.targets)]
+            self.assertEqual(pins, [manifest['snapshot/.build/libstage.so']])
 
     def test_release(self):
         mode=json.loads((HOME/'snapshot/mode13').read_text())
