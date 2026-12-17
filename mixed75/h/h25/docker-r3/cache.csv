@@ -1,0 +1,5 @@
+module,files_before,unchanged_at_ready,same_sha256_after_suite,bytes_before,bytes_same
+flashinfer,33,32,32,21616560,21615269
+triton,1065,1065,1065,24507953,24507953
+vllm,3,2,2,3465,2106
+hf-modules,6,6,6,47511,47511

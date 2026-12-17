@@ -3,7 +3,7 @@
 **Qwen4-35B-A3B на двух RTX 2080 Ti по 22 ГиБ с NVLink**  
 H25 · Turing SM75 · TP2 · DFlash2 K7 · один активный запрос · 17 декабря 2026
 
-[**Скачать H25 r2 для Linux x86-64**](https://github.com/qwerty12ss/Turimper-Nvlinkler/releases/tag/sm75-h25-2026.12.17-r2) · [Установка](release/h25/README.md) · [Как оптимизировать Turing](docs/TURING.md) · [История экспериментов](docs/HISTORY.md) · [Статьи](docs/LITERATURE.md)
+[**Скачать H25 r3 для Linux x86-64**](https://github.com/qwerty12ss/Turimper-Nvlinkler/releases/tag/sm75-h25-2026.12.17-r3) · [Установка](release/h25/README.md) · [Как оптимизировать Turing](docs/TURING.md) · [История экспериментов](docs/HISTORY.md) · [Статьи](docs/LITERATURE.md)
 
 | Декод | Префил | Окно K7 | Принятие | Первый токен с кэшем |
 |---:|---:|---:|---:|---:|
@@ -33,7 +33,7 @@ H25 · Turing SM75 · TP2 · DFlash2 K7 · один активный запро�
 
 **Качество.** На шести заданиях H25 получила 91 из 96 по исходной автоматической проверке и 95 из 96 после пересмотра критериев. Осталась ошибка в количестве неупакованных отпечатков на 512К. Совпадение с H15 проверено по выданным токенам и тексту. Побитовая идентичность всех логитов H25 не проверялась. [Разбивка ошибок](mixed75/h/h25/data/quality.csv)
 
-**[Проверка релиза r2 в Docker](mixed75/h/h25/docker-r2/README.md)** · Установщик скачали с GitHub и проверили на тех же шести задачах. Совпали все 94 458 токенов за 12 запросов. В итоговой серии получили 236,35 ток/с декода, 7 388 ток/с префила и 1 036 мс до первого токена рассуждений с кешем. Крупные файлы весов брали из проверенного локального кеша. [Таблица по задачам](mixed75/h/h25/docker-r2/H25-docker-vs-lab.png)
+**[Проверка Docker r3](mixed75/h/h25/docker-r3/README.md)** · В каждой из двух серий по 12 запросов все 94 458 ID токенов совпали с лабораторной H25. После пересоздания контейнера готовность заняла 8 мин 48 с вместо 14 мин 38 с. Декод 237,38 ток/с, префил 7 639 ток/с, первый токен рассуждений с кешем за 926 мс. [Таблица по задачам](mixed75/h/h25/docker-r3/H25-r3-repeat.png) · [Сравнение с r2](mixed75/h/h25/docker-r3/H25-r3-summary.png)
 
 ## Установить H25
 
@@ -42,22 +42,22 @@ H25 · Turing SM75 · TP2 · DFlash2 K7 · один активный запро�
 ```bash
 set -eu
 nvidia-smi topo -m
-url=https://github.com/qwerty12ss/Turimper-Nvlinkler/releases/download/sm75-h25-2026.12.17-r2
+url=https://github.com/qwerty12ss/Turimper-Nvlinkler/releases/download/sm75-h25-2026.12.17-r3
 bin=turimper-h25-linux-x86_64
 curl -fLO "$url/$bin"
 curl -fLO "$url/$bin.sha256"
 sha256sum -c "$bin.sha256"
 chmod 700 "$bin"
-./"$bin" --install turimper-h25
-cd turimper-h25
+./"$bin" --install turimper-h25-r3
+cd turimper-h25-r3
 export VLLM_API_KEY="$(openssl rand -hex 32)"
 ./h25 serve
 ```
 
-По умолчанию выбираются GPU 0 и 1. Сервер слушает только 127.0.0.1. Для запроса с подписанной сессией в другой консоли из каталога установки выполните
+Дождитесь сообщения `H25 READY` после автопрогрева. По умолчанию выбираются GPU 0 и 1. Сервер слушает только 127.0.0.1. Для запроса с подписанной сессией в другой консоли из каталога установки выполните
 
 ```bash
-echo '{"messages":[{"role":"user","content":"Как сделать трёхмерную сцену с мягкими тенями?"}]}' | ./h25 request scene
+./h25 ready && echo '{"messages":[{"role":"user","content":"Как сделать трёхмерную сцену с мягкими тенями?"}]}' | ./h25 request scene
 ```
 
 Для проверки расчётов без GPU из корня репозитория запустите `python3 release/h25/test_results.py`. [Исходники установщика](release/h25) · [Манифест движка](release/h25/snapshot.sha256)

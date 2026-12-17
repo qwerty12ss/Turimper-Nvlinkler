@@ -64,9 +64,9 @@ class Measurements(unittest.TestCase):
             with self.subTest(prefix=prefix):
                 self.check_docker(prefix)
 
-    def check_docker(self, prefix):
+    def check_docker(self, prefix, directory='docker-r2'):
         def read(name):
-            with (DATA.parent / 'docker-r2' / f'{prefix}h25-{name}.csv').open(encoding='utf-8', newline='') as f:
+            with (DATA.parent / directory / f'{prefix}h25-{name}.csv').open(encoding='utf-8', newline='') as f:
                 return list(csv.DictReader(f))
 
         counters = read('counters')
@@ -118,6 +118,40 @@ class Measurements(unittest.TestCase):
                 a,b = float(row['lab']),float(row['docker'])
                 self.assertAlmostEqual(b-a, float(row['delta']))
                 self.assertAlmostEqual(100*(b/a-1), float(row['relative_pct']))
+
+    def test_r3(self):
+        for run in ('cold', 'repeat'):
+            with self.subTest(run=run):
+                self.check_docker(run + '-', 'docker-r3')
+        folder = DATA.parent / 'docker-r3'
+        with (folder / 'summary.csv').open(encoding='utf-8', newline='') as f:
+            rows = {r['build']:r for r in csv.DictReader(f)}
+        self.assertEqual(set(rows), {'lab','r2','cold','repeat'})
+        for build, row in rows.items():
+            path = (folder / f'{build}-h25-pairs.csv' if build in ('cold','repeat') else
+                    DATA.parent / 'docker-r2/h25-pairs.csv')
+            with path.open(encoding='utf-8', newline='') as f:
+                metrics = {r['metric']:r['lab' if build=='lab' else 'docker'] for r in csv.DictReader(f)
+                           if r['context_k']=='all' and r['task']=='all'}
+            for key in ('decode_tps','window_ms','prefill_tps','warm_ttft_ms','accept_pct',
+                        'cold_wall_s','warm_wall_s'):
+                self.assertAlmostEqual(float(metrics[key]),float(row[key]))
+            if build in ('cold','repeat'):
+                startup = json.loads((folder / f'{build}-startup.json').read_text())
+                self.assertGreater(int(row['ready_s']),int(row['raw_health_s']))
+                for key in ('raw_health_s','ready_s','graph_capture_s','compile_count','warmup_s'):
+                    self.assertAlmostEqual(float(row[key]),startup[key])
+                first, second = startup['warmup']
+                self.assertEqual(first['prompt'],second['prompt'])
+                self.assertEqual(first['cached'],0)
+                self.assertGreater(second['cached'],0)
+                self.assertAlmostEqual(first['seconds']+second['seconds'],float(row['warmup_s']))
+                self.assertEqual({worker['Cpus_allowed_list'] for worker in startup['workers']},
+                                 {'18-25','27-34'})
+        with (folder / 'cache.csv').open(encoding='utf-8', newline='') as f:
+            caches = {row['module']:row for row in csv.DictReader(f)}
+        for name in ('triton','flashinfer'):
+            self.assertGreater(int(caches[name]['same_sha256_after_suite']),0)
 
     def test_packaged_hashes(self):
         manifest = {name: h for h, name in (line.split('  ', 1) for line in

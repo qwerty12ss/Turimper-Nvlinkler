@@ -6,6 +6,8 @@ import json
 import os
 from pathlib import Path
 import secrets
+import signal
+import startup
 import shutil
 import subprocess
 import sys
@@ -149,6 +151,14 @@ def hardware():
 
 
 def serve():
+    warmup = os.getenv('H25_WARMUP') or '1'
+    if warmup not in ('0','1'):
+        raise ValueError('H25_WARMUP must be 0 or 1')
+    startup.pin()
+    driver = Path('/sys/module/nvidia/version').read_bytes().strip()
+    paths = startup.cache_paths(HERE, driver)
+    os.environ.update(paths)
+    print('H25 compiled caches', Path(paths['TRITON_CACHE_DIR']).parent, flush=True)
     hardware()
     cmd,env = prepare()
     state = ENGINE/'state'
@@ -160,7 +170,14 @@ def serve():
             f.write(secrets.token_bytes(32))
         (ENGINE/'active7.json').write_text(json.dumps(dict(mode='L',meter=False,audit=False,path=tmp)))
         try:
-            subprocess.run(cmd,env=env,cwd=ENGINE/'rev2',check=True)
+            def stop(signum, frame):
+                signal.signal(signal.SIGTERM, signal.SIG_IGN)
+                signal.signal(signal.SIGINT, signal.SIG_IGN)
+                raise SystemExit(128+signum)
+            signal.signal(signal.SIGTERM, stop)
+            signal.signal(signal.SIGINT, stop)
+            proc = subprocess.Popen(cmd,env=env,cwd=ENGINE/'rev2')
+            raise SystemExit(startup.supervise(proc,PORT,warmup=='1'))
         finally:
             path.unlink(missing_ok=True)
 
@@ -199,6 +216,10 @@ def request():
 
 if __name__ == '__main__':
     action = sys.argv[1]
+    if action=='ready':
+        raise SystemExit(0 if startup.READY.is_file() and startup.server_up(PORT) else 1)
+    if action=='request' and not startup.READY.is_file():
+        raise SystemExit('H25 is starting. Wait for H25 READY or run ./h25 ready.')
     if action=='check':
         hardware()
         prepare(check=True)

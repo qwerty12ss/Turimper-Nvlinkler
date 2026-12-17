@@ -14,7 +14,7 @@ if [[ -n ${2:-} ]]; then
  (cd "$(dirname "$2")" && sha256sum --check "$(basename "$2").sha256")
  tar -xzf "$2" -C "$tmp/root"
 fi
-cp h25 runtime.py base.json original.json snapshot.sha256 ../../{target.sha256,draft.sha256,LICENSE.vllm,SOURCES.md,mixed75/kernels/SEPPiA-LICENSE} "$tmp/root/"
+cp h25 runtime.py startup.py base.json original.json snapshot.sha256 ../../{target.sha256,draft.sha256,LICENSE.vllm,SOURCES.md,mixed75/kernels/SEPPiA-LICENSE} "$tmp/root/"
 cp ../../mixed75/{extract.py,repack.py,mask30.json,packs.json,experts.sha256} "$tmp/root/mixed75/"
 cp ../../mixed75/engine/radix.py "$tmp/root/mixed75/engine/"
 cp launcher.c "$tmp"

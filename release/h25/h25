@@ -6,13 +6,15 @@ image=ghcr.io/weicj/vllm-2080ti-definitive@sha256:661e9b1ac745c46ed86b26cc7c962c
 name=${H25_CONTAINER:-turimper-h25-$(id -u)}
 models=${MODELS:-"$PWD/models"}
 case ${1:-help} in
+  ready)
+    exec docker exec "$name" python3 -B /h25/runtime.py ready;;
   request)
     shift
     exec docker exec -i "$name" python3 -B /h25/runtime.py request "$@";;
   verify)
     exec sha256sum --quiet -c SHA256SUMS;;
   setup|build|check|serve|fetch|pack) ;;
-  *) echo "Usage: ./h25 {verify|build|fetch|pack|setup|check|serve|request [session]}"; exit 2;;
+  *) echo "Usage: ./h25 {verify|build|fetch|pack|setup|check|serve|ready|request [session]}"; exit 2;;
 esac
 sha256sum --quiet -c SHA256SUMS
 mkdir -p "$models" "$PWD/cache"
@@ -30,7 +32,11 @@ execute() {
    check) args+=("--network" none "${gpu[@]}");;
    serve)
      : "${VLLM_API_KEY:?export a private VLLM_API_KEY first}"
-     args+=("--network" host "${gpu[@]}" --name "$name" -e VLLM_API_KEY -e Q4_TP_CORES -e PORT);;
+     args+=("--network" host "${gpu[@]}" --name "$name" -e VLLM_API_KEY -e Q4_TP_CORES -e PORT
+       -e H25_NUMA -e H25_WARMUP
+       --health-cmd 'python3 -B /h25/runtime.py ready' --health-interval=15s
+       --health-start-period=50m --health-timeout=8s --health-retries=3)
+     if [[ -n ${H25_MEMS:-} ]]; then args+=("--cpuset-mems=$H25_MEMS"); fi;;
  esac
  docker run "${common[@]}" "${args[@]}" -v "$models:/models:$access" "$image" -B /h25/runtime.py "$step"
 }

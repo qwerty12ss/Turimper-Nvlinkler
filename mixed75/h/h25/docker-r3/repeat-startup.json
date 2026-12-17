@@ -1,0 +1,61 @@
+{
+  "raw_health_s": 517,
+  "ready_s": 528,
+  "compile_count": 0,
+  "graph_capture_s": 6,
+  "warmup_s": 10.119,
+  "warmup": [
+    {
+      "step": 1,
+      "prompt": 17442,
+      "cached": 0,
+      "output": 48,
+      "seconds": 9.398
+    },
+    {
+      "step": 2,
+      "prompt": 17442,
+      "cached": 16128,
+      "output": 48,
+      "seconds": 0.721
+    }
+  ],
+  "workers": [
+    {
+      "proc": "VLLM::Worker_TP",
+      "Cpus_allowed_list": "18-25",
+      "Mems_allowed_list": "0-1",
+      "mapped_bytes": {
+        "N0": 12729257984,
+        "N1": 19338932224
+      }
+    },
+    {
+      "proc": "VLLM::Worker_TP",
+      "Cpus_allowed_list": "27-34",
+      "Mems_allowed_list": "0-1",
+      "mapped_bytes": {
+        "N0": 13681115136,
+        "N1": 18388299776
+      }
+    }
+  ],
+  "cache": {
+    "hf-modules": {
+      "files": 6,
+      "bytes": 47511
+    },
+    "triton": {
+      "files": 1065,
+      "bytes": 24507953
+    },
+    "flashinfer": {
+      "files": 33,
+      "bytes": 21618230
+    },
+    "vllm": {
+      "files": 3,
+      "bytes": 3465
+    }
+  }
+}
