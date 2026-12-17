@@ -1,0 +1,17 @@
+2026-12-16 18:29:03 before running 6821.886
+2026-12-16 18:29:04 after checkpoint paused 6825.936
+SM75 bus 5 SM 68
+all elements matched
+gpu 1 cost complete
+version -1 baseline_node_or_count_diff 0
+version 0 baseline_node_or_count_diff 0
+gpu 1 tree complete
+SM75 bus 130 SM 68
+all elements matched
+gpu 2 cost complete
+version -1 baseline_node_or_count_diff 0
+version 0 baseline_node_or_count_diff 0
+gpu 2 tree complete
+stop to running, seconds 11.639
+2026-12-16 18:29:15 resumed running 6825.955
+2026-12-16 18:29:26 active time advanced running 6836.512

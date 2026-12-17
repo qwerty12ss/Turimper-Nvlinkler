@@ -1,0 +1,56 @@
+{
+  "train": [
+    "seo",
+    "scene"
+  ],
+  "holdout": [
+    "jsonedit",
+    "guide"
+  ],
+  "train_fraction": 0.75,
+  "label": "W7EI",
+  "secondary": "W5",
+  "arms": {
+    "D3": [
+      4,
+      0,
+      0
+    ],
+    "W5": [
+      5,
+      0,
+      0
+    ],
+    "W7": [
+      7,
+      0,
+      0
+    ],
+    "E": [
+      4,
+      1,
+      0
+    ],
+    "I": [
+      4,
+      0,
+      1
+    ],
+    "W7E": [
+      7,
+      1,
+      0
+    ],
+    "W7I": [
+      7,
+      0,
+      1
+    ],
+    "W7EI": [
+      7,
+      1,
+      1
+    ]
+  },
+  "rules": "No tuning on holdout. Compare ablations after locking primary W7EI and width-only W5. Guard validation using live paired short traces."
+}

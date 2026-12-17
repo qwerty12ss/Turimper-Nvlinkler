@@ -1,0 +1,21 @@
+{
+  "examined": 10240,
+  "active": 7168,
+  "skipped": 3072,
+  "permuted": 6635,
+  "edge_layers": [
+    0,
+    39
+  ],
+  "inner_min": 175,
+  "inner_max": 176,
+  "max_physical_slot": 7167,
+  "bytes_scales": 176160768,
+  "bytes_weights": 11274289152,
+  "source_sha256": {
+    "mix.json": "88833c6fee7bf60c530bf7b8d9c6acd5ee126d5dd0885568a264202a0b6b4760",
+    "profiles/512.json": "c05904227db7a15d085bdccb9dd6ed36ba8e44f0639e326a84608409507fd25d",
+    "resident.py": "1f77220855b60cef2c39a0b2592c6f025b891af8f95582b1eed7bfab487c3142",
+    "route75.so": "7bf33f1159957636db3d983c703cfb3cf281ee195eb48c339e89380d40b736a1"
+  }
+}

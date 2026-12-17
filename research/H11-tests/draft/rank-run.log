@@ -1,0 +1,34 @@
+base 5871879576c79b87 norms 74.2086181640625 624.4927978515625 586.277587890625
+checked seo windows 483 fraction of exact trees 1.0 accept length mismatched 0
+checked scene windows 1775 fraction of exact trees 1.0 accept length mismatched 0
+path 0.0005 [0.809717, 0.148588] 0.5163
+path 0.001 [0.809717, 0.222883] 0.57202
+path 0.002 [1.619433, 0.222883] 0.97688
+path 0.004 [2.024291, 0.222883] 1.17931
+path 0.008 [2.024291, 0.520059] 1.40219
+path 0.016 [1.619433, -0.594354] 0.36395
+path 0.032 [-1.619433, -5.64636] -5.04449
+path 0.064 [-14.574899, -15.081724] -18.59874
+local 0.0005 [0.0, 0.0] 0.0
+local 0.001 [0.809717, 0.222883] 0.57202
+local 0.002 [1.619433, 0.222883] 0.97688
+local 0.004 [1.214575, 0.0] 0.60729
+local 0.008 [2.024291, -0.371471] 0.73354
+local 0.016 [2.024291, -1.560178] -0.15799
+local 0.032 [-0.404858, -8.469539] -6.55458
+local 0.064 [-11.336032, -18.72214] -19.70962
+locked {'original': '5871879576c79b87', 'train': ['seo', 'scene'], 'holdout': ['jsonedit', 'guide'], 'selected': {'path': {'ratio': 0.008, 'internal_metric': 1.4021897499999998, 'sha': '0cf8307b8218de47'}, 'local': {'ratio': 0.002, 'internal_metric': 0.9768787499999999, 'sha': '328613aef5505146'}}, 'candidate': 'path'}
+checked jsonedit windows 289 fraction of exact trees 1.0 accept length mismatched 0
+checked guide windows 1063 fraction of exact trees 1.0 accept length mismatched 0
+{'task': 'seo', 'split': 'train', 'method': 'path', 'windows': 356, 'baseline': 560, 'new': 581, 'net': 21, 'wins': 26, 'loss': 7, 'recover': 29, 'lost': 8, 'pp': 0.842697, 'delta_useful': 2.292576, 'tree_mismatch': 0, 'accept_mismatch': 0}
+{'task': 'seo', 'split': 'internal', 'method': 'path', 'windows': 119, 'baseline': 128, 'new': 133, 'net': 5, 'wins': 5, 'loss': 1, 'recover': 6, 'lost': 1, 'pp': 0.60024, 'delta_useful': 2.024291, 'tree_mismatch': 0, 'accept_mismatch': 0}
+{'task': 'seo', 'split': 'train', 'method': 'local', 'windows': 356, 'baseline': 560, 'new': 567, 'net': 7, 'wins': 7, 'loss': 0, 'recover': 7, 'lost': 0, 'pp': 0.280899, 'delta_useful': 0.764192, 'tree_mismatch': 0, 'accept_mismatch': 0}
+{'task': 'seo', 'split': 'internal', 'method': 'local', 'windows': 119, 'baseline': 128, 'new': 132, 'net': 4, 'wins': 3, 'loss': 0, 'recover': 4, 'lost': 0, 'pp': 0.480192, 'delta_useful': 1.619433, 'tree_mismatch': 0, 'accept_mismatch': 0}
+{'task': 'scene', 'split': 'train', 'method': 'path', 'windows': 1329, 'baseline': 2486, 'new': 2506, 'net': 20, 'wins': 58, 'loss': 37, 'recover': 66, 'lost': 46, 'pp': 0.214984, 'delta_useful': 0.524246, 'tree_mismatch': 0, 'accept_mismatch': 0}
+{'task': 'scene', 'split': 'internal', 'method': 'path', 'windows': 442, 'baseline': 904, 'new': 911, 'net': 7, 'wins': 15, 'loss': 11, 'recover': 18, 'lost': 11, 'pp': 0.226244, 'delta_useful': 0.520059, 'tree_mismatch': 0, 'accept_mismatch': 0}
+{'task': 'scene', 'split': 'train', 'method': 'local', 'windows': 1329, 'baseline': 2486, 'new': 2500, 'net': 14, 'wins': 27, 'loss': 13, 'recover': 27, 'lost': 13, 'pp': 0.150489, 'delta_useful': 0.366972, 'tree_mismatch': 0, 'accept_mismatch': 0}
+{'task': 'scene', 'split': 'internal', 'method': 'local', 'windows': 442, 'baseline': 904, 'new': 907, 'net': 3, 'wins': 5, 'loss': 2, 'recover': 5, 'lost': 2, 'pp': 0.096962, 'delta_useful': 0.222883, 'tree_mismatch': 0, 'accept_mismatch': 0}
+{'task': 'jsonedit', 'split': 'heldout', 'method': 'path', 'windows': 287, 'baseline': 933, 'new': 930, 'net': -3, 'wins': 7, 'loss': 10, 'recover': 7, 'lost': 10, 'pp': -0.149328, 'delta_useful': -0.245902, 'tree_mismatch': 0, 'accept_mismatch': 0}
+{'task': 'jsonedit', 'split': 'heldout', 'method': 'local', 'windows': 287, 'baseline': 933, 'new': 925, 'net': -8, 'wins': 0, 'loss': 8, 'recover': 0, 'lost': 8, 'pp': -0.398208, 'delta_useful': -0.655738, 'tree_mismatch': 0, 'accept_mismatch': 0}
+{'task': 'guide', 'split': 'heldout', 'method': 'path', 'windows': 1062, 'baseline': 1632, 'new': 1630, 'net': -2, 'wins': 40, 'loss': 36, 'recover': 40, 'lost': 42, 'pp': -0.026903, 'delta_useful': -0.074239, 'tree_mismatch': 0, 'accept_mismatch': 0}
+{'task': 'guide', 'split': 'heldout', 'method': 'local', 'windows': 1062, 'baseline': 1632, 'new': 1640, 'net': 8, 'wins': 19, 'loss': 11, 'recover': 19, 'lost': 11, 'pp': 0.107614, 'delta_useful': 0.296956, 'tree_mismatch': 0, 'accept_mismatch': 0}

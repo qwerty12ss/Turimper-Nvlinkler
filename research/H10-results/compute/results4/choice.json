@@ -1,0 +1,82 @@
+{
+  "selected": "H9",
+  "scores": {
+    "H9": {
+      "median_delta_us": 0.0,
+      "minimum_delta_us": 0.0,
+      "minimum_win_rate": 0.0,
+      "route": "H9",
+      "mix": "H9"
+    },
+    "ahead": {
+      "median_delta_us": -0.06562499999999999,
+      "minimum_delta_us": -0.5255,
+      "minimum_win_rate": 0.0769,
+      "route": "H9",
+      "mix": "ahead"
+    },
+    "ahead2": {
+      "median_delta_us": -0.43999999999999995,
+      "minimum_delta_us": -0.90899,
+      "minimum_win_rate": 0.0,
+      "route": "H9",
+      "mix": "ahead2"
+    },
+    "bcast": {
+      "median_delta_us": -0.23825,
+      "minimum_delta_us": -0.70851,
+      "minimum_win_rate": 0.0,
+      "route": "H9",
+      "mix": "bcast"
+    },
+    "heavy": {
+      "median_delta_us": -0.11812500000000001,
+      "minimum_delta_us": -0.41001,
+      "minimum_win_rate": 0.0,
+      "route": "heavy",
+      "mix": "H9"
+    },
+    "heavy_ahead2": {
+      "median_delta_us": -0.38387499999999997,
+      "minimum_delta_us": -0.5965,
+      "minimum_win_rate": 0.0,
+      "route": "heavy",
+      "mix": "ahead2"
+    },
+    "heavy_single": {
+      "median_delta_us": -0.5460050000000001,
+      "minimum_delta_us": -0.79825,
+      "minimum_win_rate": 0.0,
+      "route": "heavy",
+      "mix": "single"
+    },
+    "single": {
+      "median_delta_us": -0.6365000000000001,
+      "minimum_delta_us": -0.71926,
+      "minimum_win_rate": 0.0,
+      "route": "H9",
+      "mix": "single"
+    },
+    "stripe": {
+      "median_delta_us": -0.1325,
+      "minimum_delta_us": -0.30451,
+      "minimum_win_rate": 0.0,
+      "route": "stripe",
+      "mix": "H9"
+    },
+    "stripe_ahead2": {
+      "median_delta_us": -0.480245,
+      "minimum_delta_us": -1.0655,
+      "minimum_win_rate": 0.0769,
+      "route": "stripe",
+      "mix": "ahead2"
+    },
+    "stripe_single": {
+      "median_delta_us": -0.769255,
+      "minimum_delta_us": -1.38175,
+      "minimum_win_rate": 0.0769,
+      "route": "stripe",
+      "mix": "single"
+    }
+  }
+}

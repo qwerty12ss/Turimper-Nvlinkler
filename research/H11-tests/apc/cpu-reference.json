@@ -1,0 +1,32 @@
+{
+  "cold": {
+    "images": 1,
+    "repeats": 7,
+    "median_ms": {
+      "b64": 0.6453,
+      "png_pillow": 58.2113,
+      "blake3_payload_only": 1.0866,
+      "native_text": 48.9872
+    }
+  },
+  "replace": {
+    "images": 1,
+    "repeats": 7,
+    "median_ms": {
+      "b64": 0.0299,
+      "png_pillow": 11.5971,
+      "blake3_payload_only": 0.0286,
+      "native_text": 47.0575
+    }
+  },
+  "add": {
+    "images": 2,
+    "repeats": 7,
+    "median_ms": {
+      "b64": 0.7889,
+      "png_pillow": 68.2216,
+      "blake3_payload_only": 1.1876,
+      "native_text": 50.9773
+    }
+  }
+}

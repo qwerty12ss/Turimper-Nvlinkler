@@ -1,0 +1,20 @@
+2026-12-16 20:21:00 +0300 before running 13315.338 000-memory-1797441528366505795
+00000000:05:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 55, 580.178.04
+00000000:82:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 56, 580.178.04
+2026-12-16 20:21:01 +0300 checkpoint paused 13320.998 000-memory-1797441528366505795
+00000000:05:00.0, NVIDIA GeForce RTX 2080 Ti, 1, 51, 580.178.04
+00000000:82:00.0, NVIDIA GeForce RTX 2080 Ti, 1, 52, 580.178.04
+device NVIDIA GeForce RTX 2080 Ti PCI 5 SM 68
+triangles 5734 GAS allocated 409344 temp 122624 code checks 196608 bitdiff 0 finite 0 miss 0
+capture jsonedit-0 unique 36 NVFP4 routes 16
+stop to active seconds 5.659
+2026-12-16 20:21:06 +0300 resumed running 13321.151 000-memory-1797441664306887710
+2026-12-16 20:21:18 +0300 advanced running 13331.831 000-memory-1797441664306887710
+00000000:05:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 53, 580.178.04
+00000000:82:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 55, 580.178.04
+Traceback (most recent call last):
+  File "~/ai-setup/reports/rt-inference-20261216/src/reserve.py", line 48, in <module>
+    sp.run(['build/probe',prefix],env=env,check=True,timeout=60)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['build/probe', 'data/trace']' died with <Signals.SIGSEGV: 11>.

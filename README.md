@@ -17,6 +17,7 @@
 
 ```bash
 python3 mixed75/h/h22/verify_results.py
+CUDA_VISIBLE_DEVICES="" python3 mixed75/h/h22/lab/check_store.py
 python3 release/h25/test_results.py
 ```
 

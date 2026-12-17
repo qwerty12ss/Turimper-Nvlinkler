@@ -1,0 +1,99 @@
+Window18 verified {'qkvz': 30, 'out': 40, 'qsa': 10} 1
+Window18 verified {'qkvz': 30, 'out': 40, 'qsa': 10} 1
+H10 QSA TP2 symmetric buffers 0
+H10 QSA TP2 symmetric buffers 1
+(EngineCore pid=472159) INFO 12-17 01:40:12 [kv_cache_utils.py:1190] GPU KV cache size: 552,653 tokens, Maximum concurrency for 546,816 tokens per request: 1.01x
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+Window18 A {}
+H14 capture A W13 38 PLE 0
+Window18 A {}
+H14 capture A W13 38 PLE 0
+Window18 B {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+H14 capture U W13 38 PLE 1
+Window18 B {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+H14 capture U W13 38 PLE 1
+H11 QSA9 captured S 1 10 publish barriers, 2 slots
+Window18 S {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+H14 capture V W13 38 PLE 1
+H11 QSA9 captured S 0 10 publish barriers, 2 slots
+Window18 S {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+H14 capture V W13 38 PLE 1
+H11 QSA9 captured S 1 10 publish barriers, 2 slots
+Window18 s {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+H14 capture V W13 38 PLE 1
+H11 QSA9 captured S 0 10 publish barriers, 2 slots
+Window18 s {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+H14 capture V W13 38 PLE 1
+Window18 b {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+H14 capture U W13 38 PLE 1
+Window18 b {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+H14 capture U W13 38 PLE 1
+Window18 U {}
+H14 capture U W13 38 PLE 1
+Window18 U {}
+H14 capture U W13 38 PLE 1
+H11 QSA9 captured S 1 10 publish barriers, 2 slots
+Window18 V {}
+H14 capture V W13 38 PLE 1
+H11 QSA9 captured S 0 10 publish barriers, 2 slots
+Window18 V {}
+H14 capture V W13 38 PLE 1

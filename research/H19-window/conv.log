@@ -1,0 +1,24 @@
+2026-12-16T21:22:34+03:00
+2026-12-16T21:27:57+03:00
+2026-12-16T21:28:53.641340+03:00 before running 15418.207
+2026-12-16T21:28:55.572340+03:00 paused paused 15419.708
+compiled 0 ref 20 0
+compiled 0 k1 26 0
+compiled 0 k2 33 0
+compiled 0 k4 25 0
+compiled 0 s32 20 0
+compiled 0 s64 20 0
+compiled 0 s128 20 0
+compiled 0 s256 20 0
+compiled 1 ref 20 0
+compiled 1 k1 26 0
+compiled 1 k2 33 0
+compiled 1 k4 25 0
+compiled 1 s32 20 0
+compiled 1 s64 20 0
+compiled 1 s128 20 0
+compiled 1 s256 20 0
+rejected set()
+conv30 258.048 [('k4', 233.472), ('s64', 256.32), ('ref', 258.048), ('s128', 258.432), ('s256', 259.392), ('s32', 260.096), ('k2', 270.336), ('k1', 330.048)]
+active
+2026-12-16T21:29:13.249456+03:00 resumed running 15419.826

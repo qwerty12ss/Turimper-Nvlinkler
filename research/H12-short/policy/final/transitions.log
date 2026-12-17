@@ -1,0 +1,2 @@
+CPU21 transition fixtures PASS, 108 GPU records matched, 540 corruptions rejected
+GPU elements compared 5435817984 logits 18579456 mismatches 0

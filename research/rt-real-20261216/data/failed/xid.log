@@ -1,0 +1,5 @@
+Dec 16 21:30:20 ai-server kernel: NVRM: Xid (PCI:0000:05:00): 43, pid=287931, name=probe, channel 0x0000000b
+Dec 16 21:30:58 ai-server kernel: NVRM: Xid (PCI:0000:05:00): 43, pid=288611, name=probe, channel 0x0000000b
+Dec 16 21:31:27 ai-server kernel: NVRM: Xid (PCI:0000:05:00): 43, pid=289102, name=probe, channel 0x0000000b
+Dec 16 21:32:11 ai-server kernel: NVRM: Xid (PCI:0000:05:00): 31, pid=289810, name=probe, channel 0x0000000b
+Dec 16 21:32:58 ai-server kernel: NVRM: Xid (PCI:0000:05:00): 31, pid=290532, name=probe, channel 0x0000000b

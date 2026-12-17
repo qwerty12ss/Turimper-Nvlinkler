@@ -1,0 +1,35 @@
+2026-12-16 20:15:15 +0300 before running 13006.584 000-memory-1797441263523238915
+00000000:05:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 53, 580.178.04
+00000000:82:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 56, 580.178.04
+2026-12-16 20:15:18 +0300 checkpoint paused 13013.182 000-memory-1797441263523238915
+00000000:05:00.0, NVIDIA GeForce RTX 2080 Ti, 1, 51, 580.178.04
+00000000:82:00.0, NVIDIA GeForce RTX 2080 Ti, 1, 52, 580.178.04
+device NVIDIA GeForce RTX 2080 Ti PCI 5 SM 68
+triangles 5734 GAS allocated 409344 temp 122624 code checks 196608 bitdiff 0 finite 0 miss 0
+direct 0
+capture jsonedit-0 unique 36 NVFP4 routes 16
+prepare fused
+prepare w13
+prepare local13
+prepare gate13
+prepare raw13
+prepare actC
+prepare actL
+prepare actR
+223 cudaStreamSynchronize(t.a) an illegal memory access was encountered
+CUDA failure, retry without capture in clean process
+device NVIDIA GeForce RTX 2080 Ti PCI 5 SM 68
+triangles 5734 GAS allocated 409344 temp 122624 code checks 196608 bitdiff 0 finite 0 miss 0
+direct 1
+capture jsonedit-0 unique 36 NVFP4 routes 16
+capture jsonedit-1 unique 36 NVFP4 routes 16
+capture diffedit-0 unique 34 NVFP4 routes 22
+capture diffedit-1 unique 34 NVFP4 routes 22
+capture last-0 unique 30 NVFP4 routes 20
+capture last-1 unique 30 NVFP4 routes 20
+success
+stop to active seconds 18.459
+2026-12-16 20:15:34 +0300 resumed running 13013.373 000-memory-1797441330437444515
+2026-12-16 20:15:46 +0300 advanced running 13024.97 000-memory-1797441330437444515
+00000000:05:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 54, 580.178.04
+00000000:82:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 54, 580.178.04

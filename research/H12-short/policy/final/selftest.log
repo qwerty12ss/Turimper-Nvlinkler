@@ -1,0 +1,11 @@
+schedules 594 passed
+prepare+vote 26 dispatches, 12 invalid/mismatched cases rejected
+{'rank': 0, 'mode': 0, 'n': 150, 'select_median_us': 5.53, 'prep_median_us': 1969.03}
+{'rank': 0, 'mode': 1, 'n': 150, 'select_median_us': 278.42, 'prep_median_us': 2237.65}
+{'rank': 0, 'mode': 2, 'n': 150, 'select_median_us': 278.61, 'prep_median_us': 2240.24}
+{'rank': 0, 'mode': 3, 'n': 150, 'select_median_us': 309.28, 'prep_median_us': 2273.72}
+{'rank': 1, 'mode': 0, 'n': 150, 'select_median_us': 5.59, 'prep_median_us': 2007.67}
+{'rank': 1, 'mode': 1, 'n': 150, 'select_median_us': 274.07, 'prep_median_us': 2280.55}
+{'rank': 1, 'mode': 2, 'n': 150, 'select_median_us': 273.68, 'prep_median_us': 2266.56}
+{'rank': 1, 'mode': 3, 'n': 150, 'select_median_us': 307.56, 'prep_median_us': 2309.68}
+CPU21 PASS

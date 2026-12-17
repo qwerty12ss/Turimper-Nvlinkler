@@ -1,0 +1,93 @@
+valid 0 22 1 net 6931 mismatch 0
+valid 0 30 1 net 7019 mismatch 0
+valid 0 31 1 net 7034 mismatch 0
+valid 0 36 1 net 7041 mismatch 0
+valid 0 38 1 net 7041 mismatch 0
+valid 0 40 1 net 7065 mismatch 0
+valid 0 41 1 net 7078 mismatch 0
+valid 0 42 1 net 7041 mismatch 0
+valid 0 43 1 net 7054 mismatch 0
+valid 0 44 1 net 7061 mismatch 0
+valid 0 45 1 net 7074 mismatch 0
+valid 0 46 1 net 7085 mismatch 0
+valid 0 47 1 net 7096 mismatch 0
+causal16 cuda:0 ok
+causal17 cuda:0 ok
+causal18 cuda:0 ok
+valid 0 22 0 net 6931 mismatch 0
+valid 0 30 0 net 7019 mismatch 0
+valid 0 31 0 net 7034 mismatch 0
+valid 0 36 0 net 7041 mismatch 0
+valid 0 38 0 net 7041 mismatch 0
+valid 0 40 0 net 7065 mismatch 0
+valid 0 41 0 net 7078 mismatch 0
+valid 0 42 0 net 7041 mismatch 0
+valid 0 43 0 net 7054 mismatch 0
+valid 0 44 0 net 7061 mismatch 0
+valid 0 45 0 net 7074 mismatch 0
+valid 0 46 0 net 7085 mismatch 0
+valid 0 47 0 net 7096 mismatch 0
+causal16 cuda:0 ok
+causal17 cuda:0 ok
+causal18 cuda:0 ok
+time {'gpu': 3, 'arm': -1, 'n': 128, 'us': 28.685, 'save': 0.0, 'wins': 0, 'pairs': 13}
+time {'gpu': 3, 'arm': 30, 'n': 128, 'us': 29.84, 'save': -1.157, 'wins': 0, 'pairs': 13}
+time {'gpu': 3, 'arm': 36, 'n': 128, 'us': 29.9465, 'save': -1.26225, 'wins': 0, 'pairs': 13}
+time {'gpu': 3, 'arm': 40, 'n': 128, 'us': 30.46475, 'save': -1.7815, 'wins': 0, 'pairs': 13}
+time {'gpu': 3, 'arm': 41, 'n': 128, 'us': 32.28425, 'save': -3.59975, 'wins': 0, 'pairs': 13}
+time {'gpu': 3, 'arm': 42, 'n': 128, 'us': 30.35275, 'save': -1.66975, 'wins': 0, 'pairs': 13}
+time {'gpu': 3, 'arm': 46, 'n': 128, 'us': 30.42275, 'save': -1.73625, 'wins': 0, 'pairs': 13}
+time {'gpu': 3, 'arm': -1, 'n': 896, 'us': 29.73268, 'save': 0.0, 'wins': 0, 'pairs': 7}
+time {'gpu': 3, 'arm': 30, 'n': 896, 'us': 30.74968, 'save': -1.023, 'wins': 0, 'pairs': 7}
+time {'gpu': 3, 'arm': 36, 'n': 896, 'us': 30.80686, 'save': -1.06882, 'wins': 0, 'pairs': 7}
+time {'gpu': 3, 'arm': 40, 'n': 896, 'us': 31.33504, 'save': -1.60236, 'wins': 0, 'pairs': 7}
+time {'gpu': 3, 'arm': 41, 'n': 896, 'us': 33.26557, 'save': -3.54046, 'wins': 0, 'pairs': 7}
+time {'gpu': 3, 'arm': 42, 'n': 896, 'us': 31.22286, 'save': -1.51614, 'wins': 0, 'pairs': 7}
+time {'gpu': 3, 'arm': 46, 'n': 896, 'us': 31.27271, 'save': -1.54004, 'wins': 0, 'pairs': 7}
+valid 1 22 1 net 6931 mismatch 0
+valid 1 30 1 net 7019 mismatch 0
+valid 1 31 1 net 7034 mismatch 0
+valid 1 36 1 net 7041 mismatch 0
+valid 1 38 1 net 7041 mismatch 0
+valid 1 40 1 net 7065 mismatch 0
+valid 1 41 1 net 7078 mismatch 0
+valid 1 42 1 net 7041 mismatch 0
+valid 1 43 1 net 7054 mismatch 0
+valid 1 44 1 net 7061 mismatch 0
+valid 1 45 1 net 7074 mismatch 0
+valid 1 46 1 net 7085 mismatch 0
+valid 1 47 1 net 7096 mismatch 0
+causal16 cuda:1 ok
+causal17 cuda:1 ok
+causal18 cuda:1 ok
+valid 1 22 0 net 6931 mismatch 0
+valid 1 30 0 net 7019 mismatch 0
+valid 1 31 0 net 7034 mismatch 0
+valid 1 36 0 net 7041 mismatch 0
+valid 1 38 0 net 7041 mismatch 0
+valid 1 40 0 net 7065 mismatch 0
+valid 1 41 0 net 7078 mismatch 0
+valid 1 42 0 net 7041 mismatch 0
+valid 1 43 0 net 7054 mismatch 0
+valid 1 44 0 net 7061 mismatch 0
+valid 1 45 0 net 7074 mismatch 0
+valid 1 46 0 net 7085 mismatch 0
+valid 1 47 0 net 7096 mismatch 0
+causal16 cuda:1 ok
+causal17 cuda:1 ok
+causal18 cuda:1 ok
+time {'gpu': 4, 'arm': -1, 'n': 128, 'us': 28.6845, 'save': 0.0, 'wins': 0, 'pairs': 13}
+time {'gpu': 4, 'arm': 30, 'n': 128, 'us': 29.84, 'save': -1.15875, 'wins': 0, 'pairs': 13}
+time {'gpu': 4, 'arm': 36, 'n': 128, 'us': 29.952, 'save': -1.26925, 'wins': 0, 'pairs': 13}
+time {'gpu': 4, 'arm': 40, 'n': 128, 'us': 30.465, 'save': -1.7855, 'wins': 0, 'pairs': 13}
+time {'gpu': 4, 'arm': 41, 'n': 128, 'us': 32.28725, 'save': -3.602, 'wins': 0, 'pairs': 13}
+time {'gpu': 4, 'arm': 42, 'n': 128, 'us': 30.356, 'save': -1.67225, 'wins': 0, 'pairs': 13}
+time {'gpu': 4, 'arm': 46, 'n': 128, 'us': 30.4175, 'save': -1.7345, 'wins': 0, 'pairs': 13}
+time {'gpu': 4, 'arm': -1, 'n': 896, 'us': 29.72114, 'save': 0.0, 'wins': 0, 'pairs': 7}
+time {'gpu': 4, 'arm': 30, 'n': 896, 'us': 30.73829, 'save': -1.01714, 'wins': 0, 'pairs': 7}
+time {'gpu': 4, 'arm': 36, 'n': 896, 'us': 30.80636, 'save': -1.12821, 'wins': 0, 'pairs': 7}
+time {'gpu': 4, 'arm': 40, 'n': 896, 'us': 31.30629, 'save': -1.5945, 'wins': 0, 'pairs': 7}
+time {'gpu': 4, 'arm': 41, 'n': 896, 'us': 33.25489, 'save': -3.56189, 'wins': 0, 'pairs': 7}
+time {'gpu': 4, 'arm': 42, 'n': 896, 'us': 31.24364, 'save': -1.51114, 'wins': 0, 'pairs': 7}
+time {'gpu': 4, 'arm': 46, 'n': 896, 'us': 31.29075, 'save': -1.59668, 'wins': 0, 'pairs': 7}
+POLICY18 PASS
