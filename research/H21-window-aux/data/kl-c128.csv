@@ -1,0 +1,4 @@
+ref,variant,n,m,common,positions,same_bits,bad_argmax,changed_ids,changed_logits,max_abs,mean,p95,max
+auditc128-000-fox-18,auditc128-001-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+auditc128-000-fox-18,auditc128-002-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+auditc128-000-fox-18,auditc128-003-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0

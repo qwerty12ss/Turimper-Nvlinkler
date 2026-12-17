@@ -1,0 +1,6 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN40_GLOBAL__N__747f640d_12_short2048_cu_run8scan2048ILi2ELi8ELi4EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN40_GLOBAL__N__747f640d_12_short2048_cu_run8scan2048ILi2ELi8ELi4EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 71 registers, used 1 barriers, 8832 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 102.656 ms

@@ -1,0 +1,24 @@
+2026-12-17T06:03:25.704966+03:00 running 40708.711
+2026-12-17T06:03:27.046150+03:00 paused 40709.528
+  File "~/ai-setup/reports/H24-moe/tests/pair24.py", line 8, in <module>
+    f=Path(os.environ['F']);cfg=json.loads((f/'tests/humming.json').read_text())
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/ai-setup/reports/H24-moe/tests/humming.json'
+  File "~/ai-setup/reports/H24-moe/tests/pair24.py", line 8, in <module>
+    f=Path(os.environ['F']);cfg=json.loads((f/'tests/humming.json').read_text())
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '~/ai-setup/reports/H24-moe/tests/humming.json'
+active
+2026-12-17T06:03:49.214371+03:00 running 40709.63

@@ -1,0 +1,32 @@
+NVIDIA GeForce RTX 2080 Ti 0
+w2 64 padded 32768
+w2 32 padded 28000
+try w2 base
+bits base 0
+try w2 n128
+bits n128 0
+try w2 n128d
+bits n128d 0
+try w2 w32
+bits w32 0
+try w2 m32
+bits m32 0
+try w2 m32d
+bits m32d 0
+w2 us {'base': 840.52, 'n128': 1089.08, 'n128d': 850.06, 'w32': 996.86, 'm32': 838.5, 'm32d': 824.54}
+w13 64 padded 32704
+w13 32 padded 28064
+try w13 base
+bits base 0
+try w13 n128
+bits n128 0
+try w13 n128d
+bits n128d 0
+try w13 w32
+bits w32 0
+try w13 m32
+bits m32 0
+try w13 m32d
+bits m32d 0
+w13 us {'base': 1551.39, 'n128': 2098.77, 'n128d': 1566.82, 'w32': 1741.82, 'm32': 1489.58, 'm32d': 1472.7}
+COMPLETE

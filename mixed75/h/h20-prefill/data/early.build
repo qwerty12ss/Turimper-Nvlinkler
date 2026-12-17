@@ -1,0 +1,31 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi8ELi2EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi8ELi2EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8840 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 139.754 ms
+ptxas info    : Compiling entry function '_ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi4ELi2EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi4ELi2EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8840 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 81.516 ms
+ptxas info    : Compiling entry function '_ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi2ELi2EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi2ELi2EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8840 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 57.780 ms
+ptxas info    : Compiling entry function '_ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi8ELi1EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi8ELi1EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8840 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 130.980 ms
+ptxas info    : Compiling entry function '_ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi4ELi1EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi4ELi1EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8840 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 83.673 ms
+ptxas info    : Compiling entry function '_ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi2ELi1EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f' for 'sm_75'
+ptxas info    : Function properties for _ZN35_GLOBAL__N__3dc664ce_8_early_cu_run8scan4608ILi2ELi8ELi2ELi1EEEvPK5uint4S3_PK6__halfPKfS8_PfPS4_f
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8840 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 55.773 ms

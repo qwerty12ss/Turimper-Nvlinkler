@@ -1,0 +1,6 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z6mirrorPK5uint4S1_PS_S2_i' for 'sm_75'
+ptxas info    : Function properties for _Z6mirrorPK5uint4S1_PS_S2_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 3.547 ms

@@ -1,0 +1,31 @@
+src/mix.cu(5): warning #177-D: variable "<unnamed>::K" was declared but never referenced
+  constexpr int N=4608,K=2048,S=8;
+                       ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+src/mix.cu(5): warning #177-D: variable "<unnamed>::S" was declared but never referenced
+  constexpr int N=4608,K=2048,S=8;
+                              ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN35_GLOBAL__N__191c185f_6_mix_cu_merge8assembleILi256ELi1EEEvPK6__halfS3_PKiS5_PKfPS1_' for 'sm_75'
+ptxas info    : Function properties for _ZN35_GLOBAL__N__191c185f_6_mix_cu_merge8assembleILi256ELi1EEEvPK6__halfS3_PKiS5_PKfPS1_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 400 bytes cmem[0]
+ptxas info    : Compile time = 43.174 ms
+ptxas info    : Compiling entry function '_ZN35_GLOBAL__N__191c185f_6_mix_cu_merge8assembleILi128ELi0EEEvPK6__halfS3_PKiS5_PKfPS1_' for 'sm_75'
+ptxas info    : Function properties for _ZN35_GLOBAL__N__191c185f_6_mix_cu_merge8assembleILi128ELi0EEEvPK6__halfS3_PKiS5_PKfPS1_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 400 bytes cmem[0]
+ptxas info    : Compile time = 35.471 ms
+ptxas info    : Compiling entry function '_ZN35_GLOBAL__N__191c185f_6_mix_cu_merge8assembleILi256ELi0EEEvPK6__halfS3_PKiS5_PKfPS1_' for 'sm_75'
+ptxas info    : Function properties for _ZN35_GLOBAL__N__191c185f_6_mix_cu_merge8assembleILi256ELi0EEEvPK6__halfS3_PKiS5_PKfPS1_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 400 bytes cmem[0]
+ptxas info    : Compile time = 30.642 ms
+ptxas info    : Compiling entry function '_ZN35_GLOBAL__N__191c185f_6_mix_cu_merge6bitmapEPiPKiS2_' for 'sm_75'
+ptxas info    : Function properties for _ZN35_GLOBAL__N__191c185f_6_mix_cu_merge6bitmapEPiPKiS2_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 1 barriers, 5120 bytes smem, 376 bytes cmem[0]
+ptxas info    : Compile time = 32.124 ms

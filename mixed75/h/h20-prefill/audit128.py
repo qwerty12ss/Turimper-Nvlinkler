@@ -1,0 +1,6 @@
+obs('d3shadow128',128,4,'clean',1,shadow=1)
+obs('d3mode128',128,4,'clean',1)
+obs('combo128',128,7,'clean',2)
+rc0=obs('checkk128m0',128,0,'audit',2,watch=1)
+rc7=obs('checkk128m7',128,7,'audit',2,watch=2)
+for a,b in zip(rc0,rc7):compare(a,b)

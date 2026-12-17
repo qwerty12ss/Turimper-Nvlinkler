@@ -1,0 +1,2 @@
+PASS storage, replicated HC, shared output, two ranks, FP16 +0/-0
+PASS full vocabulary 248320, last logit on rank 1, equal argmax, changed sign and finite KLD

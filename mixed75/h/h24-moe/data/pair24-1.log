@@ -1,0 +1,21 @@
+W1217 06:04:04.055000 656788 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 06:04:04.057000 656788 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 06:04:04.059000 656788 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+NVIDIA GeForce RTX 2080 Ti 1
+w13 uniform useful 25336 padded 32768 new 23552 4608
+medians us w13 uniform {'base': 1558.35, 'n128': 1416.67, 'adaptive': 1424.65, 'raster': 1559.36, 'n256': 1464.44}
+w13 skew useful 28265 padded 32256 new 30208 1024
+medians us w13 skew {'base': 1475.74, 'n128': 1491.97, 'adaptive': 1498.53, 'raster': 1471.24, 'n256': 1510.94}
+w13 thin useful 2800 padded 11264 new 0 5632
+medians us w13 thin {'base': 567.14, 'n128': 436.4, 'adaptive': 435.7, 'raster': 568.19, 'n256': 447.15}
+w13 one useful 36864 padded 36864 new 36864 0
+w13 empty useful 0 padded 0 new 0 0
+w2 uniform useful 25298 padded 32704 new 22976 4864
+medians us w2 uniform {'base': 813.73, 'n128': 820.22, 'adaptive': 821.96, 'raster': 823.34, 'n256': 822.16}
+w2 skew useful 28355 padded 32640 new 29824 1408
+medians us w2 skew {'base': 834.36, 'n128': 851.5, 'adaptive': 857.4, 'raster': 849.4, 'n256': 856.62}
+w2 thin useful 2775 padded 11264 new 0 5632
+medians us w2 thin {'base': 264.44, 'n128': 238.05, 'adaptive': 236.92, 'raster': 265.95, 'n256': 236.21}
+w2 one useful 36864 padded 36864 new 36864 0
+w2 empty useful 0 padded 0 new 0 0
+COMPLETE

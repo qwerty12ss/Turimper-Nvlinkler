@@ -1,0 +1,6 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN32_GLOBAL__N__38d30404_5_g4_cu_run39qsa_sparse_paged_gqa_splitk_wmma_kernelILi3ELb0EEEvPK6__halfPKvS5_PKiS7_S7_PvS8_S8_S3_S3_ffxxxxxxxxxxxxxxiiiiiiiiii' for 'sm_75'
+ptxas info    : Function properties for _ZN32_GLOBAL__N__38d30404_5_g4_cu_run39qsa_sparse_paged_gqa_splitk_wmma_kernelILi3ELb0EEEvPK6__halfPKvS5_PKiS7_S7_PvS8_S8_S3_S3_ffxxxxxxxxxxxxxxiiiiiiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 140 registers, used 1 barriers, 25856 bytes smem, 600 bytes cmem[0]
+ptxas info    : Compile time = 129.932 ms

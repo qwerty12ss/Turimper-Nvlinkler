@@ -1,0 +1,4 @@
+h 0 {'ref': 111.74, 'masked0': 92.67, 'masked0s': 81.17, 'masked3': 92.34, 'masked3s': 80.55}
+m 0 {'ref': 111.76}
+h 1 {'ref': 111.71, 'masked0': 79.6, 'masked0s': 62.11, 'masked3': 79.03, 'masked3s': 59.21}
+m 1 {'ref': 112.76}

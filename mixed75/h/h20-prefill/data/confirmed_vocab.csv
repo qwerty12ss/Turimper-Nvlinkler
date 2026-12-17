@@ -1,0 +1,4 @@
+ref,variant,n,m,common,positions,same_bits,bad_argmax,changed_ids,changed_logits,max_abs,mean,p95,max
+finalk128m0-001-fox-18,fixedtailk128m18171-000-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+finalk256m0-001-fox-18,fixedtailk256m18171-000-fox-18,68,68,68,68,68,0,0,0,0.0,0.0,0.0,0.0
+finalk512m0-001-fox-18,fixedtailk512m18171-000-fox-18,50,50,50,50,50,0,0,0,0.0,0.0,0.0,0.0

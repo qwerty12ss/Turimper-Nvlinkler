@@ -1,0 +1,5 @@
+W1217 06:11:23.719000 661763 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 06:11:23.721000 661763 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 06:11:23.722000 661763 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+NVIDIA GeForce RTX 2080 Ti 1
+all live words exact 12602 {'serial': 2960.70396900177, 'parallel': 2963.855981826782, 'copy': 2982.3039770126343}

@@ -1,0 +1,11 @@
+W1217 01:22:07.213000 459243 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 01:22:07.215000 459243 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 01:22:07.216000 459243 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+0 gate, retained inputs and GEMM exact
+1 gate, retained inputs and GEMM exact
+2 gate, retained inputs and GEMM exact
+3 gate, retained inputs and GEMM exact
+4 gate, retained inputs and GEMM exact
+5 gate, retained inputs and GEMM exact
+6 gate, retained inputs and GEMM exact
+7 gate, retained inputs and GEMM exact

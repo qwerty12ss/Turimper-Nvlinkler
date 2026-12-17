@@ -1,0 +1,6 @@
+torch.float16 8192 True base regs 49 joined regs/shmem/spills (49, 32, 0) changed 0 0 gain us 39.24
+torch.float16 2048 True base regs 50 joined regs/shmem/spills (50, 32, 0) changed 0 0 gain us 43.344
+torch.float16 8192 False base regs 50 joined regs/shmem/spills (50, 32, 0) changed 0 0 gain us 42.328
+torch.float32 8192 True base regs 53 joined regs/shmem/spills (54, 32, 0) changed 0 0 gain us 39.837
+torch.float32 2048 True base regs 53 joined regs/shmem/spills (54, 32, 0) changed 0 0 gain us 41.123
+torch.float32 8192 False base regs 54 joined regs/shmem/spills (54, 32, 0) changed 0 0 gain us 42.288

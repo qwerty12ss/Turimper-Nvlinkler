@@ -1,0 +1,26 @@
+9216 35 edge exact
+9216 2051 edge exact
+131072 uniform h2 8.8125 ms 0.0 % saved
+131072 uniform a1 8.9822 ms -1.63 % saved
+131072 uniform a2 8.83 ms 0.29 % saved
+131072 uniform a3 8.9803 ms -1.63 % saved
+131072 reuse h2 7.925 ms 0.0 % saved
+131072 reuse a1 7.934 ms -0.29 % saved
+131072 reuse a2 7.8945 ms 0.25 % saved
+131072 reuse a3 7.9254 ms -0.12 % saved
+262144 uniform h2 9.0743 ms 0.0 % saved
+262144 uniform a1 9.353 ms -3.01 % saved
+262144 uniform a2 9.0647 ms 0.15 % saved
+262144 uniform a3 9.3552 ms -3.15 % saved
+262144 reuse h2 8.0077 ms 0.0 % saved
+262144 reuse a1 7.948 ms -0.32 % saved
+262144 reuse a2 7.9034 ms 0.24 % saved
+262144 reuse a3 7.9375 ms -0.21 % saved
+524288 uniform h2 9.2412 ms 0.0 % saved
+524288 uniform a1 9.5875 ms -3.76 % saved
+524288 uniform a2 9.2304 ms 0.12 % saved
+524288 uniform a3 9.6073 ms -4.01 % saved
+524288 reuse h2 8.0282 ms 0.0 % saved
+524288 reuse a1 8.0438 ms -0.17 % saved
+524288 reuse a2 8.0072 ms 0.26 % saved
+524288 reuse a3 8.0179 ms -0.09 % saved

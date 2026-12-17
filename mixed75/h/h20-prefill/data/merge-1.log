@@ -1,0 +1,30 @@
+NVIDIA GeForce RTX 2080 Ti 1
+merge 0 0 changed 0 max 0.0
+merge 0 1 changed 0 max 0.0
+merge 0 2 changed 303 max 0.001953125
+mix 0 us {'ref': 487.14, 'a0': 342.6, 'a1': 342.87}
+stable 0 15168 0 0
+sort 0 us {'ref': 529.97, 'b0': 12.0}
+merge 1 0 changed 0 max 0.0
+merge 1 1 changed 0 max 0.0
+merge 1 2 changed 161 max 0.001953125
+mix 1 us {'ref': 487.28, 'a0': 344.13, 'a1': 344.45}
+stable 1 23680 0 0
+sort 1 us {'ref': 482.76, 'b0': 24.39}
+merge 2 0 changed 0 max 0.0
+merge 2 1 changed 0 max 0.0
+merge 2 2 changed 0 max 0.0
+stable 2 36864 0 0
+merge 3 0 changed 0 max 0.0
+merge 3 1 changed 0 max 0.0
+merge 3 2 changed 2494 max 0.0009765625
+stable 3 0 0 0
+merge 4 0 changed 0 max 0.0
+merge 4 1 changed 0 max 0.0
+merge 4 2 changed 382 max 0.001953125
+stable 4 10432 0 0
+merge 5 0 changed 0 max 0.0
+merge 5 1 changed 0 max 0.0
+merge 5 2 changed 0 max 0.0
+stable 5 36864 0 0
+COMPLETE

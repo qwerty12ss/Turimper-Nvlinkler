@@ -1,0 +1,5 @@
+obs('prime128',128,0,'clean',1)
+obs('links14h20128',128,0,'timers',1)
+obs('shadow128',128,3,'clean',1,shadow=1)
+for m in (3,1,2,0):obs(f'solo128m{m}',128,m,'clean',2)
+obs('links14h203128',128,3,'timers',1)

@@ -1,0 +1,5 @@
+    748  FFMA
+     34  LDS.U.128
+     16  LDS.U.64
+    136  SHFL.BFLY
+    136  SHFL.DOWN

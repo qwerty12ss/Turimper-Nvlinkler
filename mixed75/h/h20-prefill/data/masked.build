@@ -1,0 +1,31 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z6silu20ILi128ELi2EEvPK5uint4PS0_PKiS5_i' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi128ELi2EEvPK5uint4PS0_PKiS5_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 29.624 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi128ELi1EEvPK5uint4PS0_PKiS5_i' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi128ELi1EEvPK5uint4PS0_PKiS5_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 17.687 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi128ELi0EEvPK5uint4PS0_PKiS5_i' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi128ELi0EEvPK5uint4PS0_PKiS5_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 16.205 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi32ELi2EEvPK5uint4PS0_PKiS5_i' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi32ELi2EEvPK5uint4PS0_PKiS5_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 10.861 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi32ELi1EEvPK5uint4PS0_PKiS5_i' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi32ELi1EEvPK5uint4PS0_PKiS5_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 16.084 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi32ELi0EEvPK5uint4PS0_PKiS5_i' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi32ELi0EEvPK5uint4PS0_PKiS5_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 388 bytes cmem[0]
+ptxas info    : Compile time = 15.320 ms

@@ -1,0 +1,21 @@
+W1217 06:13:54.797000 663241 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1217 06:13:54.799000 663241 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1217 06:13:54.800000 663241 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+NVIDIA GeForce RTX 2080 Ti 0
+w13 uniform useful 25374 padded 32704 new 23616 4544
+medians us w13 uniform {'base': 1592.76, 'n128': 1445.44, 'smallFirst': 1441.05, 'bigFirst': 1433.95}
+w13 skew useful 28141 padded 32576 new 29888 1344
+medians us w13 skew {'base': 1512.44, 'n128': 1542.15, 'smallFirst': 1526.21, 'bigFirst': 1508.09}
+w13 realmix useful 29650 padded 35712 new 28352 3680
+medians us w13 realmix {'base': 1698.87, 'n128': 1707.86, 'smallFirst': 1618.91, 'bigFirst': 1591.4}
+w13 one useful 36864 padded 36864 new 36864 0
+w13 empty useful 0 padded 0 new 0 0
+w2 uniform useful 25423 padded 32960 new 23680 4640
+medians us w2 uniform {'base': 835.41, 'n128': 838.62, 'smallFirst': 808.96, 'bigFirst': 803.21}
+w2 skew useful 28288 padded 32448 new 30080 1184
+medians us w2 skew {'base': 850.83, 'n128': 861.22, 'smallFirst': 839.27, 'bigFirst': 837.36}
+w2 realmix useful 29578 padded 35904 new 28288 3808
+medians us w2 realmix {'base': 929.5, 'n128': 928.76, 'smallFirst': 893.14, 'bigFirst': 889.37}
+w2 one useful 36864 padded 36864 new 36864 0
+w2 empty useful 0 padded 0 new 0 0
+COMPLETE

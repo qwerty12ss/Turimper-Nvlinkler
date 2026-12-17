@@ -1,0 +1,7 @@
+k,gpu,edge_cases,windows,layers,misses,variants,prob_diff,id_diff,metadata_diff,weight_diff
+128,1,13,192,7296,101,H18/M/S/MS,0,0,0,0
+128,2,13,192,7296,101,H18/M/S/MS,0,0,0,0
+256,1,13,192,7296,140,H18/M/S/MS,0,0,0,0
+256,2,13,192,7296,140,H18/M/S/MS,0,0,0,0
+512,1,13,192,7296,30,H18/M/S/MS,0,0,0,0
+512,2,13,192,7296,30,H18/M/S/MS,0,0,0,0

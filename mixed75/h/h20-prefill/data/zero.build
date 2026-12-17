@@ -1,0 +1,41 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z6silu20ILi128ELi3EEvPK5uint4PS0_PKiS5_PK6__halfi' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi128ELi3EEvPK5uint4PS0_PKiS5_PK6__halfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 5.653 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi32ELi3EEvPK5uint4PS0_PKiS5_PK6__halfi' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi32ELi3EEvPK5uint4PS0_PKiS5_PK6__halfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 4.352 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi128ELi2EEvPK5uint4PS0_PKiS5_PK6__halfi' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi128ELi2EEvPK5uint4PS0_PKiS5_PK6__halfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 41 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 15.862 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi128ELi1EEvPK5uint4PS0_PKiS5_PK6__halfi' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi128ELi1EEvPK5uint4PS0_PKiS5_PK6__halfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 27 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 20.439 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi128ELi0EEvPK5uint4PS0_PKiS5_PK6__halfi' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi128ELi0EEvPK5uint4PS0_PKiS5_PK6__halfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 20.966 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi32ELi2EEvPK5uint4PS0_PKiS5_PK6__halfi' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi32ELi2EEvPK5uint4PS0_PKiS5_PK6__halfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 41 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 14.630 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi32ELi1EEvPK5uint4PS0_PKiS5_PK6__halfi' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi32ELi1EEvPK5uint4PS0_PKiS5_PK6__halfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 27 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 20.504 ms
+ptxas info    : Compiling entry function '_Z6silu20ILi32ELi0EEvPK5uint4PS0_PKiS5_PK6__halfi' for 'sm_75'
+ptxas info    : Function properties for _Z6silu20ILi32ELi0EEvPK5uint4PS0_PKiS5_PK6__halfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 21.096 ms

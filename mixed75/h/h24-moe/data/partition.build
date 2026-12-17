@@ -1,0 +1,11 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z11move_blocksPK4int4PKiS3_PS_S4_' for 'sm_75'
+ptxas info    : Function properties for _Z11move_blocksPK4int4PKiS3_PS_S4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers, 392 bytes cmem[0]
+ptxas info    : Compile time = 3.686 ms
+ptxas info    : Compiling entry function '_Z8classifyPKiS0_S0_PiS1_S1_S1_i' for 'sm_75'
+ptxas info    : Function properties for _Z8classifyPKiS0_S0_PiS1_S1_S1_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, used 1 barriers, 108 bytes smem, 412 bytes cmem[0]
+ptxas info    : Compile time = 28.379 ms
