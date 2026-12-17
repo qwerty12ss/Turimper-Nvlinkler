@@ -1,0 +1,10 @@
+Kernel Name,dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct,sm__cycles_active.avg.pct_of_peak_sustained_elapsed,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_active,launch__registers_per_thread,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct
+"void score11<1, 4, 1, 1, 1, 1>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int)",16833440,2969280,25.13,94.99,12.68,59,23.43,78.58
+"forms(const __half *, const float4 *, const int *, float4 *, float *)",36032,3456,88.06,64.82,0,28,5.43,51.02
+"normalize(const float4 *, const float *, float4 *, float)",7264,0,82.19,0.78,0,23,12.40,29.03
+"independent(const float4 *, const float4 *, unsigned int *, int)",21408,2208,89.75,57.89,0,27,43.54,58.07
+"void masked<1, 4, 1, 1, 1, 1, 2>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",10483904,2557888,28.44,90.98,9.28,59,23.38,61.05
+"forms(const __half *, const float4 *, const int *, float4 *, float *)",35840,2336,87.85,63.80,0,28,5.41,46.98
+"normalize(const float4 *, const float *, float4 *, float)",7328,32,70.41,0.76,0,23,12.37,30.36
+"void masked<1, 4, 1, 1, 1, 1, 1>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",10498688,2634848,31.19,91.33,9.32,59,23.41,59.55
+"void masked<1, 4, 1, 1, 1, 1, 2>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",10487360,2625344,27.87,91.27,9.31,59,23.53,61.00

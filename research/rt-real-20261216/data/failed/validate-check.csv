@@ -1,0 +1,2 @@
+k,layer,D,B,kind,oracle_keep,kept,mask_diff,score_diff,miss,delta_max,gas_bytes,build_us
+128,3,16,512,tc_score,253,512,0,0,0,0.00279236,0,0

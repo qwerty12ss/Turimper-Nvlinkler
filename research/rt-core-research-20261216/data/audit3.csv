@@ -1,0 +1,11 @@
+scene,mode,n,wrong_id,ties,strict_error,repeat_diff,miss,expected_miss,max_sq_loss
+panels2,ray_panel,131072,0,0,0,0,47891,47891,0
+panels2,panel_loop,131072,0,0,0,0,47891,47891,0
+panels2,panel_warp,131072,0,0,0,0,47891,47891,0
+panels2,panel4,131072,0,0,0,0,47891,47891,0
+panels2,panel8,131072,0,0,0,0,47891,47891,0
+panels8,ray_panel,131072,0,0,0,0,24,24,0
+panels8,panel_loop,131072,0,0,0,0,24,24,0
+panels8,panel_warp,131072,0,0,0,0,24,24,0
+panels8,panel4,131072,0,0,0,0,24,24,0
+panels8,panel8,131072,0,0,0,0,24,24,0

@@ -1,0 +1,3 @@
+scene,triangles,vertex_B,blas_B,tlas_B,blas_scratch_B,tlas_scratch_B,blas_us,tlas_us,index_B
+panels2,131072,4718592,9249664,2048,2774272,1920,844.3200,37.1520,262144
+panels8,131072,4718592,9249664,2048,2774272,1920,799.3920,37.4080,262144

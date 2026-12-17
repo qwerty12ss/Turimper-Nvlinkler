@@ -1,0 +1,17 @@
+k,gpu,graphs,split_coverage,local_coverage,matched
+64,3,SB,0,14.722,False
+64,3,sb,0,0,False
+64,4,SB,0,0,False
+64,4,sb,0,100.0,False
+128,3,SB,100.0,100.0,True
+128,3,sb,0,100.0,False
+128,4,SB,100.0,0,False
+128,4,sb,0,100.0,False
+256,3,SB,100.0,0,False
+256,3,sb,100.0,100.0,True
+256,4,SB,0,0,False
+256,4,sb,0,0,False
+512,3,SB,0,5.121,False
+512,3,sb,100.0,0,False
+512,4,SB,100.0,100.0,True
+512,4,sb,56.856,0,False

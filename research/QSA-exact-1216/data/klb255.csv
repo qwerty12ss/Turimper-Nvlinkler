@@ -1,0 +1,5 @@
+ref,variant,n,m,common,positions,same_bits,bad_argmax,changed_ids,changed_logits,max_abs,mean,p95,max
+auditb255-000-fox-18,auditb255-001-fox-18,109,109,109,109,109,0,0,0,0.0,0.0,0.0,0.0
+auditb255-000-fox-18,auditb255-002-fox-18,109,109,109,109,109,0,0,0,0.0,0.0,0.0,0.0
+auditb255-000-fox-18,auditb255-003-fox-18,109,109,109,109,109,0,0,0,0.0,0.0,0.0,0.0
+auditb255-000-fox-18,auditb255-004-fox-18,109,109,109,109,109,0,0,0,0.0,0.0,0.0,0.0

@@ -1,0 +1,40 @@
+Kernel Name,dram__bytes_read.sum,dram__bytes_write.sum,lts__t_sector_hit_rate.pct,sm__cycles_active.avg.pct_of_peak_sustained_elapsed,sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_active,launch__registers_per_thread,sm__warps_active.avg.pct_of_peak_sustained_active,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct
+optixAccelBuild,254688,47552,99.01,4.58,0,88,11.83,26.48
+optixAccelBuild,197600,8352,93.30,4.96,0,88,13.92,25.06
+"void score11<1, 4, 1, 1, 1, 1>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int)",16839968,2968416,24.31,95.71,10.13,59,23.43,62.46
+"shortform(const __half *, const float4 *, const int *, float4 *, float *, float)",37888,512,78.15,8.80,0.00,28,46.20,31.46
+"void masked<1, 4, 1, 1, 1, 1, 1>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",10494720,2628448,30.14,91.05,9.15,59,23.31,57.45
+"shortform(const __half *, const float4 *, const int *, float4 *, float *, float)",37184,1184,80.65,8.81,0,28,46.23,29.20
+NVIDIA internal (optixLaunch),2048,0,90.61,33.57,0,16,3.12,0
+optixLaunch,85312,2208,83.19,54.27,0,101,6.04,14.68
+"void masked<1, 4, 1, 1, 1, 1, 3>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",10495872,2664384,30.05,90.84,9.05,59,23.41,57.35
+"shortform(const __half *, const float4 *, const int *, float4 *, float *, float)",37056,800,83.98,8.80,0,28,46.22,29.47
+NVIDIA internal (optixLaunch),2048,0,98.25,33.17,0,16,3.12,0
+optixLaunch,731136,2880,83.45,40.48,0,101,6.06,12.67
+"void masked<1, 4, 1, 1, 1, 1, 4>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",10509760,2640096,33.51,90.38,9.07,59,23.62,56.00
+optixAccelBuild,240992,6656,92.50,4.51,0,88,11.96,26.42
+optixAccelBuild,197600,2400,92.37,4.92,0,88,14.06,24.99
+"void score11<1, 4, 1, 1, 1, 1>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int)",16844064,2920704,24.59,95.62,10.15,59,23.50,61.92
+"shortform(const __half *, const float4 *, const int *, float4 *, float *, float)",34944,3008,81.70,8.87,0.00,28,46.24,28.43
+"void masked<1, 4, 1, 1, 1, 1, 1>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",3387008,1230784,51.00,78.91,7.11,59,22.69,47.35
+"shortform(const __half *, const float4 *, const int *, float4 *, float *, float)",34880,896,83.54,8.97,0,28,46.31,27.38
+NVIDIA internal (optixLaunch),2048,0,98.01,33.48,0,16,3.12,0
+optixLaunch,86848,3552,82.17,40.42,0,101,6.14,12.79
+"void masked<1, 4, 1, 1, 1, 1, 3>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",3381888,1248992,51.71,76.12,6.96,59,22.85,46.40
+"shortform(const __half *, const float4 *, const int *, float4 *, float *, float)",35008,896,85.98,8.96,0.00,28,46.23,28.43
+NVIDIA internal (optixLaunch),2112,0,94.74,33.61,0,16,3.12,0
+optixLaunch,83648,864,83.33,40.61,0,101,6.14,12.18
+"void masked<1, 4, 1, 1, 1, 1, 4>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",3400448,1259904,54.93,82.14,6.24,59,23.20,49.66
+optixAccelBuild,197600,8384,97.57,4.33,0,88,13.35,26.00
+optixAccelBuild,197600,13728,92.17,4.32,0,88,13.38,25.97
+"void score11<1, 4, 1, 1, 1, 1>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int)",16833376,2952320,25.32,95.39,10.17,59,23.59,62.19
+"shortform(const __half *, const float4 *, const int *, float4 *, float *, float)",22528,1952,87.93,8.81,0,28,46.36,28.27
+"void masked<1, 4, 1, 1, 1, 1, 1>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",16853184,2969600,29.88,94.77,9.82,59,23.61,62.44
+"shortform(const __half *, const float4 *, const int *, float4 *, float *, float)",22528,2752,81.38,8.83,0,28,46.35,26.92
+NVIDIA internal (optixLaunch),2048,128,98.48,33.18,0,16,3.12,0
+optixLaunch,11776,0,89.14,26.36,0,101,6.21,38.70
+"void masked<1, 4, 1, 1, 1, 1, 3>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",16850432,2934080,28.01,95.40,9.88,59,23.72,62.29
+"shortform(const __half *, const float4 *, const int *, float4 *, float *, float)",25792,2976,74.78,8.86,0,28,46.36,26.82
+NVIDIA internal (optixLaunch),2048,0,89.34,33.62,0,16,3.12,0
+optixLaunch,12032,160,92.97,25.99,0,101,6.21,40.26
+"void masked<1, 4, 1, 1, 1, 1, 4>(const __half *, const __half *, const int *, const int *, float *, const __half *, const int *, const int *, int, int, int, int, int, int, int, const float4 *, const float4 *, const unsigned int *)",16857664,2921280,28.04,94.90,9.80,59,23.68,61.39

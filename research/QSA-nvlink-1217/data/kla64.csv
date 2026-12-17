@@ -1,0 +1,9 @@
+ref,variant,n,m,common,positions,same_bits,bad_argmax,changed_ids,changed_logits,max_abs,mean,p95,max
+audita64-000-fox-18,audita64-001-fox-18,70,70,70,70,70,0,0,0,0.0,0.0,0.0,0.0
+audita64-000-fox-18,audita64-002-fox-18,70,70,70,70,70,0,0,0,0.0,0.0,0.0,0.0
+audita64-000-fox-18,audita64-003-fox-18,70,70,70,70,70,0,0,0,0.0,0.0,0.0,0.0
+audita64-000-fox-18,audita64-004-fox-18,70,70,70,70,70,0,0,0,0.0,0.0,0.0,0.0
+audita64-000-fox-18,audita64-005-fox-18,70,70,70,70,70,0,0,0,0.0,0.0,0.0,0.0
+audita64-000-fox-18,audita64-006-fox-18,70,70,70,70,70,0,0,0,0.0,0.0,0.0,0.0
+audita64-000-fox-18,audita64-007-fox-18,70,70,70,70,70,0,0,0,0.0,0.0,0.0,0.0
+audita64-003-fox-18,audita64-002-fox-18,70,70,70,70,70,0,0,0,0.0,0.0,0.0,0.0
