@@ -1,0 +1,22 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z12keep8_kernelILi8ELi3ELb1ELi8ELi4ELb1ELi3EEvPK6__halfPfPiS4_iPKbPKiS4_S4_P4TaskS4_S4_iN6seppia7kernels3moe5cache5TableES4_' for 'sm_75'
+ptxas info    : Function properties for _Z12keep8_kernelILi8ELi3ELb1ELi8ELi4ELb1ELi3EEvPK6__halfPfPiS4_iPKbPKiS4_S4_P4TaskS4_S4_iN6seppia7kernels3moe5cache5TableES4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 6792 bytes smem, 696 bytes cmem[0]
+ptxas info    : Compile time = 117.438 ms
+ptxas info    : Function properties for _Z8transferILi4EEvRKN6seppia7kernels3moe5cache5TableEi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compiling entry function '_Z12keep8_kernelILi8ELi3ELb1ELi8ELi4ELb1ELi2EEvPK6__halfPfPiS4_iPKbPKiS4_S4_P4TaskS4_S4_iN6seppia7kernels3moe5cache5TableES4_' for 'sm_75'
+ptxas info    : Function properties for _Z12keep8_kernelILi8ELi3ELb1ELi8ELi4ELb1ELi2EEvPK6__halfPfPiS4_iPKbPKiS4_S4_P4TaskS4_S4_iN6seppia7kernels3moe5cache5TableES4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 5768 bytes smem, 696 bytes cmem[0]
+ptxas info    : Compile time = 112.331 ms
+ptxas info    : Function properties for _Z8transferILi4EEvRKN6seppia7kernels3moe5cache5TableEi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compiling entry function '_Z12keep8_kernelILi8ELi3ELb1ELi8ELi4ELb1ELi1EEvPK6__halfPfPiS4_iPKbPKiS4_S4_P4TaskS4_S4_iN6seppia7kernels3moe5cache5TableES4_' for 'sm_75'
+ptxas info    : Function properties for _Z12keep8_kernelILi8ELi3ELb1ELi8ELi4ELb1ELi1EEvPK6__halfPfPiS4_iPKbPKiS4_S4_P4TaskS4_S4_iN6seppia7kernels3moe5cache5TableES4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 6792 bytes smem, 696 bytes cmem[0]
+ptxas info    : Compile time = 118.674 ms
+ptxas info    : Function properties for _Z8transferILi4EEvRKN6seppia7kernels3moe5cache5TableEi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads

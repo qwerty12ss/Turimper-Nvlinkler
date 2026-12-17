@@ -1,0 +1,38 @@
+Prefill (us/portion), max of GPU medians. Negative changes are faster.
+16384 h9 1484.59 onepass 1375.76 (-7.33%) stream 1618.37 (+9.01%)
+   onepass replayed % 0.0 0.0
+   stream replayed % 0.0 0.0
+32768 h9 1326.96 onepass 1154.62 (-12.99%) stream 1188.65 (-10.42%)
+   onepass replayed % 0.0 0.0
+   stream replayed % 0.0 0.0
+65536 h9 1304.58 onepass 1096.71 (-15.93%) stream 1055.78 (-19.07%)
+   onepass replayed % 0.0 0.0
+   stream replayed % 0.0 0.0
+131072 h9 1319.46 onepass 1092.79 (-17.18%) stream 1015.35 (-23.05%)
+   onepass replayed % 0.0 0.0
+   stream replayed % 0.0 0.0
+128 K rough seconds saved on scored subset (synthetic linear interpolation only) {'onepass': 0.0689, 'stream': 0.0095}
+256 K rough seconds saved on scored subset (synthetic linear interpolation only) {'onepass': 0.43, 'stream': 0.3839}
+512 K rough seconds saved on scored subset (synthetic linear interpolation only) {'onepass': 2.1025, 'stream': 2.5241}
+Merge only (us/call)
+random h9 30.27 hist 7.59 (-74.91%) cub 30.44 (+0.55%)
+ties h9 30.03 hist 10.89 (-63.74%) cub 30.21 (+0.60%)
+all-zero h9 29.95 hist 19.13 (-36.11%) cub 30.10 (+0.52%)
+extreme h9 21.01 hist 10.91 (-48.09%) cub 21.13 (+0.60%)
+Pair graphs (us/call). B/S excludes tree-overlay. Join includes exchange.
+128 B 81.03 S_h9 100.80 (+24.40%) S_hist 79.64 (-1.72%) S_peercub 93.95 (+15.94%) S_peerhist 73.97 (-8.72%)
+128 join_h9 45.49 join_hist 25.85 (-43.18%) join_peercub 43.21 (-5.01%) join_peerhist 21.44 (-52.87%)
+256 B 126.39 S_h9 126.16 (-0.18%) S_hist 104.49 (-17.33%) S_peercub 120.58 (-4.60%) S_peerhist 99.58 (-21.21%)
+256 join_h9 46.56 join_hist 25.09 (-46.12%) join_peercub 43.26 (-7.08%) join_peerhist 21.44 (-53.94%)
+320 B 147.77 S_h9 137.39 (-7.03%) S_hist 116.81 (-20.95%) S_peercub 133.62 (-9.58%) S_peerhist 112.15 (-24.11%)
+320 join_h9 46.42 join_hist 25.28 (-45.55%) join_peercub 43.51 (-6.27%) join_peerhist 21.27 (-54.18%)
+352 B 113.12 S_h9 104.03 (-8.03%) S_hist 89.88 (-20.55%) S_peercub 99.95 (-11.64%) S_peerhist 85.60 (-24.33%)
+352 join_h9 34.80 join_hist 18.68 (-46.33%) join_peercub 31.73 (-8.84%) join_peerhist 17.59 (-49.45%)
+384 B 121.82 S_h9 110.51 (-9.29%) S_hist 95.46 (-21.64%) S_peercub 106.54 (-12.54%) S_peerhist 91.31 (-25.05%)
+384 join_h9 34.22 join_hist 19.10 (-44.19%) join_peercub 32.74 (-4.31%) join_peerhist 17.28 (-49.50%)
+416 B 130.23 S_h9 113.42 (-12.91%) S_hist 98.77 (-24.16%) S_peercub 109.41 (-15.99%) S_peerhist 94.74 (-27.26%)
+416 join_h9 35.20 join_hist 18.95 (-46.16%) join_peercub 32.50 (-7.65%) join_peerhist 16.64 (-52.72%)
+448 B 136.70 S_h9 116.99 (-14.42%) S_hist 102.89 (-24.74%) S_peercub 113.43 (-17.03%) S_peerhist 97.87 (-28.41%)
+448 join_h9 34.56 join_hist 19.71 (-42.96%) join_peercub 31.77 (-8.07%) join_peerhist 17.74 (-48.66%)
+512 B 149.31 S_h9 123.69 (-17.16%) S_hist 109.13 (-26.91%) S_peercub 121.10 (-18.89%) S_peerhist 105.19 (-29.55%)
+512 join_h9 35.30 join_hist 19.79 (-43.95%) join_peercub 33.02 (-6.46%) join_peerhist 16.81 (-52.39%)

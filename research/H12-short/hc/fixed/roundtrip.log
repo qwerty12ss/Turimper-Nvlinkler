@@ -1,0 +1,16 @@
+HC75 enabled 81 3 3 162
+HC75 enabled 81 3 3 162
+H12 HC13 exact live roundtrip 10 7 162
+H12 HC finish 2
+HC LAYOUT 0 old [8.2618, 1.8461, 8.2853]
+H12 HC finish 2
+HC LAYOUT 0 new [13.7967, 1.61, 9.2681]
+HC exact 0 3886 0
+HC75 enabled 81 3 3 162
+HC75 enabled 81 3 3 162
+H12 HC13 exact live roundtrip 10 7 162
+H12 HC finish 2
+HC LAYOUT 1 old [8.3022, 1.8795, 8.2974]
+H12 HC finish 2
+HC LAYOUT 1 new [13.8229, 1.6102, 9.2337]
+HC exact 1 3886 0

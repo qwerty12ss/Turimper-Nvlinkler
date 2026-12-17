@@ -1,0 +1,26 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z8gather11IfEvP5StatePK6__halfPS2_PKT_PKii' for 'sm_75'
+ptxas info    : Function properties for _Z8gather11IfEvP5StatePK6__halfPS2_PKT_PKii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 20 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 14.776 ms
+ptxas info    : Compiling entry function '_Z8gather11I6__halfEvP5StatePKS0_PS0_PKT_PKii' for 'sm_75'
+ptxas info    : Function properties for _Z8gather11I6__halfEvP5StatePKS0_PS0_PKT_PKii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 20 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 3.589 ms
+ptxas info    : Compiling entry function '_Z8choose11P5StatePKi' for 'sm_75'
+ptxas info    : Function properties for _Z8choose11P5StatePKi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 1 barriers, 8324 bytes smem, 368 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 15.677 ms
+ptxas info    : Compiling entry function '_Z9observe11P5StatePKi' for 'sm_75'
+ptxas info    : Function properties for _Z9observe11P5StatePKi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 8 registers, used 1 barriers, 4 bytes smem, 368 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 2.544 ms
+ptxas info    : Compiling entry function '_Z7store11P5StateP5uint4PKlPKS1_S6_i' for 'sm_75'
+ptxas info    : Function properties for _Z7store11P5StateP5uint4PKlPKS1_S6_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 3.502 ms

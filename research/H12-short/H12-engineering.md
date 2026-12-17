@@ -43,7 +43,7 @@
 
 Сохранены таблицы Seppia, 6 912 слотов на карту и правило LRU. Быстрее стало обслуживание тех же обращений. Изменение процента попаданий от этой оптимизации не заявляется. В тесте на последовательностях из 24 окон время участка уменьшилось примерно на 119–123 мкс в пересчёте на одно окно по 38 слоям на архивных трассах разных длин.
 
-[CUDA выбора и загрузки](kernels/keep8.cu) · [Интеграция в vLLM](../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/.build/site/vllm/h12route.py) · [Проверка привязки буферов](kernels/keep_runtime.py) · [Сводка по вариантам](kernels/RESULTS.md)
+[CUDA выбора и загрузки](kernels/keep8.cu) · Интеграция в vLLM (архив стенда, `../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/.build/site/vllm/h12route.py`) · [Проверка привязки буферов](kernels/keep_runtime.py) · [Сводка по вариантам](kernels/RESULTS.md)
 
 ### 2.3. W13 и активация
 
@@ -61,7 +61,7 @@ W13 выдаёт две половины, gate и up. В H10 матрица из
 
 В сравнении с уже объединёнными W13 и SiLU присоединение суммы к W2 сэкономило около 77 мкс по 38 слоям, 234/234 победы. Следующая совместная настройка двух ядер дала ещё около 12 мкс в своей серии. Четыре вызова на стороне движка стали двумя. Для 38 слоёв это на 76 вызовов меньше за проверку. Исчезли промежуточные буферы на 64 и 256 КиБ в каждом слое. Это 320 КиБ логических данных на слой. Объём фактического трафика DRAM зависит от кэшей, а высвобождение VRAM от повторного использования буферов.
 
-[Вызовы H10](../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round9-engine-1216/.build/site/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py) · [Вызовы H12](../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/.build/site/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py) · [Два CUDA-ядра](kernels/pairmix.cu) · [Выбор режимов](../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/mixwrap.py)
+Вызовы H10 (архив стенда, `../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round9-engine-1216/.build/site/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py`) · Вызовы H12 (архив стенда, `../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/.build/site/vllm/model_executor/layers/fused_moe/experts/fused_humming_moe.py`) · [Два CUDA-ядра](kernels/pairmix.cu) · Выбор режимов (архив стенда, `../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/mixwrap.py`)
 
 ## 3. Гиперконнекторы HC
 
@@ -75,7 +75,7 @@ W13 выдаёт две половины, gate и up. В H10 матрица из
 
 В первом изолированном тесте 81 узла переход на P13 сократил проход с 1,846 до 1,610 мс на GPU 3 и с 1,880 до 1,610 мс на GPU 4. В следующей серии на той же группе узлов дополнительная настройка дала 1,615 → 1,597 мс и 1,648 → 1,592 мс. Разные контрольные серии не дают точного разложения времени реального окна. Накладные расходы упаковки выросли примерно с 8,3 до 13,5 мс на запрос. Эта разница оплачивается при подготовке графа к декоду, а экономия повторяется в каждом окне.
 
-[Реализация](../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/hcfast.py) · [CUDA HC](hc/next/alt.cu) · [Первый замер](hc/fixed/roundtrip.log) · [Итоговый замер](hc/next/roundtrip.log) · [Метод тестирования](hc/next/roundtrip.py)
+Реализация (архив стенда, `../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/hcfast.py`) · [CUDA HC](hc/next/alt.cu) · [Первый замер](hc/fixed/roundtrip.log) · [Итоговый замер](hc/next/roundtrip.log) · [Метод тестирования](hc/next/roundtrip.py)
 
 ## 4. Два разных участка внимания основной модели
 
@@ -103,7 +103,7 @@ W13 выдаёт две половины, gate и up. В H10 матрица из
 
 Во время префила `shift4` удерживает текущий K в регистрах и запрашивает K следующей позиции вместе с текущим Q. Это позволяет чередовать две независимые цепочки операций с сохранением рекуррентного порядка. На порции из 4 608 строк получено около 356 и 377 мкс парной экономии в тесте сканирования. Первая версия с переносом только внутри группы позиций, напротив, проигрывала около 200 мкс.
 
-[BA и QKVZ](../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/.build/site/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py) · [Генерация shift4](../H11-tests/compute/gen12b.py) · [Контроль](../H11-tests/compute/RESULTS.md)
+BA и QKVZ (архив стенда, `../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/.build/site/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py`) · [Генерация shift4](../H11-tests/compute/gen12b.py) · [Контроль](../H11-tests/compute/RESULTS.md)
 
 ## 5. Как ускорился сам DFlash2
 
@@ -142,7 +142,7 @@ W13 выдаёт две половины, gate и up. В H10 матрица из
 
 В R6 при доступности подходящего TP2 используется `custom_all_gather` с заранее зарегистрированным буфером. Резервный путь сохраняет штатную синхронизацию. Замер кодирования, обмена и коррекции вместе дал ещё около 6,78 мкс парной экономии в сравнении Scale16. По 31 477 760 побитовых сравнений на ранг прошли без различий. Более ранняя попытка с custom AllReduce не проходила захват из-за несовместимости CUDA IPC с выбранным типом сегмента памяти. Она исключена.
 
-[Работа с масштабами](../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/scale16.py) · [Метод тестирования](draftmath/scale16/benchscale.py)
+Работа с масштабами (архив стенда, `../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/scale16.py`) · [Метод тестирования](draftmath/scale16/benchscale.py)
 
 ## 6. Почему выросло принятие при том же K7
 
@@ -187,7 +187,7 @@ W13 выдаёт две половины, gate и up. В H10 матрица из
 
 Итоговая оценка длительности ответа, полученная сложением клиентского времени первого токена и серверного декода, улучшилась с 3,469 до 3,330 с. В 45 из 68 запросов эта оценка стала ниже. Для ответов до 127 декодированных токенов выиграли 3 из 14, от 512 токенов — 11 из 11. При усреднённой разнице стоимости токена дополнительные 84 мс окупаются примерно за 117 токенов. Это ориентир для испытанного профиля.
 
-[Холодные запросы](../H11-tests/e2e.csv) · [Аудит H11K](../H11-tests/audit.csv) · [Повторы QSA](../H11-tests/qsa-live.csv) · [Начало запроса](../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/rev2/k7_routes.py) · [Подготовка пула](../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/prepool.py) · [Временный слой](../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/borrow.py) · [Парные задержки](ttft/matched.csv) · [Зависимость от длины](latency-bins.csv)
+[Холодные запросы](../H11-tests/e2e.csv) · [Аудит H11K](../H11-tests/audit.csv) · [Повторы QSA](../H11-tests/qsa-live.csv) · Начало запроса (архив стенда, `../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/rev2/k7_routes.py`) · Подготовка пула (архив стенда, `../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/prepool.py`) · Временный слой (архив стенда, `../qwen4-35b-sm75-tp2-20261204/performance/tp2-H12-round6-engine-1216/borrow.py`) · [Парные задержки](ttft/matched.csv) · [Зависимость от длины](latency-bins.csv)
 
 ## 8. Что отвергли и как проверяли результат
 

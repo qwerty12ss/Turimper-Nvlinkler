@@ -1,0 +1,21 @@
+ptxas info    : 3141440 bytes gmem, 16 bytes cmem[3], 80 bytes cmem[4]
+ptxas info    : Compiling entry function '_ZN8sm75tree7compactEPKNS_5StateEPKiS4_' for 'sm_75'
+ptxas info    : Function properties for _ZN8sm75tree7compactEPKNS_5StateEPKiS4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 28 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 14.132 ms
+ptxas info    : Compiling entry function '_ZN8sm75tree7renew10EPKiS1_iPK5uint4PS2_PiS1_PhS6_PK6float2S1_' for 'sm_75'
+ptxas info    : Function properties for _ZN8sm75tree7renew10EPKiS1_iPK5uint4PS2_PiS1_PhS6_PK6float2S1_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 140 bytes smem, 440 bytes cmem[0]
+ptxas info    : Compile time = 60.208 ms
+ptxas info    : Compiling entry function '_ZN8sm75tree6verifyEPKNS_4NodeEPKiS4_PiS5_S5_S5_' for 'sm_75'
+ptxas info    : Function properties for _ZN8sm75tree6verifyEPKNS_4NodeEPKiS4_PiS5_S5_S5_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, used 0 barriers, 408 bytes cmem[0], 16 bytes cmem[2]
+ptxas info    : Compile time = 107.111 ms
+ptxas info    : Compiling entry function '_ZN8sm75tree5buildEPNS_4NodeEPKiPKfS5_Pi' for 'sm_75'
+ptxas info    : Function properties for _ZN8sm75tree5buildEPNS_4NodeEPKiPKfS5_Pi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 9488 bytes smem, 392 bytes cmem[0], 12 bytes cmem[2]
+ptxas info    : Compile time = 320.876 ms

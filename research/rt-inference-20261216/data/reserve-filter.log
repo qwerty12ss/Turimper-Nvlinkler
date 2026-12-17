@@ -1,0 +1,17 @@
+2026-12-16 20:27:54 +0300 before running 13713.217 000-memory-1797441705977030676
+00000000:05:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 54, 580.178.04
+00000000:82:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 59, 580.178.04
+2026-12-16 20:27:55 +0300 checkpoint paused 13724.605 000-memory-1797441705977030676
+00000000:05:00.0, NVIDIA GeForce RTX 2080 Ti, 1, 51, 580.178.04
+00000000:82:00.0, NVIDIA GeForce RTX 2080 Ti, 1, 53, 580.178.04
+device NVIDIA GeForce RTX 2080 Ti PCI 5 SM 68
+random block 64 rays 1026 bytes 7808 update scratch 1280
+random block 16 rays 4104 bytes 7808 update scratch 1280
+cluster block 64 rays 1026 bytes 7808 update scratch 1280
+cluster block 16 rays 4104 bytes 7808 update scratch 1280
+success
+stop to active seconds 4.235
+2026-12-16 20:27:58 +0300 resumed running 13724.642 000-memory-1797442077144079023
+2026-12-16 20:28:09 +0300 advanced running 13735.193 000-memory-1797442077144079023
+00000000:05:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 54, 580.178.04
+00000000:82:00.0, NVIDIA GeForce RTX 2080 Ti, 21730, 57, 580.178.04

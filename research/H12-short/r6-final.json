@@ -1,0 +1,23 @@
+{
+  "accepted": true,
+  "candidate": "p138",
+  "compared": [
+    "p138_r6n12",
+    "p138_r4z0a",
+    "p138",
+    "p38",
+    "p38_r4z0a"
+  ],
+  "fit": "89dc8bfe0aef4b19fbdeb6ee80ad09aaa1779cfd5e73f8a33f79b4ef75be2fb9",
+  "passing": [
+    "p138",
+    "p138_r4z0a",
+    "p138_r6n12",
+    "p238_r4z0a",
+    "p30",
+    "p338_r4z0a",
+    "p38",
+    "p38_r4z0a"
+  ],
+  "tree": "577e428e16a5a2b76fbb072b70a7cc73cacb60839f0d217ac25d0ea9e944a948"
+}

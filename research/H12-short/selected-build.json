@@ -1,0 +1,14 @@
+{
+  "suite": "R6",
+  "arm": "p138",
+  "policy12": 138,
+  "fit_sha256": "89dc8bfe0aef4b19fbdeb6ee80ad09aaa1779cfd5e73f8a33f79b4ef75be2fb9",
+  "tree_sha256": "577e428e16a5a2b76fbb072b70a7cc73cacb60839f0d217ac25d0ea9e944a948",
+  "draft_mode": 3,
+  "option13": 1,
+  "model_mode": "B",
+  "arm_L": true,
+  "TP": 2,
+  "context_profile": "128K warm, 1024 image tokens",
+  "production_changed": false
+}

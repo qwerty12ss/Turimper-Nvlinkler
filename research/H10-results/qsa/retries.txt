@@ -1,0 +1,1 @@
+H10 QSA audited 0 rows/sum/under/over/bad/replayed [2280960, 2580012083, 37844, 40921, 0, 454368]

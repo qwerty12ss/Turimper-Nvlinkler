@@ -1,0 +1,134 @@
+[
+  {
+    "rank": 0,
+    "task": "jsonedit",
+    "layer": 20,
+    "compared": 36,
+    "NVFP4": 9,
+    "errors": 0,
+    "mode": "active",
+    "median_38_ms": 0.477183997631073,
+    "min_38_ms": 0.4763199985027313
+  },
+  {
+    "rank": 0,
+    "task": "jsonedit",
+    "layer": 20,
+    "compared": 36,
+    "NVFP4": 9,
+    "errors": 0,
+    "mode": "all",
+    "median_38_ms": 2.2159359455108643,
+    "min_38_ms": 2.2118399143218994
+  },
+  {
+    "rank": 0,
+    "task": "diffedit",
+    "layer": 20,
+    "compared": 34,
+    "NVFP4": 9,
+    "errors": 0,
+    "mode": "active",
+    "median_38_ms": 0.4732480049133301,
+    "min_38_ms": 0.472927987575531
+  },
+  {
+    "rank": 0,
+    "task": "diffedit",
+    "layer": 20,
+    "compared": 34,
+    "NVFP4": 9,
+    "errors": 0,
+    "mode": "all",
+    "median_38_ms": 2.215872049331665,
+    "min_38_ms": 2.213792085647583
+  },
+  {
+    "rank": 0,
+    "task": "last",
+    "layer": 20,
+    "compared": 30,
+    "NVFP4": 10,
+    "errors": 0,
+    "mode": "active",
+    "median_38_ms": 0.47884801030158997,
+    "min_38_ms": 0.47731199860572815
+  },
+  {
+    "rank": 0,
+    "task": "last",
+    "layer": 20,
+    "compared": 30,
+    "NVFP4": 10,
+    "errors": 0,
+    "mode": "all",
+    "median_38_ms": 2.2159359455108643,
+    "min_38_ms": 2.2127039432525635
+  },
+  {
+    "rank": 1,
+    "task": "jsonedit",
+    "layer": 20,
+    "compared": 36,
+    "NVFP4": 9,
+    "errors": 0,
+    "mode": "active",
+    "median_38_ms": 0.4817599952220917,
+    "min_38_ms": 0.48127999901771545
+  },
+  {
+    "rank": 1,
+    "task": "jsonedit",
+    "layer": 20,
+    "compared": 36,
+    "NVFP4": 9,
+    "errors": 0,
+    "mode": "all",
+    "median_38_ms": 2.2261440753936768,
+    "min_38_ms": 2.2229440212249756
+  },
+  {
+    "rank": 1,
+    "task": "diffedit",
+    "layer": 20,
+    "compared": 34,
+    "NVFP4": 9,
+    "errors": 0,
+    "mode": "active",
+    "median_38_ms": 0.4737919867038727,
+    "min_38_ms": 0.47283199429512024
+  },
+  {
+    "rank": 1,
+    "task": "diffedit",
+    "layer": 20,
+    "compared": 34,
+    "NVFP4": 9,
+    "errors": 0,
+    "mode": "all",
+    "median_38_ms": 2.219520092010498,
+    "min_38_ms": 2.215519905090332
+  },
+  {
+    "rank": 1,
+    "task": "last",
+    "layer": 20,
+    "compared": 30,
+    "NVFP4": 10,
+    "errors": 0,
+    "mode": "active",
+    "median_38_ms": 0.47916799783706665,
+    "min_38_ms": 0.4781759977340698
+  },
+  {
+    "rank": 1,
+    "task": "last",
+    "layer": 20,
+    "compared": 30,
+    "NVFP4": 10,
+    "errors": 0,
+    "mode": "all",
+    "median_38_ms": 2.21612811088562,
+    "min_38_ms": 2.213887929916382
+  }
+]

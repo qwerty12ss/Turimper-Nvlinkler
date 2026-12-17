@@ -1,0 +1,24 @@
+{
+  "original": "5871879576c79b87",
+  "train": [
+    "seo",
+    "scene"
+  ],
+  "holdout": [
+    "jsonedit",
+    "guide"
+  ],
+  "selected": {
+    "path": {
+      "ratio": 0.008,
+      "internal_metric": 1.4021897499999998,
+      "sha": "0cf8307b8218de47"
+    },
+    "local": {
+      "ratio": 0.002,
+      "internal_metric": 0.9768787499999999,
+      "sha": "328613aef5505146"
+    }
+  },
+  "candidate": "path"
+}

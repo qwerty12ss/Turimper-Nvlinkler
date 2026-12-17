@@ -1,0 +1,35 @@
+control and archive pass 128 46 86688586b497
+128 cold ms, tps, ttft, wall 21.40751 184.10255 47.15705 47.48335
+128 warmup ms, tps, ttft, wall 19.94229 197.62905 1.06627 1.37012
+128 A ms, tps, ttft, wall 21.42498 183.9524 1.09567 1.42725
+128 C ms, tps, ttft, wall 21.42498 183.9524 1.09567 1.42725
+128 E ms, tps, ttft, wall 21.42498 183.9524 1.09567 1.42725
+mean change % A C 0.0 [np.float64(0.0), np.float64(0.0)]
+mean change % A E 0.0 [np.float64(0.0), np.float64(0.0)]
+mean change % C E 0.0 [np.float64(0.0), np.float64(0.0)]
+control and archive pass 256 46 b295b49abf2e
+256 cold ms, tps, ttft, wall 21.92053 152.82475 84.18503 84.55659
+256 warmup ms, tps, ttft, wall 22.21054 150.82927 1.08674 1.45981
+256 A ms, tps, ttft, wall 21.63051 154.87381 1.12807 1.49129
+256 C ms, tps, ttft, wall 21.63051 154.87381 1.12807 1.49129
+256 E ms, tps, ttft, wall 21.63051 154.87381 1.12807 1.49129
+mean change % A C 0.0 [np.float64(0.0), np.float64(0.0)]
+mean change % A E 0.0 [np.float64(0.0), np.float64(0.0)]
+mean change % C E 0.0 [np.float64(0.0), np.float64(0.0)]
+control and archive pass 512 46 d77225733216
+512 cold ms, tps, ttft, wall 22.3981 145.84569 172.39422 172.5578
+512 warmup ms, tps, ttft, wall 22.78776 143.35184 1.16994 1.33044
+512 A ms, tps, ttft, wall 22.24125 146.87426 1.21249 1.38712
+512 C ms, tps, ttft, wall 22.24125 146.87426 1.21249 1.38712
+512 E ms, tps, ttft, wall 22.24125 146.87426 1.21249 1.38712
+mean change % A C 0.0 [np.float64(0.0), np.float64(0.0)]
+mean change % A E 0.0 [np.float64(0.0), np.float64(0.0)]
+mean change % C E 0.0 [np.float64(0.0), np.float64(0.0)]
+preliminary target []
+candidatea256 22309 2869 1595 409 204 5156 5078 1552 0 1895 3010 2478
+candidatea512 23009 2867 1596 408 395 5344 5266 1516 0 1919 3173 2436
+tracea128 21445 2894 1644 433 227 5272 5198 1634 0 1883 2971 2360
+tracea256 22492 2895 1641 431 222 5266 5188 1630 0 1915 3102 2388
+tracea512 22491 2892 1644 430 403 5444 5370 1618 0 1934 3066 2319
+preliminary target []
+PASS CPU only, mock inputs discarded

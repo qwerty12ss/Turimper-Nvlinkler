@@ -1,0 +1,12 @@
+2026-12-17T01:59:51.779936+03:00 before running 27323.168
+2026-12-17T01:59:53.117538+03:00 paused paused 27326.441
+GPU 1 edge tests 13 all compared modes outputs, metadata, planes bitdiff 0
+Traceback (most recent call last):
+  File "~/ai-setup/reports/H21-window-aux/lab/check.py", line 72, in <module>
+    b.compare_all(X(rank,a,C.seed()),'near')
+  File "~/ai-setup/reports/H21-window-aux/../H12-short/kernels/keep8.py", line 132, in compare_all
+    assert np.array_equal(observed,src.numpy()[jobs]),(tag,'original byte copy')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('near', 'original byte copy')
+active
+2026-12-17T02:00:07.638411+03:00 resumed running 27326.56

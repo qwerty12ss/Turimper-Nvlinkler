@@ -1,0 +1,34 @@
+ai-server:267638:267638 [1] NCCL INFO Channel 00 : 1[2] -> 0[1] via SHM/direct
+ai-server:267637:267637 [0] NCCL INFO Channel 00 : 0[1] -> 1[2] via SHM/direct
+ai-server:267637:267637 [0] NCCL INFO Channel 01 : 0[1] -> 1[2] via SHM/direct
+ai-server:267637:267637 [0] NCCL INFO ] NCCL INFO Channel 01 : 1[2] -> 0[1] via SHM/direct
+Window18 verified {'qkvz': 30, 'out': 40, 'qsa': 10} 1
+Window18 verified {'qkvz': 30, 'out': 40, 'qsa': 10} 1
+Window18 A {}
+Window18 A {}
+Window18 B {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+Window18 B {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+Window18 S {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+Window18 S {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+Window18 b {'hc': 81, 'qkvz': 30, 'gdn19': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+Window18 b {'hc': 81, 'qkvz': 30, 'gdn19': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+Window18 s {'hc': 81, 'qkvz': 30, 'gdn19': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+Window18 s {'hc': 81, 'qkvz': 30, 'gdn19': 30, 'out': 40, 'qsa': 10, 'qsa19': 10}
+Window18 U {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+Window18 U {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+Window18 V {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+Window18 V {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+H14 CUPTI tracea128-000-fox-18-tp1 (2031, 1797424149097388715) (1463, 1797424149097388597)
+H14 CUPTI tracea128-000-fox-18-tp0 (1633, 1797424149097388589) (906, 1797424149097388437)
+H14 CUPTI tracea256-000-fox-18-tp1 (1119, 1797424149097388482) (882, 1797424149097388428)
+H14 CUPTI tracea256-000-fox-18-tp0 (998, 1797424149097388442) (763, 1797424149097388392)
+H14 CUPTI candidatea256-000-fox-18-tp0 (1006, 1797424149097388451) (759, 1797424149097388392)
+H14 CUPTI candidatea256-000-fox-18-tp1 (1027, 1797424149097388464) (916, 1797424149097388429)
+H14 CUPTI tracea512-000-fox-18-tp0 (1023, 1797424149097388458) (811, 1797424149097388409)
+H14 CUPTI tracea512-000-fox-18-tp1 (1114, 1797424149097388477) (897, 1797424149097388434)
+H14 CUPTI candidatea512-000-fox-18-tp0 (841, 1797424149097388416) (838, 1797424149097388408)
+H14 CUPTI candidatea512-000-fox-18-tp1 (825, 1797424149097388421) (836, 1797424149097388416)
+ai-server:267637:267637 [0] NCCL INFO Channel 00 : 0[1] -> 1[2] via SHM/direct
+ai-server:267637:267637 [0] NCCL INFO Channel 01 : 0[1] -> 1[2] via SHM/direct
+ai-server:267638:267638 [1] NCCL INFO Channel 00 : 1[2] -> 0[1] via SHM/direct
+ai-server:267638:267638 [1] NCCL INFO Channel 01 : 1[2] -> 0[1] via SHM/direct

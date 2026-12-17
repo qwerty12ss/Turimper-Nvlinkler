@@ -1,0 +1,94 @@
+ai-server:647168:647168 [1] NCCL INFO Channel 00 : 1[2] -> 0[1] via SHM/direct
+ai-server:647167:647167 [0] NCCL INFO Channel 00 : 0[1] -> 1[2] via SHM/direct
+ai-server:647167:647167 [0] NCCL INFO Channel 01 : 0[1] -> 1[2] via SHM/direct
+ai-server:647167:647167 [0] NCCL INFO ] NCCL INFO Channel 01 : 1[2] -> 0[1] via SHM/direct
+Window18 verified {'qkvz': 30, 'out': 40, 'qsa': 10} 1
+Window18 verified {'qkvz': 30, 'out': 40, 'qsa': 10} 1
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+FUSED_K7_ACTIVE (6635520, 1, 4096) (4, 1)
+Window18 A {}
+H14 capture A W13 38 PLE 0
+Window18 A {}
+H14 capture A W13 38 PLE 0
+Window18 B {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+H14 capture U W13 38 PLE 1
+Window18 B {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+H14 capture U W13 38 PLE 1
+Window18 S {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+H14 capture V W13 38 PLE 1
+Window18 S {'hc': 81, 'qkvz': 30, 'out': 40, 'qsa': 10}
+H14 capture V W13 38 PLE 1
+Window18 b {'hc': 81, 'qkvz': 30, 'K4': 30, 'gdn19': 30, 'out': 40, 'Jstage': 38, 'Jdown': 38, 'Jadd': 38, 'qsa': 10, 'qsa19': 10}
+H14 capture U W13 38 PLE 1
+Window18 b {'hc': 81, 'qkvz': 30, 'K4': 30, 'gdn19': 30, 'out': 40, 'Jstage': 38, 'Jdown': 38, 'Jadd': 38, 'qsa': 10, 'qsa19': 10}
+H14 capture U W13 38 PLE 1
+Window18 s {'hc': 81, 'qkvz': 30, 'K4': 30, 'gdn19': 30, 'out': 40, 'Jstage': 38, 'Jdown': 38, 'Jadd': 38, 'qsa': 10, 'qsa19': 10}
+H14 capture V W13 38 PLE 1
+Window18 s {'hc': 81, 'qkvz': 30, 'K4': 30, 'gdn19': 30, 'out': 40, 'Jstage': 38, 'Jdown': 38, 'Jadd': 38, 'qsa': 10, 'qsa19': 10}
+H14 capture V W13 38 PLE 1
+Window18 U {'hc': 81, 'qkvz': 30, 'K4': 30, 'gdn19': 30, 'out': 40, 'Jstage': 38, 'route21': 38, 'Jdown': 38, 'Jadd': 38, 'qsa': 10, 'qsa19': 10}
+H14 capture U W13 38 PLE 1
+Window18 U {'hc': 81, 'qkvz': 30, 'K4': 30, 'gdn19': 30, 'out': 40, 'Jstage': 38, 'route21': 38, 'Jdown': 38, 'Jadd': 38, 'qsa': 10, 'qsa19': 10}
+H14 capture U W13 38 PLE 1
+Window18 V {'hc': 81, 'qkvz': 30, 'K4': 30, 'gdn19': 30, 'out': 40, 'Jstage': 38, 'route21': 38, 'Jdown': 38, 'Jadd': 38, 'qsa': 10, 'qsa19': 10}
+H14 capture V W13 38 PLE 1
+Window18 V {'hc': 81, 'qkvz': 30, 'K4': 30, 'gdn19': 30, 'out': 40, 'Jstage': 38, 'route21': 38, 'Jdown': 38, 'Jadd': 38, 'qsa': 10, 'qsa19': 10}
+H14 capture V W13 38 PLE 1
