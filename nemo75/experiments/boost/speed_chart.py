@@ -3,6 +3,7 @@
 from pathlib import Path
 import json
 from PIL import Image, ImageDraw, ImageFont
+from results import stats
 
 lab = Path(__file__).parent
 rows = json.loads((lab / "checked.json").read_text())
@@ -195,7 +196,7 @@ mtp.save(lab / "mtp.png", optimize=True)
 
 # Include all tested lengths, using the larger sample at 3840.
 header = im.crop((0, 0, W, 209))
-im = Image.new("RGB", (W * S, 940 * S), bg)
+im = Image.new("RGB", (W * S, 1550 * S), bg)
 draw = ImageDraw.Draw(im)
 rates = {**{r["n"]: r["cold_tps"] for r in samples}, **rates}
 rates[523776] = rows["boundary"]["cold_tps"]
@@ -218,12 +219,52 @@ for (x, y), (n, val) in zip(pts, sorted(rates.items())):
     text(x, 754, str(n) if n >= 100000 else fmt(n, 0), 18, clr if clr != blue else fg, True, "mm")
     rect(x - 43, y - 53, x + 43, y - 19, bg, 5)
     text(x, y - 36, fmt(val, 0), 24, clr, True, "mm")
-text(60, 815, "До 4 096 по два запуска, далее по одному, кроме", 24, muted)
-text(746, 815, "3 840 × 16", 24, teal, True)
-text(932, 815, "520 192 × 6", 24, orange, True)
-path([(60, 858), (1540, 858)], line, 1)
-text(60, 898, "Время до первого токена включает токенизацию. Веса уже в памяти. Шаг по оси X переменный.", 23, muted)
-text(1540, 898, "18.12.2026", 23, muted, False, "rm")
-im = im.resize((W, 940), Image.Resampling.LANCZOS)
+path([(60, 801), (1540, 801)], line, 1)
+
+# Pair the warm cost-5 replays with the same prompts used for cold prefill.
+groups = {}
+for r in json.loads((lab / "lengths.json").read_text()):
+    if r["n"] != 3840:
+        assert r["cold"]["sha256"] == r["warm"]["sha256"]
+        groups.setdefault(r["n"], []).append(r["warm"])
+for r in middle:
+    run, = (v for v in r["runs"] if v["mtp_depth"] == 5 and v["mtp_policy"] == "cost")
+    assert run["sha256"] == r["direct"]["sha256"]
+    groups[r["n"]] = [run]
+for n, runs in groups.items():
+    assert len(runs) == (2 if n <= 4096 else 1)
+    assert all(r["input_tokens"] == n and r["mtp_depth"] == 5
+               and r["mtp_policy"] == "cost" for r in runs)
+decode = {n: stats(runs)["decode_tps"] for n, runs in groups.items()}
+for n, key in [(3840, "short+repeat"), (520192, "long+extra"), (523776, "boundary")]:
+    decode[n] = rows[key]["decode"]["cost5"]["decode_tps"]
+assert decode.keys() == rates.keys()
+
+violet = "#c2aaff"
+text(60, 862, "Декод, токенов/с", 36, fg, True)
+text(1540, 862, "Адаптивный MTP до 5  /  полный кэш префикса", 26, muted, False, "rm")
+for v in range(100, 171, 10):
+    y = 1288 - (v - 100) * 5
+    text(122, y, str(v), 23, muted, False, "rm")
+    path([(143, y), (1542, y)], line, 2 if v == 100 else 1)
+points = [(x, 1288 - (decode[n] - 100) * 5) for (x, _), n in zip(pts, sorted(rates))]
+path(points, violet, 5)
+for (x, y), n in zip(points, sorted(rates)):
+    clr = teal if n == 3840 else orange if n == 520192 else violet
+    dot(x, y, clr, 10)
+    text(x, 1328, str(n) if n >= 100000 else fmt(n, 0), 18, clr if clr != violet else fg, True, "mm")
+    label_y = y + 36 if n in (768, 1536, 3840, 16384, 131072, 520192) else y - 36
+    if n == 523776:
+        label_y = y - 59
+    rect(x - 40, label_y - 17, x + 40, label_y + 17, bg, 5)
+    text(x, label_y, fmt(decode[n]), 24, clr, True, "mm")
+text(60, 1392, "До 4 096 по два запуска, далее по одному, кроме", 24, muted)
+text(746, 1392, "3 840 × 16", 24, teal, True)
+text(932, 1392, "520 192 × 6", 24, orange, True)
+text(60, 1438, "При входе до 4 096 включительно (кроме 3 840) ответ ограничен 32 токенами. Остальные лимиты — 512–4 096.", 23, muted)
+path([(60, 1472), (1540, 1472)], line, 1)
+text(60, 1510, "Префил включает токенизацию, декод — рассуждения. Веса в памяти. Шаг по оси X переменный.", 23, muted)
+text(1540, 1510, "18.12.2026", 23, muted, False, "rm")
+im = im.resize((W, 1550), Image.Resampling.LANCZOS)
 im.paste(header)
 im.save(lab / "prefill.png", optimize=True)

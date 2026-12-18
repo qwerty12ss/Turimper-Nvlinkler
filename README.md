@@ -10,7 +10,7 @@
 
 [![Декод на двух длинах при пределах MTP от 1 до 5 и скорость холодного префила по длине входа](nemo75/experiments/boost/speed.png)](nemo75/experiments/boost/speed.png)
 
-[Отдельный график MTP](nemo75/experiments/boost/mtp.png) · [Префил на 16 длинах от 256 до 523 776 токенов](nemo75/experiments/boost/prefill.png) · [Как пересобрать графики](nemo75/OPTIMIZATION.md#как-обновить-графики-без-gpu)
+[Отдельный график MTP](nemo75/experiments/boost/mtp.png) · [Префил и декод на 16 длинах от 256 до 523 776 токенов](nemo75/experiments/boost/prefill.png) · [Как пересобрать графики](nemo75/OPTIMIZATION.md#как-обновить-графики-без-gpu)
 
 ## Qwen4 · H25
 

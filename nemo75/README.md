@@ -1,6 +1,6 @@
 # Turimper на двух RTX 2080 Ti · NemoChonk Nano
 
-[**Установка и первый запуск**](START.md) · [Оптимизации и дальнейшие эксперименты](OPTIMIZATION.md) · [График MTP](experiments/boost/mtp.png) · [Префил на 16 длинах](experiments/boost/prefill.png)
+[**Установка и первый запуск**](START.md) · [Оптимизации и дальнейшие эксперименты](OPTIMIZATION.md) · [График MTP](experiments/boost/mtp.png) · [Префил и декод на 16 длинах](experiments/boost/prefill.png)
 
 [![Декод при разных пределах MTP и холодный префил по длинам входа](experiments/boost/speed.png)](experiments/boost/speed.png)
 
