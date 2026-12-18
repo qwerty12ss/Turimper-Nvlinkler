@@ -1,0 +1,658 @@
+[
+  {
+    "d": 0,
+    "windows": 1,
+    "total_ms": 1181.853141,
+    "busy_ms": 888.1927350000008,
+    "kernels": [
+      [
+        "Memcpy HtoD ",
+        559.36221
+      ],
+      [
+        "recurrence",
+        123.0751
+      ],
+      [
+        "turing_s1688gemm_fp16_256x128_ldg8_tn",
+        113.85228
+      ],
+      [
+        "gemm<64, 32, false>",
+        92.6584
+      ],
+      [
+        "gemm<64, 32, true>",
+        87.78002
+      ],
+      [
+        "turing_s1688gemm_fp16_128x256_ldg8_tn",
+        52.89634
+      ],
+      [
+        "nano_attention::attend",
+        26.40178
+      ],
+      [
+        "writewide",
+        26.1616
+      ],
+      [
+        "compact75::gather<0>",
+        23.99048
+      ],
+      [
+        "readwide",
+        22.68111
+      ],
+      [
+        "convolve",
+        21.21977
+      ],
+      [
+        "Memcpy PtoP ",
+        10.4664
+      ],
+      [
+        "turing_s1688gemm_fp16_128x128_ldg8_tn",
+        7.74321
+      ],
+      [
+        "combine",
+        7.71976
+      ],
+      [
+        "compact75::gather<3072>",
+        5.03875
+      ],
+      [
+        "compact75::gather<1>",
+        4.96426
+      ],
+      [
+        "compact75::gemv<1, 3072, false, 32, 1>",
+        4.50058
+      ],
+      [
+        "squared",
+        4.02257
+      ],
+      [
+        "at::native::sbtopk::gatherTopK<float, unsigned int, 2, false>",
+        3.8426
+      ],
+      [
+        "merge",
+        3.61444
+      ],
+      [
+        "normalize",
+        2.75739
+      ],
+      [
+        "at::native::",
+        1.87461
+      ],
+      [
+        "cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_f16_128x128_tn_align2>",
+        1.84539
+      ],
+      [
+        "nano_index::select<512>",
+        1.66281
+      ],
+      [
+        "verify75::stage<16>",
+        1.5173
+      ],
+      [
+        "at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::float16_copy_kernel_cuda",
+        1.26076
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::float16_copy_kernel_cuda",
+        1.24242
+      ],
+      [
+        "roll",
+        1.20147
+      ],
+      [
+        "compact75::gemv<1, 3072, true, 32, 1>",
+        0.9576
+      ],
+      [
+        "Memcpy DtoD ",
+        0.94473
+      ],
+      [
+        "at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::detail::radix::policy_hub<long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long>::Policy1000, ",
+        0.85055
+      ],
+      [
+        "compact75::gemv<1, 2048, false, 16, 1>",
+        0.71696
+      ],
+      [
+        "at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda",
+        0.70044
+      ],
+      [
+        "verify75::panel_expert<false, 4, true>",
+        0.68508
+      ],
+      [
+        "turing_fp16_s1688gemm_fp16_128x256_ldg8_f2f_tn",
+        0.62022
+      ],
+      [
+        "idx75::score<32, 16>",
+        0.5887
+      ],
+      [
+        "draft_input::norm",
+        0.58486
+      ],
+      [
+        "verify75::panel_expert<true, 2, true>",
+        0.56553
+      ],
+      [
+        "at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda",
+        0.5143
+      ],
+      [
+        "at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >",
+        0.476
+      ],
+      [
+        "send_words",
+        0.45066
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::sigmoid_kernel_cuda",
+        0.38768
+      ],
+      [
+        "compact75::gemv<1, 1536, false, 32, 1>",
+        0.3689
+      ],
+      [
+        "compact75::gemv<1, 6144, false, 16, 1>",
+        0.25043
+      ],
+      [
+        "compact75::gemv<1, 4096, false, 32, 1>",
+        0.21456
+      ],
+      [
+        "mat<3072, false, false>",
+        0.20138
+      ],
+      [
+        "Memset ",
+        0.18934
+      ],
+      [
+        "at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_internal_kernel<true, int, long>::operator",
+        0.16867
+      ],
+      [
+        "mat<3072, false, true>",
+        0.16
+      ],
+      [
+        "mat<768, false, false>",
+        0.14858
+      ],
+      [
+        "at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_internal_kernel<false, at::native::OpaqueType<4>, long>::operator",
+        0.13805
+      ],
+      [
+        "delta",
+        0.1112
+      ],
+      [
+        "prepare<64>",
+        0.10679
+      ],
+      [
+        "verify75::replace",
+        0.1032
+      ],
+      [
+        "route",
+        0.09731
+      ],
+      [
+        "at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_internal_kernel<true, at::native::OpaqueType<4>, long>::operator",
+        0.08995
+      ],
+      [
+        "at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortHistogramKernel<at_cuda_detail::cub::detail::radix::policy_hub<long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long>::Policy1000, ",
+        0.08704
+      ],
+      [
+        "conv",
+        0.07939
+      ],
+      [
+        "at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator",
+        0.06755
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        0.05674
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        0.05424
+      ],
+      [
+        "nano_attention::reduce_splits",
+        0.04797
+      ],
+      [
+        "nano_decode::ln<3072, 3072>",
+        0.04544
+      ],
+      [
+        "gate_norm",
+        0.04445
+      ],
+      [
+        "Memcpy DtoH ",
+        0.04352
+      ],
+      [
+        "l2",
+        0.03289
+      ],
+      [
+        "nano_decode::score",
+        0.0319
+      ],
+      [
+        "at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >",
+        0.0312
+      ],
+      [
+        "at_cuda_detail::cub::detail::scan::DeviceScanKernel<at_cuda_detail::cub::detail::scan::policy_hub<int, int, int, unsigned int, std::plus<int> >::Policy1000, int const*, int*, at_cuda_detail::cub::ScanTileState<int, true>, std::plus<int>, at_cuda_detail::cub::NullType, unsigned int, int, false, at_cuda_detail::cub::NullType>",
+        0.02918
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::reciprocal_kernel_cuda",
+        0.02893
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >",
+        0.02666
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul> >",
+        0.02237
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<int>, std::array<char*, 3ul> >",
+        0.02192
+      ],
+      [
+        "",
+        0.02186
+      ],
+      [
+        "at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortExclusiveSumKernel<at_cuda_detail::cub::detail::radix::policy_hub<long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long>::Policy1000, unsigned long long>",
+        0.02176
+      ],
+      [
+        "at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<int>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>",
+        0.01984
+      ],
+      [
+        "at_cuda_detail::cub::detail::scan::DeviceScanInitKernel<at_cuda_detail::cub::ScanTileState<int, true> >",
+        0.01488
+      ],
+      [
+        "nano_decode::unpack",
+        0.01117
+      ],
+      [
+        "nano_decode::ln<128, 128>",
+        0.00781
+      ],
+      [
+        "nano_decode::save",
+        0.00765
+      ]
+    ]
+  },
+  {
+    "d": 1,
+    "windows": 1,
+    "total_ms": 1181.597358,
+    "busy_ms": 786.2563969999976,
+    "kernels": [
+      [
+        "Memcpy HtoD ",
+        559.84345
+      ],
+      [
+        "recurrence",
+        117.94151
+      ],
+      [
+        "turing_s1688gemm_fp16_256x128_ldg8_tn",
+        110.30955
+      ],
+      [
+        "gemm<64, 32, false>",
+        102.23256
+      ],
+      [
+        "gemm<64, 32, true>",
+        92.1955
+      ],
+      [
+        "turing_s1688gemm_fp16_128x256_ldg8_tn",
+        48.28602
+      ],
+      [
+        "nano_attention::attend",
+        26.24698
+      ],
+      [
+        "writewide",
+        26.1785
+      ],
+      [
+        "compact75::gather<0>",
+        24.26358
+      ],
+      [
+        "readwide",
+        21.32883
+      ],
+      [
+        "convolve",
+        20.49498
+      ],
+      [
+        "Memcpy PtoP ",
+        8.13001
+      ],
+      [
+        "combine",
+        7.93747
+      ],
+      [
+        "turing_s1688gemm_fp16_128x128_ldg8_tn",
+        7.62464
+      ],
+      [
+        "merge",
+        5.37526
+      ],
+      [
+        "compact75::gather<3072>",
+        5.09824
+      ],
+      [
+        "compact75::gather<1>",
+        4.83431
+      ],
+      [
+        "compact75::gemv<1, 3072, false, 32, 1>",
+        4.42231
+      ],
+      [
+        "squared",
+        3.94963
+      ],
+      [
+        "at::native::sbtopk::gatherTopK<float, unsigned int, 2, false>",
+        3.7183
+      ],
+      [
+        "normalize",
+        2.70317
+      ],
+      [
+        "nano_index::select<512>",
+        1.83654
+      ],
+      [
+        "roll",
+        1.67731
+      ],
+      [
+        "cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_f16_128x128_tn_align2>",
+        1.61837
+      ],
+      [
+        "at::native::",
+        1.42801
+      ],
+      [
+        "verify75::stage<16>",
+        1.41315
+      ],
+      [
+        "at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::float16_copy_kernel_cuda",
+        1.09238
+      ],
+      [
+        "compact75::gemv<1, 3072, true, 32, 1>",
+        0.97517
+      ],
+      [
+        "Memcpy DtoD ",
+        0.95506
+      ],
+      [
+        "at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::detail::radix::policy_hub<long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long>::Policy1000, ",
+        0.86247
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::float16_copy_kernel_cuda",
+        0.79421
+      ],
+      [
+        "verify75::panel_expert<false, 4, true>",
+        0.73136
+      ],
+      [
+        "compact75::gemv<1, 2048, false, 16, 1>",
+        0.72858
+      ],
+      [
+        "turing_fp16_s1688gemm_fp16_128x256_ldg8_f2f_tn",
+        0.62112
+      ],
+      [
+        "idx75::score<32, 16>",
+        0.58928
+      ],
+      [
+        "verify75::panel_expert<true, 2, true>",
+        0.58803
+      ],
+      [
+        "at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda",
+        0.52772
+      ],
+      [
+        "send_words",
+        0.48982
+      ],
+      [
+        "at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >",
+        0.47491
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::sigmoid_kernel_cuda",
+        0.39469
+      ],
+      [
+        "compact75::gemv<1, 1536, false, 32, 1>",
+        0.36672
+      ],
+      [
+        "compact75::gemv<1, 6144, false, 16, 1>",
+        0.25574
+      ],
+      [
+        "compact75::gemv<1, 4096, false, 32, 1>",
+        0.21974
+      ],
+      [
+        "Memset ",
+        0.19516
+      ],
+      [
+        "mat<3072, false, false>",
+        0.19312
+      ],
+      [
+        "at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_internal_kernel<true, int, long>::operator",
+        0.18499
+      ],
+      [
+        "mat<3072, false, true>",
+        0.15994
+      ],
+      [
+        "mat<768, false, false>",
+        0.15104
+      ],
+      [
+        "at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_internal_kernel<false, at::native::OpaqueType<4>, long>::operator",
+        0.13757
+      ],
+      [
+        "prepare<64>",
+        0.12265
+      ],
+      [
+        "verify75::replace",
+        0.12227
+      ],
+      [
+        "route",
+        0.10918
+      ],
+      [
+        "conv",
+        0.09686
+      ],
+      [
+        "delta",
+        0.09197
+      ],
+      [
+        "at::native::_scatter_gather_elementwise_kernel<128, 8, at::native::_cuda_scatter_gather_internal_kernel<true, at::native::OpaqueType<4>, long>::operator",
+        0.09059
+      ],
+      [
+        "at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortHistogramKernel<at_cuda_detail::cub::detail::radix::policy_hub<long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long>::Policy1000, ",
+        0.08653
+      ],
+      [
+        "nano_attention::reduce_splits",
+        0.07789
+      ],
+      [
+        "at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator",
+        0.06963
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        0.05728
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        0.05174
+      ],
+      [
+        "at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda",
+        0.04294
+      ],
+      [
+        "gate_norm",
+        0.04135
+      ],
+      [
+        "Memcpy DtoH ",
+        0.04067
+      ],
+      [
+        "nano_decode::ln<3072, 3072>",
+        0.03952
+      ],
+      [
+        "nano_decode::score",
+        0.0344
+      ],
+      [
+        "l2",
+        0.03267
+      ],
+      [
+        "at_cuda_detail::cub::detail::scan::DeviceScanKernel<at_cuda_detail::cub::detail::scan::policy_hub<int, int, int, unsigned int, std::plus<int> >::Policy1000, int const*, int*, at_cuda_detail::cub::ScanTileState<int, true>, std::plus<int>, at_cuda_detail::cub::NullType, unsigned int, int, false, at_cuda_detail::cub::NullType>",
+        0.03209
+      ],
+      [
+        "at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >",
+        0.03114
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::reciprocal_kernel_cuda",
+        0.02921
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<2, at::native::CUDAFunctorOnSelf_add<long>, std::array<char*, 2ul> >",
+        0.02506
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::AUnaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 2ul> >",
+        0.02326
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<int>, std::array<char*, 3ul> >",
+        0.02298
+      ],
+      [
+        "at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortExclusiveSumKernel<at_cuda_detail::cub::detail::radix::policy_hub<long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long>::Policy1000, unsigned long long>",
+        0.02224
+      ],
+      [
+        "",
+        0.02154
+      ],
+      [
+        "at::native::unrolled_elementwise_kernel<at::native::CUDAFunctor_add<int>, std::array<char*, 3ul>, 4, TrivialOffsetCalculator<2, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithoutCast, at::native::memory::StoreWithoutCast>",
+        0.02038
+      ],
+      [
+        "at_cuda_detail::cub::detail::scan::DeviceScanInitKernel<at_cuda_detail::cub::ScanTileState<int, true> >",
+        0.01574
+      ],
+      [
+        "at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >",
+        0.00912
+      ],
+      [
+        "nano_decode::ln<128, 128>",
+        0.0088
+      ],
+      [
+        "nano_decode::save",
+        0.00842
+      ],
+      [
+        "nano_decode::unpack",
+        0.00736
+      ]
+    ]
+  }
+]

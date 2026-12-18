@@ -1,0 +1,342 @@
+{
+  "greedy": {
+    "input_tokens": 3840,
+    "cached": 0,
+    "prefix_reuse_pct": 0.0,
+    "output_tokens": 397,
+    "visible_tokens": 197,
+    "reasoning_tokens": 197,
+    "finish": "eos",
+    "ttft_ms": 1154.266,
+    "decode_ms": 4724.82,
+    "decode_tps": 83.813,
+    "sha256": "d607539587ffb80a174096a59aaa43e1fdf90d221b7954644f49b09ddb734717",
+    "expert_requests": 110880,
+    "expert_hits": 109144,
+    "expert_loads": 1736,
+    "expert_promotions": 1731,
+    "expert_hit_pct": 98.434
+  },
+  "rows": [
+    {
+      "setting": 0,
+      "input_tokens": 3840,
+      "cached": 3840,
+      "prefix_reuse_pct": 100.0,
+      "output_tokens": 397,
+      "visible_tokens": 197,
+      "reasoning_tokens": 197,
+      "finish": "eos",
+      "ttft_ms": 1.762,
+      "decode_ms": 2756.722,
+      "decode_tps": 143.649,
+      "sha256": "d607539587ffb80a174096a59aaa43e1fdf90d221b7954644f49b09ddb734717",
+      "mtp_depth": 5,
+      "lookup": [],
+      "mtp_policy": "cost",
+      "mtp_generated": 338,
+      "mtp_proposed_at": [
+        188,
+        105,
+        25,
+        2,
+        0
+      ],
+      "mtp_accepted_at": [
+        133,
+        57,
+        17,
+        1,
+        0
+      ],
+      "windows": 188,
+      "proposals": 320,
+      "accepted": 208,
+      "mtp_acceptance_pct": 65.0,
+      "mtp_window_ms": 14.6631,
+      "mtp_tokens_per_window": 2.1064,
+      "expert_requests": 142240,
+      "expert_hits": 141664,
+      "expert_loads": 556,
+      "expert_promotions": 547,
+      "expert_hit_pct": 99.595
+    },
+    {
+      "setting": 1,
+      "input_tokens": 3840,
+      "cached": 3840,
+      "prefix_reuse_pct": 100.0,
+      "output_tokens": 397,
+      "visible_tokens": 197,
+      "reasoning_tokens": 197,
+      "finish": "eos",
+      "ttft_ms": 1.709,
+      "decode_ms": 2695.017,
+      "decode_tps": 146.938,
+      "sha256": "d607539587ffb80a174096a59aaa43e1fdf90d221b7954644f49b09ddb734717",
+      "mtp_depth": 5,
+      "lookup": [
+        [
+          7,
+          true,
+          3,
+          3
+        ],
+        [
+          11,
+          true,
+          5,
+          3
+        ],
+        [
+          6,
+          true,
+          3,
+          3
+        ],
+        [
+          10,
+          true,
+          5,
+          3
+        ]
+      ],
+      "mtp_policy": "cost",
+      "mtp_generated": 341,
+      "mtp_proposed_at": [
+        186,
+        105,
+        28,
+        2,
+        2
+      ],
+      "mtp_accepted_at": [
+        132,
+        58,
+        20,
+        0,
+        0
+      ],
+      "windows": 186,
+      "proposals": 323,
+      "accepted": 210,
+      "mtp_acceptance_pct": 65.015,
+      "mtp_window_ms": 14.4888,
+      "mtp_tokens_per_window": 2.129,
+      "expert_requests": 142520,
+      "expert_hits": 142347,
+      "expert_loads": 163,
+      "expert_promotions": 154,
+      "expert_hit_pct": 99.879
+    },
+    {
+      "setting": 2,
+      "input_tokens": 3840,
+      "cached": 3840,
+      "prefix_reuse_pct": 100.0,
+      "output_tokens": 397,
+      "visible_tokens": 197,
+      "reasoning_tokens": 197,
+      "finish": "eos",
+      "ttft_ms": 1.557,
+      "decode_ms": 2699.037,
+      "decode_tps": 146.719,
+      "sha256": "d607539587ffb80a174096a59aaa43e1fdf90d221b7954644f49b09ddb734717",
+      "mtp_depth": 5,
+      "lookup": [
+        [
+          4,
+          true,
+          2,
+          2
+        ],
+        [
+          7,
+          true,
+          3,
+          3
+        ],
+        [
+          11,
+          true,
+          4,
+          3
+        ],
+        [
+          4,
+          true,
+          2,
+          0
+        ],
+        [
+          5,
+          true,
+          2,
+          1
+        ],
+        [
+          6,
+          true,
+          3,
+          3
+        ],
+        [
+          10,
+          true,
+          4,
+          3
+        ]
+      ],
+      "mtp_policy": "cost",
+      "mtp_generated": 342,
+      "mtp_proposed_at": [
+        187,
+        104,
+        27,
+        4,
+        0
+      ],
+      "mtp_accepted_at": [
+        132,
+        57,
+        19,
+        1,
+        0
+      ],
+      "windows": 187,
+      "proposals": 322,
+      "accepted": 209,
+      "mtp_acceptance_pct": 64.907,
+      "mtp_window_ms": 14.4328,
+      "mtp_tokens_per_window": 2.1176,
+      "expert_requests": 142520,
+      "expert_hits": 142401,
+      "expert_loads": 111,
+      "expert_promotions": 102,
+      "expert_hit_pct": 99.917
+    },
+    {
+      "setting": 3,
+      "input_tokens": 3840,
+      "cached": 3840,
+      "prefix_reuse_pct": 100.0,
+      "output_tokens": 397,
+      "visible_tokens": 197,
+      "reasoning_tokens": 197,
+      "finish": "eos",
+      "ttft_ms": 1.561,
+      "decode_ms": 2709.566,
+      "decode_tps": 146.149,
+      "sha256": "d607539587ffb80a174096a59aaa43e1fdf90d221b7954644f49b09ddb734717",
+      "mtp_depth": 5,
+      "lookup": [
+        [
+          4,
+          true,
+          3,
+          3
+        ],
+        [
+          9,
+          true,
+          5,
+          5
+        ],
+        [
+          4,
+          true,
+          3,
+          0
+        ],
+        [
+          5,
+          true,
+          3,
+          1
+        ],
+        [
+          6,
+          true,
+          5,
+          5
+        ],
+        [
+          12,
+          true,
+          5,
+          1
+        ]
+      ],
+      "mtp_policy": "cost",
+      "mtp_generated": 348,
+      "mtp_proposed_at": [
+        187,
+        105,
+        29,
+        3,
+        3
+      ],
+      "mtp_accepted_at": [
+        132,
+        55,
+        18,
+        2,
+        2
+      ],
+      "windows": 187,
+      "proposals": 327,
+      "accepted": 209,
+      "mtp_acceptance_pct": 63.914,
+      "mtp_window_ms": 14.4892,
+      "mtp_tokens_per_window": 2.1176,
+      "expert_requests": 143920,
+      "expert_hits": 143778,
+      "expert_loads": 133,
+      "expert_promotions": 123,
+      "expert_hit_pct": 99.901
+    },
+    {
+      "setting": 0,
+      "input_tokens": 3840,
+      "cached": 3840,
+      "prefix_reuse_pct": 100.0,
+      "output_tokens": 397,
+      "visible_tokens": 197,
+      "reasoning_tokens": 197,
+      "finish": "eos",
+      "ttft_ms": 1.566,
+      "decode_ms": 2703.54,
+      "decode_tps": 146.475,
+      "sha256": "d607539587ffb80a174096a59aaa43e1fdf90d221b7954644f49b09ddb734717",
+      "mtp_depth": 5,
+      "lookup": [],
+      "mtp_policy": "cost",
+      "mtp_generated": 337,
+      "mtp_proposed_at": [
+        188,
+        104,
+        25,
+        1,
+        0
+      ],
+      "mtp_accepted_at": [
+        133,
+        57,
+        17,
+        1,
+        0
+      ],
+      "windows": 188,
+      "proposals": 318,
+      "accepted": 208,
+      "mtp_acceptance_pct": 65.409,
+      "mtp_window_ms": 14.3803,
+      "mtp_tokens_per_window": 2.1064,
+      "expert_requests": 141680,
+      "expert_hits": 141568,
+      "expert_loads": 104,
+      "expert_promotions": 95,
+      "expert_hit_pct": 99.921
+    }
+  ]
+}

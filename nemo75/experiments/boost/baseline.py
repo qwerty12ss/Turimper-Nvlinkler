@@ -1,0 +1,7 @@
+load('measure')
+short=measure(3840,1,"probe_short")
+trace(short,"decode_short")
+trace(short,"prefill_short",1,True)
+print("short ready",free())
+long=measure(520192,3,"probe_long")
+trace(long,'decode_long')

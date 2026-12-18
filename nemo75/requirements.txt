@@ -1,0 +1,7 @@
+# The CUDA build of PyTorch is installed separately. See START.md.
+numpy==2.3.5
+safetensors==0.8.0
+mistral-common==1.13.1
+tiktoken==0.14.0
+pydantic==2.14.1
+huggingface-hub==2.3.0

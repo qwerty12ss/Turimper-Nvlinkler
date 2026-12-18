@@ -1,0 +1,50 @@
+{
+  "cap": 262144,
+  "part": 0.65,
+  "sha256": "0ff2854ce2c765c0fd011016a37e5b8157a2a767b2772bf8aa9d6c1e7c9577bc",
+  "cold": {
+    "text": "барбарис",
+    "input_tokens": 261632,
+    "cached": 0,
+    "output_tokens": 149,
+    "finish": "eos",
+    "ttft_ms": 113769.99,
+    "decode_ms": 1987.2,
+    "decode_tps": 74.477,
+    "sha256": "308f7ba34cfbf3389aa177ede611a784271add44f211e3a532e437b377c416d5",
+    "windows": 73,
+    "proposals": 120,
+    "accepted": 75,
+    "correct": true,
+    "prefill_tps": 2299.66
+  },
+  "warm": {
+    "text": "барбарис",
+    "input_tokens": 261632,
+    "cached": 261632,
+    "output_tokens": 149,
+    "finish": "eos",
+    "ttft_ms": 6.076,
+    "decode_ms": 1587.881,
+    "decode_tps": 93.206,
+    "sha256": "308f7ba34cfbf3389aa177ede611a784271add44f211e3a532e437b377c416d5",
+    "windows": 73,
+    "proposals": 120,
+    "accepted": 75,
+    "correct": true,
+    "prefill_tps": 0.0
+  },
+  "direct": {
+    "text": "барбарис",
+    "input_tokens": 261632,
+    "cached": 261632,
+    "output_tokens": 149,
+    "finish": "eos",
+    "ttft_ms": 5.89,
+    "decode_ms": 2077.283,
+    "decode_tps": 71.247,
+    "sha256": "308f7ba34cfbf3389aa177ede611a784271add44f211e3a532e437b377c416d5",
+    "correct": true,
+    "prefill_tps": 0.0
+  }
+}

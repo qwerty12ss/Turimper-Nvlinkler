@@ -1,0 +1,57 @@
+{
+  "cold": {
+    "text": "янтарь",
+    "input_tokens": 914,
+    "cached": 0,
+    "output_tokens": 55,
+    "finish": "eos",
+    "ttft_ms": 16827.772,
+    "decode_ms": 1007.029,
+    "decode_tps": 53.623,
+    "sha256": "af379bea03ad6b7790d3c935f53317bfb679f1268297ab7c531281b736ef2ece"
+  },
+  "repeat": {
+    "text": "янтарь",
+    "input_tokens": 914,
+    "cached": 914,
+    "output_tokens": 55,
+    "finish": "eos",
+    "ttft_ms": 2.562,
+    "decode_ms": 1014.53,
+    "decode_tps": 53.227,
+    "sha256": "af379bea03ad6b7790d3c935f53317bfb679f1268297ab7c531281b736ef2ece"
+  },
+  "different": {
+    "text": "сапфир",
+    "input_tokens": 913,
+    "cached": 0,
+    "output_tokens": 55,
+    "finish": "eos",
+    "ttft_ms": 17031.477,
+    "decode_ms": 1019.387,
+    "decode_tps": 52.973,
+    "sha256": "479ae1d6027c0fd9da9e35c9d15f51911004a3aa2cd328122ed3b003184c3ffc"
+  },
+  "limit": {
+    "text": "",
+    "input_tokens": 2047,
+    "cached": 0,
+    "output_tokens": 1,
+    "finish": "length",
+    "ttft_ms": 40356.83,
+    "decode_ms": 0.001,
+    "decode_tps": 0.0,
+    "sha256": "1b9334feece6ca2121e24cd36a7251aa37a2eed10a0a3533009030b9d65358b4"
+  },
+  "reset": {
+    "text": "56",
+    "input_tokens": 31,
+    "cached": 0,
+    "output_tokens": 48,
+    "finish": "eos",
+    "ttft_ms": 503.584,
+    "decode_ms": 853.77,
+    "decode_tps": 55.05,
+    "sha256": "28e214d1f0a6bceb924a73a2fe30d1930a4fef7c793e39ba861ffef00dd722ba"
+  }
+}

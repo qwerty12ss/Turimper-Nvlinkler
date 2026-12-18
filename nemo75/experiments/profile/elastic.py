@@ -1,0 +1,8 @@
+run('experiments/profile/elastic_support.py')
+change(304)
+bp.prefill(m,session.encode(docs*2,'low')[:128])
+elastic_rows=short_compare([304,312,304], 'elastic304',loops=3)
+elastic_decode([304,312,304])
+trace_prompt(1337,'elastic1337')
+trace_prompt(3840,'elastic3840')
+run('experiments/profile/gather.py')

@@ -1,0 +1,112 @@
+[
+  {
+    "size": 512,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 0.6785629109999718,
+    "tps": 754.5357868815516,
+    "missing": 3028,
+    "offloaded": 6272,
+    "coverage": 0.48278
+  },
+  {
+    "size": 512,
+    "trial": 0,
+    "mode": "ahead",
+    "seconds": 0.6649296519999552,
+    "tps": 770.0062682721727,
+    "missing": 3028,
+    "offloaded": 6272,
+    "coverage": 0.48278
+  },
+  {
+    "size": 1024,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 0.844216024999696,
+    "tps": 1212.9596805513954,
+    "missing": 3677,
+    "offloaded": 6272,
+    "coverage": 0.58626
+  },
+  {
+    "size": 1024,
+    "trial": 0,
+    "mode": "ahead",
+    "seconds": 0.8213791499993022,
+    "tps": 1246.683702649221,
+    "missing": 3677,
+    "offloaded": 6272,
+    "coverage": 0.58626
+  },
+  {
+    "size": 1337,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 0.8962231039995459,
+    "tps": 1491.8160378073421,
+    "missing": 3858,
+    "offloaded": 6272,
+    "coverage": 0.61511
+  },
+  {
+    "size": 1337,
+    "trial": 0,
+    "mode": "ahead",
+    "seconds": 0.898250979000295,
+    "tps": 1488.4481411732042,
+    "missing": 3858,
+    "offloaded": 6272,
+    "coverage": 0.61511
+  },
+  {
+    "size": 2048,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 1.0432217460001993,
+    "tps": 1963.1492612689542,
+    "missing": 4147,
+    "offloaded": 6272,
+    "coverage": 0.66119
+  },
+  {
+    "size": 2048,
+    "trial": 0,
+    "mode": "ahead",
+    "seconds": 1.0123830470001849,
+    "tps": 2022.949718556109,
+    "missing": 4147,
+    "offloaded": 6272,
+    "coverage": 0.66119
+  },
+  {
+    "size": 3072,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 1.2227983359998689,
+    "tps": 2512.2703470871666,
+    "missing": 4453,
+    "offloaded": 6272,
+    "coverage": 0.70998
+  },
+  {
+    "size": 3072,
+    "trial": 0,
+    "mode": "ahead",
+    "seconds": 1.2398456399996576,
+    "tps": 2477.727791986145,
+    "missing": 4453,
+    "offloaded": 6272,
+    "coverage": 0.70998
+  },
+  {
+    "size": 4095,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 1.3574100240002736,
+    "tps": 3016.7745394512976,
+    "missing": 4674,
+    "offloaded": 6272,
+    "coverage": 0.74522
+  }
+]

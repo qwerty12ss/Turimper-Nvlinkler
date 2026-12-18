@@ -1,0 +1,238 @@
+{
+  "compare_long": [
+    {
+      "mask": 0,
+      "mtp_depth": 2,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 112.981,
+      "expert_hit": 97.717,
+      "accepted": 74.161,
+      "ms": 17.6095
+    },
+    {
+      "mask": 0,
+      "mtp_depth": 5,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 113.712,
+      "expert_hit": 97.713,
+      "accepted": 72.275,
+      "ms": 18.5463
+    },
+    {
+      "mask": 1,
+      "mtp_depth": 2,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 112.779,
+      "expert_hit": 97.747,
+      "accepted": 74.052,
+      "ms": 17.6412
+    },
+    {
+      "mask": 1,
+      "mtp_depth": 5,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 113.949,
+      "expert_hit": 97.72,
+      "accepted": 72.349,
+      "ms": 18.5847
+    },
+    {
+      "mask": 2,
+      "mtp_depth": 2,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 114.661,
+      "expert_hit": 97.753,
+      "accepted": 73.418,
+      "ms": 17.8388
+    },
+    {
+      "mask": 2,
+      "mtp_depth": 5,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 114.194,
+      "expert_hit": 97.698,
+      "accepted": 72.275,
+      "ms": 18.4591
+    },
+    {
+      "mask": 3,
+      "mtp_depth": 2,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 114.468,
+      "expert_hit": 97.755,
+      "accepted": 73.315,
+      "ms": 17.8686
+    },
+    {
+      "mask": 3,
+      "mtp_depth": 5,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 115.477,
+      "expert_hit": 97.727,
+      "accepted": 72.289,
+      "ms": 18.3763
+    }
+  ],
+  "compare_slots": [
+    {
+      "slots": 272,
+      "mtp_depth": 2,
+      "calls": 1,
+      "tokens": 511,
+      "tps": 104.297,
+      "expert_hit": 96.199,
+      "accepted": 70.796,
+      "ms": 18.0772
+    },
+    {
+      "slots": 272,
+      "mtp_depth": 5,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 109.782,
+      "expert_hit": 95.995,
+      "accepted": 72.969,
+      "ms": 19.6377
+    },
+    {
+      "slots": 288,
+      "mtp_depth": 2,
+      "calls": 1,
+      "tokens": 511,
+      "tps": 112.45,
+      "expert_hit": 97.263,
+      "accepted": 73.775,
+      "ms": 17.8313
+    },
+    {
+      "slots": 288,
+      "mtp_depth": 5,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 113.714,
+      "expert_hit": 97.06,
+      "accepted": 72.185,
+      "ms": 18.839
+    },
+    {
+      "slots": 296,
+      "mtp_depth": 2,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 115.55,
+      "expert_hit": 97.751,
+      "accepted": 73.389,
+      "ms": 17.7726
+    },
+    {
+      "slots": 296,
+      "mtp_depth": 5,
+      "calls": 4,
+      "tokens": 2044,
+      "tps": 115.412,
+      "expert_hit": 97.649,
+      "accepted": 71.702,
+      "ms": 18.5219
+    }
+  ],
+  "shifted": [
+    {
+      "d": 0,
+      "slots": 296,
+      "mtp_depth": 2,
+      "calls": 1,
+      "tokens": 511,
+      "tps": 115.489,
+      "expert_hit": 97.748,
+      "accepted": 73.389,
+      "ms": 17.7814
+    },
+    {
+      "d": 0,
+      "slots": 296,
+      "mtp_depth": 5,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 116.498,
+      "expert_hit": 97.694,
+      "accepted": 71.728,
+      "ms": 18.5237
+    },
+    {
+      "d": 1,
+      "slots": 296,
+      "mtp_depth": 2,
+      "calls": 1,
+      "tokens": 511,
+      "tps": 115.454,
+      "expert_hit": 97.749,
+      "accepted": 73.389,
+      "ms": 17.7868
+    },
+    {
+      "d": 1,
+      "slots": 296,
+      "mtp_depth": 5,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 116.057,
+      "expert_hit": 97.695,
+      "accepted": 71.597,
+      "ms": 18.5544
+    },
+    {
+      "d": 1,
+      "slots": 300,
+      "mtp_depth": 2,
+      "calls": 1,
+      "tokens": 511,
+      "tps": 116.062,
+      "expert_hit": 97.946,
+      "accepted": 72.981,
+      "ms": 17.6933
+    },
+    {
+      "d": 1,
+      "slots": 300,
+      "mtp_depth": 5,
+      "calls": 1,
+      "tokens": 511,
+      "tps": 117.269,
+      "expert_hit": 97.9,
+      "accepted": 71.615,
+      "ms": 18.4792
+    },
+    {
+      "d": 1,
+      "slots": 304,
+      "mtp_depth": 2,
+      "calls": 1,
+      "tokens": 511,
+      "tps": 116.24,
+      "expert_hit": 97.968,
+      "accepted": 72.981,
+      "ms": 17.6665
+    },
+    {
+      "d": 1,
+      "slots": 304,
+      "mtp_depth": 5,
+      "calls": 2,
+      "tokens": 1022,
+      "tps": 118.17,
+      "expert_hit": 98.035,
+      "accepted": 71.171,
+      "ms": 18.4559
+    }
+  ],
+  "suite_short": null,
+  "suite_long": null
+}

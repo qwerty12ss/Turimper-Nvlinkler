@@ -1,0 +1,968 @@
+[
+  {
+    "mode": 0,
+    "n": 4,
+    "trial": 0,
+    "ttft_ms": 162.189,
+    "tps": 24.66,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20102,
+        "reserved": 20354,
+        "free": 1218
+      },
+      {
+        "live": 19290,
+        "peak": 19988,
+        "reserved": 20246,
+        "free": 1330
+      }
+    ],
+    "different": [],
+    "sha256": "da3433df78d25bc49fcf3b4d18369983c49b644838d3ddb7b9baf5ef5feb38ef"
+  },
+  {
+    "mode": 1,
+    "n": 4,
+    "trial": 0,
+    "ttft_ms": 176.172,
+    "tps": 22.71,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20102,
+        "reserved": 20354,
+        "free": 1218
+      },
+      {
+        "live": 19290,
+        "peak": 19988,
+        "reserved": 20246,
+        "free": 1330
+      }
+    ],
+    "different": [],
+    "sha256": "da3433df78d25bc49fcf3b4d18369983c49b644838d3ddb7b9baf5ef5feb38ef"
+  },
+  {
+    "mode": 0,
+    "n": 64,
+    "trial": 0,
+    "ttft_ms": 193.963,
+    "tps": 329.96,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20102,
+        "reserved": 20354,
+        "free": 1218
+      },
+      {
+        "live": 19290,
+        "peak": 19988,
+        "reserved": 20246,
+        "free": 1330
+      }
+    ],
+    "different": [],
+    "sha256": "15a8f5d0d8ed08e79c48d62f1c22f9ccbf9073757cdf47a7a18f546cb2d06c3c"
+  },
+  {
+    "mode": 1,
+    "n": 64,
+    "trial": 0,
+    "ttft_ms": 178.322,
+    "tps": 358.9,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20102,
+        "reserved": 20354,
+        "free": 1218
+      },
+      {
+        "live": 19290,
+        "peak": 19988,
+        "reserved": 20246,
+        "free": 1330
+      }
+    ],
+    "different": [],
+    "sha256": "15a8f5d0d8ed08e79c48d62f1c22f9ccbf9073757cdf47a7a18f546cb2d06c3c"
+  },
+  {
+    "mode": 0,
+    "n": 256,
+    "trial": 0,
+    "ttft_ms": 298.506,
+    "tps": 857.61,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20102,
+        "reserved": 20356,
+        "free": 1216
+      },
+      {
+        "live": 19290,
+        "peak": 19988,
+        "reserved": 20246,
+        "free": 1330
+      }
+    ],
+    "different": [],
+    "sha256": "4ddae51f251a24230c0cc572b6f6d302a39e6b61ed94c86d2449a13d7bb7eb9f"
+  },
+  {
+    "mode": 1,
+    "n": 256,
+    "trial": 0,
+    "ttft_ms": 281.401,
+    "tps": 909.73,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20102,
+        "reserved": 20356,
+        "free": 1216
+      },
+      {
+        "live": 19290,
+        "peak": 19988,
+        "reserved": 20246,
+        "free": 1330
+      }
+    ],
+    "different": [],
+    "sha256": "4ddae51f251a24230c0cc572b6f6d302a39e6b61ed94c86d2449a13d7bb7eb9f"
+  },
+  {
+    "mode": 0,
+    "n": 512,
+    "trial": 0,
+    "ttft_ms": 375.448,
+    "tps": 1363.71,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20102,
+        "reserved": 20356,
+        "free": 1216
+      },
+      {
+        "live": 19290,
+        "peak": 19988,
+        "reserved": 20246,
+        "free": 1330
+      }
+    ],
+    "different": [],
+    "sha256": "9272f5bdb39cc760c20db0b7b84468351f0dc5500a15d5558a84347d264bbf11"
+  },
+  {
+    "mode": 1,
+    "n": 512,
+    "trial": 0,
+    "ttft_ms": 362.446,
+    "tps": 1412.63,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20102,
+        "reserved": 20356,
+        "free": 1216
+      },
+      {
+        "live": 19290,
+        "peak": 19988,
+        "reserved": 20246,
+        "free": 1330
+      }
+    ],
+    "different": [],
+    "sha256": "9272f5bdb39cc760c20db0b7b84468351f0dc5500a15d5558a84347d264bbf11"
+  },
+  {
+    "mode": 0,
+    "n": 1024,
+    "trial": 0,
+    "ttft_ms": 503.961,
+    "tps": 2031.9,
+    "mem": [
+      {
+        "live": 19418,
+        "peak": 20102,
+        "reserved": 20370,
+        "free": 1202
+      },
+      {
+        "live": 19305,
+        "peak": 19988,
+        "reserved": 20262,
+        "free": 1314
+      }
+    ],
+    "different": [],
+    "sha256": "d1324e7a0fbb9b3fd1a02d7168f44f76be742d4681f5331c84f3a77fae5a45bd"
+  },
+  {
+    "mode": 1,
+    "n": 1024,
+    "trial": 0,
+    "ttft_ms": 484.288,
+    "tps": 2114.44,
+    "mem": [
+      {
+        "live": 19418,
+        "peak": 20102,
+        "reserved": 20370,
+        "free": 1202
+      },
+      {
+        "live": 19305,
+        "peak": 19988,
+        "reserved": 20262,
+        "free": 1314
+      }
+    ],
+    "different": [],
+    "sha256": "d1324e7a0fbb9b3fd1a02d7168f44f76be742d4681f5331c84f3a77fae5a45bd"
+  },
+  {
+    "mode": 0,
+    "n": 1337,
+    "trial": 0,
+    "ttft_ms": 548.002,
+    "tps": 2439.77,
+    "mem": [
+      {
+        "live": 19433,
+        "peak": 20102,
+        "reserved": 20388,
+        "free": 1184
+      },
+      {
+        "live": 19320,
+        "peak": 19988,
+        "reserved": 20280,
+        "free": 1296
+      }
+    ],
+    "different": [],
+    "sha256": "15dde88d513551e16cfeb84abd9796c393c9f1d463362d8312e1a90510a2f3ab"
+  },
+  {
+    "mode": 1,
+    "n": 1337,
+    "trial": 0,
+    "ttft_ms": 540.194,
+    "tps": 2475.04,
+    "mem": [
+      {
+        "live": 19433,
+        "peak": 20195,
+        "reserved": 20484,
+        "free": 1088
+      },
+      {
+        "live": 19320,
+        "peak": 20075,
+        "reserved": 20376,
+        "free": 1200
+      }
+    ],
+    "different": [],
+    "sha256": "15dde88d513551e16cfeb84abd9796c393c9f1d463362d8312e1a90510a2f3ab"
+  },
+  {
+    "mode": 0,
+    "n": 2048,
+    "trial": 0,
+    "ttft_ms": 682.547,
+    "tps": 3000.53,
+    "mem": [
+      {
+        "live": 19537,
+        "peak": 20278,
+        "reserved": 20782,
+        "free": 790
+      },
+      {
+        "live": 19405,
+        "peak": 20138,
+        "reserved": 20674,
+        "free": 902
+      }
+    ],
+    "different": [],
+    "sha256": "30ab0171aa96db1c445bbd750cbd7aa48519c1b5b3a21217d0f70a5112e30f9d"
+  },
+  {
+    "mode": 1,
+    "n": 2048,
+    "trial": 0,
+    "ttft_ms": 689.338,
+    "tps": 2970.97,
+    "mem": [
+      {
+        "live": 19537,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19405,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "30ab0171aa96db1c445bbd750cbd7aa48519c1b5b3a21217d0f70a5112e30f9d"
+  },
+  {
+    "mode": 1,
+    "n": 4,
+    "trial": 1,
+    "ttft_ms": 167.142,
+    "tps": 23.93,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "da3433df78d25bc49fcf3b4d18369983c49b644838d3ddb7b9baf5ef5feb38ef"
+  },
+  {
+    "mode": 0,
+    "n": 4,
+    "trial": 1,
+    "ttft_ms": 152.398,
+    "tps": 26.25,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "da3433df78d25bc49fcf3b4d18369983c49b644838d3ddb7b9baf5ef5feb38ef"
+  },
+  {
+    "mode": 1,
+    "n": 64,
+    "trial": 1,
+    "ttft_ms": 177.09,
+    "tps": 361.4,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "15a8f5d0d8ed08e79c48d62f1c22f9ccbf9073757cdf47a7a18f546cb2d06c3c"
+  },
+  {
+    "mode": 0,
+    "n": 64,
+    "trial": 1,
+    "ttft_ms": 188.382,
+    "tps": 339.74,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "15a8f5d0d8ed08e79c48d62f1c22f9ccbf9073757cdf47a7a18f546cb2d06c3c"
+  },
+  {
+    "mode": 1,
+    "n": 256,
+    "trial": 1,
+    "ttft_ms": 275.554,
+    "tps": 929.04,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "4ddae51f251a24230c0cc572b6f6d302a39e6b61ed94c86d2449a13d7bb7eb9f"
+  },
+  {
+    "mode": 0,
+    "n": 256,
+    "trial": 1,
+    "ttft_ms": 290.772,
+    "tps": 880.41,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "4ddae51f251a24230c0cc572b6f6d302a39e6b61ed94c86d2449a13d7bb7eb9f"
+  },
+  {
+    "mode": 1,
+    "n": 512,
+    "trial": 1,
+    "ttft_ms": 360.211,
+    "tps": 1421.39,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "9272f5bdb39cc760c20db0b7b84468351f0dc5500a15d5558a84347d264bbf11"
+  },
+  {
+    "mode": 0,
+    "n": 512,
+    "trial": 1,
+    "ttft_ms": 368.195,
+    "tps": 1390.57,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "9272f5bdb39cc760c20db0b7b84468351f0dc5500a15d5558a84347d264bbf11"
+  },
+  {
+    "mode": 1,
+    "n": 1024,
+    "trial": 1,
+    "ttft_ms": 484.307,
+    "tps": 2114.36,
+    "mem": [
+      {
+        "live": 19418,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19305,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "d1324e7a0fbb9b3fd1a02d7168f44f76be742d4681f5331c84f3a77fae5a45bd"
+  },
+  {
+    "mode": 0,
+    "n": 1024,
+    "trial": 1,
+    "ttft_ms": 487.085,
+    "tps": 2102.3,
+    "mem": [
+      {
+        "live": 19418,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19305,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "d1324e7a0fbb9b3fd1a02d7168f44f76be742d4681f5331c84f3a77fae5a45bd"
+  },
+  {
+    "mode": 1,
+    "n": 1337,
+    "trial": 1,
+    "ttft_ms": 534.933,
+    "tps": 2499.38,
+    "mem": [
+      {
+        "live": 19433,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19320,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "15dde88d513551e16cfeb84abd9796c393c9f1d463362d8312e1a90510a2f3ab"
+  },
+  {
+    "mode": 0,
+    "n": 1337,
+    "trial": 1,
+    "ttft_ms": 537.839,
+    "tps": 2485.87,
+    "mem": [
+      {
+        "live": 19433,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19320,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "15dde88d513551e16cfeb84abd9796c393c9f1d463362d8312e1a90510a2f3ab"
+  },
+  {
+    "mode": 1,
+    "n": 2048,
+    "trial": 1,
+    "ttft_ms": 691.244,
+    "tps": 2962.77,
+    "mem": [
+      {
+        "live": 19537,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19405,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "30ab0171aa96db1c445bbd750cbd7aa48519c1b5b3a21217d0f70a5112e30f9d"
+  },
+  {
+    "mode": 0,
+    "n": 2048,
+    "trial": 1,
+    "ttft_ms": 676.866,
+    "tps": 3025.71,
+    "mem": [
+      {
+        "live": 19537,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19405,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "30ab0171aa96db1c445bbd750cbd7aa48519c1b5b3a21217d0f70a5112e30f9d"
+  },
+  {
+    "mode": 0,
+    "n": 4,
+    "trial": 2,
+    "ttft_ms": 152.109,
+    "tps": 26.3,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "da3433df78d25bc49fcf3b4d18369983c49b644838d3ddb7b9baf5ef5feb38ef"
+  },
+  {
+    "mode": 1,
+    "n": 4,
+    "trial": 2,
+    "ttft_ms": 160.425,
+    "tps": 24.93,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "da3433df78d25bc49fcf3b4d18369983c49b644838d3ddb7b9baf5ef5feb38ef"
+  },
+  {
+    "mode": 0,
+    "n": 64,
+    "trial": 2,
+    "ttft_ms": 188.238,
+    "tps": 339.99,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "15a8f5d0d8ed08e79c48d62f1c22f9ccbf9073757cdf47a7a18f546cb2d06c3c"
+  },
+  {
+    "mode": 1,
+    "n": 64,
+    "trial": 2,
+    "ttft_ms": 179.777,
+    "tps": 356.0,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "15a8f5d0d8ed08e79c48d62f1c22f9ccbf9073757cdf47a7a18f546cb2d06c3c"
+  },
+  {
+    "mode": 0,
+    "n": 256,
+    "trial": 2,
+    "ttft_ms": 292.355,
+    "tps": 875.65,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "4ddae51f251a24230c0cc572b6f6d302a39e6b61ed94c86d2449a13d7bb7eb9f"
+  },
+  {
+    "mode": 1,
+    "n": 256,
+    "trial": 2,
+    "ttft_ms": 276.601,
+    "tps": 925.52,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "4ddae51f251a24230c0cc572b6f6d302a39e6b61ed94c86d2449a13d7bb7eb9f"
+  },
+  {
+    "mode": 0,
+    "n": 512,
+    "trial": 2,
+    "ttft_ms": 376.621,
+    "tps": 1359.46,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "9272f5bdb39cc760c20db0b7b84468351f0dc5500a15d5558a84347d264bbf11"
+  },
+  {
+    "mode": 1,
+    "n": 512,
+    "trial": 2,
+    "ttft_ms": 388.349,
+    "tps": 1318.4,
+    "mem": [
+      {
+        "live": 19403,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19290,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "9272f5bdb39cc760c20db0b7b84468351f0dc5500a15d5558a84347d264bbf11"
+  },
+  {
+    "mode": 0,
+    "n": 1024,
+    "trial": 2,
+    "ttft_ms": 486.92,
+    "tps": 2103.01,
+    "mem": [
+      {
+        "live": 19418,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19305,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "d1324e7a0fbb9b3fd1a02d7168f44f76be742d4681f5331c84f3a77fae5a45bd"
+  },
+  {
+    "mode": 1,
+    "n": 1024,
+    "trial": 2,
+    "ttft_ms": 480.59,
+    "tps": 2130.72,
+    "mem": [
+      {
+        "live": 19418,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19305,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "d1324e7a0fbb9b3fd1a02d7168f44f76be742d4681f5331c84f3a77fae5a45bd"
+  },
+  {
+    "mode": 0,
+    "n": 1337,
+    "trial": 2,
+    "ttft_ms": 536.146,
+    "tps": 2493.72,
+    "mem": [
+      {
+        "live": 19433,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19320,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "15dde88d513551e16cfeb84abd9796c393c9f1d463362d8312e1a90510a2f3ab"
+  },
+  {
+    "mode": 1,
+    "n": 1337,
+    "trial": 2,
+    "ttft_ms": 533.848,
+    "tps": 2504.46,
+    "mem": [
+      {
+        "live": 19433,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19320,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "15dde88d513551e16cfeb84abd9796c393c9f1d463362d8312e1a90510a2f3ab"
+  },
+  {
+    "mode": 0,
+    "n": 2048,
+    "trial": 2,
+    "ttft_ms": 676.439,
+    "tps": 3027.62,
+    "mem": [
+      {
+        "live": 19537,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19405,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "30ab0171aa96db1c445bbd750cbd7aa48519c1b5b3a21217d0f70a5112e30f9d"
+  },
+  {
+    "mode": 1,
+    "n": 2048,
+    "trial": 2,
+    "ttft_ms": 687.087,
+    "tps": 2980.7,
+    "mem": [
+      {
+        "live": 19537,
+        "peak": 20432,
+        "reserved": 20928,
+        "free": 644
+      },
+      {
+        "live": 19405,
+        "peak": 20291,
+        "reserved": 20820,
+        "free": 756
+      }
+    ],
+    "different": [],
+    "sha256": "30ab0171aa96db1c445bbd750cbd7aa48519c1b5b3a21217d0f70a5112e30f9d"
+  }
+]

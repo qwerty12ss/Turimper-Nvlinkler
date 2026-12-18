@@ -1,0 +1,50 @@
+[
+  {
+    "gpu": 0,
+    "width": 1,
+    "unique": 4061,
+    "identical": true,
+    "original": 1.47983,
+    "lossless": 2.04501
+  },
+  {
+    "gpu": 0,
+    "width": 2,
+    "unique": 4061,
+    "identical": true,
+    "original": 1.48645,
+    "lossless": 2.48209
+  },
+  {
+    "gpu": 0,
+    "width": 3,
+    "unique": 4061,
+    "identical": true,
+    "original": 1.54169,
+    "lossless": 2.85073
+  },
+  {
+    "gpu": 1,
+    "width": 1,
+    "unique": 4081,
+    "identical": true,
+    "original": 1.4794,
+    "lossless": 2.0693
+  },
+  {
+    "gpu": 1,
+    "width": 2,
+    "unique": 4081,
+    "identical": true,
+    "original": 1.4868,
+    "lossless": 2.53136
+  },
+  {
+    "gpu": 1,
+    "width": 3,
+    "unique": 4081,
+    "identical": true,
+    "original": 1.56377,
+    "lossless": 2.90636
+  }
+]

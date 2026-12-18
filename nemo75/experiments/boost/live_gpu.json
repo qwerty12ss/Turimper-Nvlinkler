@@ -1,0 +1,68 @@
+{
+  "greedy": {
+    "3": {
+      "samples": 24,
+      "power_W": 217.13,
+      "peak_temperature_C": 52.0,
+      "avg_clock_MHz": 1895.0,
+      "min_free_MiB": 553.0,
+      "avg_util_pct": 77.71,
+      "memory_active_pct": 65.92,
+      "memory_clock_MHz": 6800.0
+    },
+    "4": {
+      "samples": 24,
+      "power_W": 219.03,
+      "peak_temperature_C": 63.0,
+      "avg_clock_MHz": 1808.8,
+      "min_free_MiB": 273.0,
+      "avg_util_pct": 77.83,
+      "memory_active_pct": 65.83,
+      "memory_clock_MHz": 6800.0
+    }
+  },
+  "prefill": {
+    "3": {
+      "samples": 194,
+      "power_W": 189.06,
+      "peak_temperature_C": 52.0,
+      "avg_clock_MHz": 1657.2,
+      "min_free_MiB": 1299.0,
+      "avg_util_pct": 80.46,
+      "memory_active_pct": 42.32,
+      "memory_clock_MHz": 6800.0
+    },
+    "4": {
+      "samples": 194,
+      "power_W": 202.75,
+      "peak_temperature_C": 63.0,
+      "avg_clock_MHz": 1563.5,
+      "min_free_MiB": 1013.0,
+      "avg_util_pct": 82.18,
+      "memory_active_pct": 40.81,
+      "memory_clock_MHz": 6800.0
+    }
+  },
+  "speculative": {
+    "3": {
+      "samples": 105,
+      "power_W": 216.37,
+      "peak_temperature_C": 53.0,
+      "avg_clock_MHz": 1811.9,
+      "min_free_MiB": 553.0,
+      "avg_util_pct": 85.6,
+      "memory_active_pct": 67.3,
+      "memory_clock_MHz": 6800.0
+    },
+    "4": {
+      "samples": 105,
+      "power_W": 218.37,
+      "peak_temperature_C": 64.0,
+      "avg_clock_MHz": 1707.6,
+      "min_free_MiB": 273.0,
+      "avg_util_pct": 83.44,
+      "memory_active_pct": 65.45,
+      "memory_clock_MHz": 6800.0
+    }
+  }
+}

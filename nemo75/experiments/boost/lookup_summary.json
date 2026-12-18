@@ -1,0 +1,86 @@
+{
+  "short": [
+    {
+      "setting": 0,
+      "calls": 16,
+      "decode_tps": 133.35,
+      "acceptance_pct": 57.873,
+      "window_ms": 14.3872,
+      "found": 0,
+      "accepted": 0,
+      "proposed": 0
+    },
+    {
+      "setting": 1,
+      "calls": 8,
+      "decode_tps": 134.492,
+      "acceptance_pct": 57.703,
+      "window_ms": 14.348,
+      "found": 18,
+      "accepted": 55,
+      "proposed": 68
+    },
+    {
+      "setting": 2,
+      "calls": 8,
+      "decode_tps": 133.892,
+      "acceptance_pct": 57.467,
+      "window_ms": 14.3218,
+      "found": 36,
+      "accepted": 78,
+      "proposed": 104
+    },
+    {
+      "setting": 3,
+      "calls": 8,
+      "decode_tps": 134.108,
+      "acceptance_pct": 57.092,
+      "window_ms": 14.3751,
+      "found": 36,
+      "accepted": 83,
+      "proposed": 142
+    }
+  ],
+  "long": [
+    {
+      "setting": 0,
+      "calls": 2,
+      "decode_tps": 119.088,
+      "acceptance_pct": 69.889,
+      "window_ms": 17.6561,
+      "found": 0,
+      "accepted": 0,
+      "proposed": 0
+    },
+    {
+      "setting": 1,
+      "calls": 1,
+      "decode_tps": 120.267,
+      "acceptance_pct": 69.565,
+      "window_ms": 18.0486,
+      "found": 15,
+      "accepted": 45,
+      "proposed": 59
+    },
+    {
+      "setting": 2,
+      "calls": 1,
+      "decode_tps": 118.883,
+      "acceptance_pct": 68.631,
+      "window_ms": 17.8609,
+      "found": 41,
+      "accepted": 75,
+      "proposed": 111
+    },
+    {
+      "setting": 3,
+      "calls": 1,
+      "decode_tps": 118.422,
+      "acceptance_pct": 67.579,
+      "window_ms": 17.9866,
+      "found": 36,
+      "accepted": 77,
+      "proposed": 134
+    }
+  ]
+}

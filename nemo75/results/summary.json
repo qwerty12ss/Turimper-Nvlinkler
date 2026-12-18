@@ -1,0 +1,32 @@
+{
+  "cold": {
+    "decode_tps": 54.862,
+    "ttft_ms": 482.44,
+    "hit": 0.977
+  },
+  "eager": {
+    "decode_tps": 55.305,
+    "ttft_ms": 464.67,
+    "hit": 0.977
+  },
+  "graph": {
+    "decode_tps": 54.879,
+    "ttft_ms": 471.44,
+    "hit": 0.977
+  },
+  "repeat": {
+    "decode_tps": 54.924,
+    "ttft_ms": 1.1,
+    "hit": 0.9692
+  },
+  "serial": {
+    "decode_tps": 52.889,
+    "ttft_ms": 489.01,
+    "hit": 0.977
+  },
+  "unprofiled": {
+    "decode_tps": 37.491,
+    "ttft_ms": 733.11,
+    "hit": 0.7323
+  }
+}

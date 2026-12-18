@@ -1,0 +1,650 @@
+[
+  {
+    "input_tokens": 1337,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 789.688,
+    "decode_ms": 1148.765,
+    "decode_tps": 110.553,
+    "sha256": "e5527d24bc580f9d9928f0270ec64fcec7ef0aa0a01af1668019e96e48bceef4",
+    "windows": 72,
+    "proposals": 92,
+    "accepted": 55,
+    "trial": 0,
+    "previous": 320,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19807,
+        "peak": 20476,
+        "reserved": 20732,
+        "free": 840
+      },
+      {
+        "live": 19696,
+        "peak": 20358,
+        "reserved": 20626,
+        "free": 952
+      }
+    ],
+    "stats": [
+      641,
+      45920,
+      641
+    ],
+    "prefill_tps": 1693.07
+  },
+  {
+    "input_tokens": 2048,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 763.529,
+    "decode_ms": 1213.657,
+    "decode_tps": 104.642,
+    "sha256": "7c2c71c0077e40c4d6bb747b34d656a901f287331abe76b3c123333f917f837c",
+    "windows": 76,
+    "proposals": 101,
+    "accepted": 51,
+    "trial": 0,
+    "previous": 336,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19911,
+        "peak": 20665,
+        "reserved": 21064,
+        "free": 508
+      },
+      {
+        "live": 19781,
+        "peak": 20528,
+        "reserved": 20958,
+        "free": 620
+      }
+    ],
+    "stats": [
+      262,
+      49560,
+      262
+    ],
+    "prefill_tps": 2682.28
+  },
+  {
+    "input_tokens": 3840,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 1436.061,
+    "decode_ms": 1094.778,
+    "decode_tps": 116.005,
+    "sha256": "75ac3ac75eefe60564f345972afef9e65242c1c035d134363ca184b9885475d2",
+    "windows": 65,
+    "proposals": 91,
+    "accepted": 61,
+    "trial": 0,
+    "previous": 336,
+    "slots": 320,
+    "mem": [
+      {
+        "live": 19299,
+        "peak": 20299,
+        "reserved": 20776,
+        "free": 796
+      },
+      {
+        "live": 19170,
+        "peak": 20154,
+        "reserved": 20676,
+        "free": 902
+      }
+    ],
+    "stats": [
+      594,
+      43960,
+      594
+    ],
+    "prefill_tps": 2673.98
+  },
+  {
+    "input_tokens": 4096,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 1228.608,
+    "decode_ms": 1165.89,
+    "decode_tps": 108.93,
+    "sha256": "b5415bc1162a60c3d0afdab98d709b430c259297e737cb5b2d6b382e0604d1ae",
+    "windows": 71,
+    "proposals": 98,
+    "accepted": 55,
+    "trial": 0,
+    "previous": 320,
+    "slots": 320,
+    "mem": [
+      {
+        "live": 19299,
+        "peak": 20330,
+        "reserved": 21226,
+        "free": 346
+      },
+      {
+        "live": 19170,
+        "peak": 20185,
+        "reserved": 21126,
+        "free": 450
+      }
+    ],
+    "stats": [
+      408,
+      47600,
+      408
+    ],
+    "prefill_tps": 3333.85
+  },
+  {
+    "input_tokens": 1024,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 778.884,
+    "decode_ms": 1122.987,
+    "decode_tps": 113.091,
+    "sha256": "654e82bff351323f58ef19e981561f29a16ca3ee99318705a8f3c684a3013572",
+    "windows": 73,
+    "proposals": 89,
+    "accepted": 53,
+    "trial": 0,
+    "previous": 320,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19792,
+        "peak": 20343,
+        "reserved": 20572,
+        "free": 1000
+      },
+      {
+        "live": 19681,
+        "peak": 20227,
+        "reserved": 20470,
+        "free": 1106
+      }
+    ],
+    "stats": [
+      318,
+      45640,
+      318
+    ],
+    "prefill_tps": 1314.7
+  },
+  {
+    "input_tokens": 1337,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 656.501,
+    "decode_ms": 1097.61,
+    "decode_tps": 115.706,
+    "sha256": "e5527d24bc580f9d9928f0270ec64fcec7ef0aa0a01af1668019e96e48bceef4",
+    "windows": 72,
+    "proposals": 92,
+    "accepted": 55,
+    "trial": 0,
+    "previous": 336,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19807,
+        "peak": 20475,
+        "reserved": 21130,
+        "free": 442
+      },
+      {
+        "live": 19696,
+        "peak": 20358,
+        "reserved": 21028,
+        "free": 548
+      }
+    ],
+    "stats": [
+      224,
+      45920,
+      224
+    ],
+    "prefill_tps": 2036.55
+  },
+  {
+    "input_tokens": 3840,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 1214.943,
+    "decode_ms": 1071.272,
+    "decode_tps": 118.551,
+    "sha256": "75ac3ac75eefe60564f345972afef9e65242c1c035d134363ca184b9885475d2",
+    "windows": 65,
+    "proposals": 91,
+    "accepted": 61,
+    "trial": 0,
+    "previous": 336,
+    "slots": 320,
+    "mem": [
+      {
+        "live": 19299,
+        "peak": 20299,
+        "reserved": 20744,
+        "free": 828
+      },
+      {
+        "live": 19170,
+        "peak": 20154,
+        "reserved": 20692,
+        "free": 884
+      }
+    ],
+    "stats": [
+      320,
+      43960,
+      320
+    ],
+    "prefill_tps": 3160.64
+  },
+  {
+    "input_tokens": 2048,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 889.248,
+    "decode_ms": 1204.495,
+    "decode_tps": 105.438,
+    "sha256": "7c2c71c0077e40c4d6bb747b34d656a901f287331abe76b3c123333f917f837c",
+    "windows": 76,
+    "proposals": 101,
+    "accepted": 51,
+    "trial": 0,
+    "previous": 320,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19911,
+        "peak": 20665,
+        "reserved": 20972,
+        "free": 600
+      },
+      {
+        "live": 19781,
+        "peak": 20528,
+        "reserved": 20846,
+        "free": 730
+      }
+    ],
+    "stats": [
+      263,
+      49560,
+      263
+    ],
+    "prefill_tps": 2303.07
+  },
+  {
+    "input_tokens": 1337,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 641.203,
+    "decode_ms": 1097.235,
+    "decode_tps": 115.745,
+    "sha256": "e5527d24bc580f9d9928f0270ec64fcec7ef0aa0a01af1668019e96e48bceef4",
+    "windows": 72,
+    "proposals": 92,
+    "accepted": 55,
+    "trial": 0,
+    "previous": 336,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19807,
+        "peak": 20475,
+        "reserved": 20972,
+        "free": 600
+      },
+      {
+        "live": 19696,
+        "peak": 20358,
+        "reserved": 20846,
+        "free": 730
+      }
+    ],
+    "stats": [
+      219,
+      45920,
+      219
+    ],
+    "prefill_tps": 2085.14
+  },
+  {
+    "input_tokens": 1337,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 643.826,
+    "decode_ms": 1082.41,
+    "decode_tps": 117.331,
+    "sha256": "e5527d24bc580f9d9928f0270ec64fcec7ef0aa0a01af1668019e96e48bceef4",
+    "windows": 72,
+    "proposals": 92,
+    "accepted": 55,
+    "trial": 1,
+    "previous": 336,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19807,
+        "peak": 20475,
+        "reserved": 20972,
+        "free": 600
+      },
+      {
+        "live": 19696,
+        "peak": 20358,
+        "reserved": 20846,
+        "free": 730
+      }
+    ],
+    "stats": [
+      0,
+      45920,
+      0
+    ],
+    "prefill_tps": 2076.65
+  },
+  {
+    "input_tokens": 2048,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 748.73,
+    "decode_ms": 1195.144,
+    "decode_tps": 106.263,
+    "sha256": "7c2c71c0077e40c4d6bb747b34d656a901f287331abe76b3c123333f917f837c",
+    "windows": 76,
+    "proposals": 101,
+    "accepted": 51,
+    "trial": 1,
+    "previous": 336,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19911,
+        "peak": 20665,
+        "reserved": 20972,
+        "free": 600
+      },
+      {
+        "live": 19781,
+        "peak": 20528,
+        "reserved": 20846,
+        "free": 730
+      }
+    ],
+    "stats": [
+      127,
+      49560,
+      127
+    ],
+    "prefill_tps": 2735.3
+  },
+  {
+    "input_tokens": 3840,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 1237.084,
+    "decode_ms": 1064.947,
+    "decode_tps": 119.255,
+    "sha256": "75ac3ac75eefe60564f345972afef9e65242c1c035d134363ca184b9885475d2",
+    "windows": 65,
+    "proposals": 91,
+    "accepted": 61,
+    "trial": 1,
+    "previous": 336,
+    "slots": 320,
+    "mem": [
+      {
+        "live": 19299,
+        "peak": 20299,
+        "reserved": 20744,
+        "free": 828
+      },
+      {
+        "live": 19170,
+        "peak": 20154,
+        "reserved": 20692,
+        "free": 884
+      }
+    ],
+    "stats": [
+      249,
+      43960,
+      249
+    ],
+    "prefill_tps": 3104.07
+  },
+  {
+    "input_tokens": 4096,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 1226.262,
+    "decode_ms": 1157.428,
+    "decode_tps": 109.726,
+    "sha256": "b5415bc1162a60c3d0afdab98d709b430c259297e737cb5b2d6b382e0604d1ae",
+    "windows": 71,
+    "proposals": 98,
+    "accepted": 55,
+    "trial": 1,
+    "previous": 320,
+    "slots": 320,
+    "mem": [
+      {
+        "live": 19299,
+        "peak": 20330,
+        "reserved": 21194,
+        "free": 378
+      },
+      {
+        "live": 19170,
+        "peak": 20185,
+        "reserved": 21142,
+        "free": 434
+      }
+    ],
+    "stats": [
+      317,
+      47600,
+      317
+    ],
+    "prefill_tps": 3340.23
+  },
+  {
+    "input_tokens": 1024,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 763.715,
+    "decode_ms": 1118.701,
+    "decode_tps": 113.525,
+    "sha256": "654e82bff351323f58ef19e981561f29a16ca3ee99318705a8f3c684a3013572",
+    "windows": 73,
+    "proposals": 89,
+    "accepted": 53,
+    "trial": 1,
+    "previous": 320,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19792,
+        "peak": 20343,
+        "reserved": 20572,
+        "free": 1000
+      },
+      {
+        "live": 19681,
+        "peak": 20227,
+        "reserved": 20470,
+        "free": 1106
+      }
+    ],
+    "stats": [
+      269,
+      45640,
+      269
+    ],
+    "prefill_tps": 1340.81
+  },
+  {
+    "input_tokens": 1337,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 652.425,
+    "decode_ms": 1097.421,
+    "decode_tps": 115.726,
+    "sha256": "e5527d24bc580f9d9928f0270ec64fcec7ef0aa0a01af1668019e96e48bceef4",
+    "windows": 72,
+    "proposals": 92,
+    "accepted": 55,
+    "trial": 1,
+    "previous": 336,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19807,
+        "peak": 20475,
+        "reserved": 21130,
+        "free": 442
+      },
+      {
+        "live": 19696,
+        "peak": 20358,
+        "reserved": 21028,
+        "free": 548
+      }
+    ],
+    "stats": [
+      210,
+      45920,
+      210
+    ],
+    "prefill_tps": 2049.28
+  },
+  {
+    "input_tokens": 3840,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 1219.941,
+    "decode_ms": 1070.35,
+    "decode_tps": 118.653,
+    "sha256": "75ac3ac75eefe60564f345972afef9e65242c1c035d134363ca184b9885475d2",
+    "windows": 65,
+    "proposals": 91,
+    "accepted": 61,
+    "trial": 1,
+    "previous": 336,
+    "slots": 320,
+    "mem": [
+      {
+        "live": 19299,
+        "peak": 20299,
+        "reserved": 20744,
+        "free": 828
+      },
+      {
+        "live": 19170,
+        "peak": 20154,
+        "reserved": 20692,
+        "free": 884
+      }
+    ],
+    "stats": [
+      292,
+      43960,
+      292
+    ],
+    "prefill_tps": 3147.69
+  },
+  {
+    "input_tokens": 2048,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 937.729,
+    "decode_ms": 1205.33,
+    "decode_tps": 105.365,
+    "sha256": "7c2c71c0077e40c4d6bb747b34d656a901f287331abe76b3c123333f917f837c",
+    "windows": 76,
+    "proposals": 101,
+    "accepted": 51,
+    "trial": 1,
+    "previous": 320,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19911,
+        "peak": 20665,
+        "reserved": 20972,
+        "free": 600
+      },
+      {
+        "live": 19781,
+        "peak": 20528,
+        "reserved": 20846,
+        "free": 730
+      }
+    ],
+    "stats": [
+      260,
+      49560,
+      260
+    ],
+    "prefill_tps": 2184.0
+  },
+  {
+    "input_tokens": 1337,
+    "cached": 0,
+    "output_tokens": 128,
+    "finish": "length",
+    "ttft_ms": 650.783,
+    "decode_ms": 1106.638,
+    "decode_tps": 114.762,
+    "sha256": "e5527d24bc580f9d9928f0270ec64fcec7ef0aa0a01af1668019e96e48bceef4",
+    "windows": 72,
+    "proposals": 92,
+    "accepted": 55,
+    "trial": 1,
+    "previous": 336,
+    "slots": 336,
+    "mem": [
+      {
+        "live": 19807,
+        "peak": 20475,
+        "reserved": 20972,
+        "free": 600
+      },
+      {
+        "live": 19696,
+        "peak": 20358,
+        "reserved": 20846,
+        "free": 730
+      }
+    ],
+    "stats": [
+      218,
+      45920,
+      218
+    ],
+    "prefill_tps": 2054.45
+  }
+]

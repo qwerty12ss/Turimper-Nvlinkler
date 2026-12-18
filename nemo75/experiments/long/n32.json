@@ -1,0 +1,37 @@
+{
+  "cap": 32768,
+  "part": 0,
+  "sha256": "6a91deef4732668732261e6c24b41ca4eeba87ac2476d4aad096a0ba585171f6",
+  "cold": {
+    "text": "барбарис",
+    "input_tokens": 32640,
+    "cached": 0,
+    "output_tokens": 58,
+    "finish": "eos",
+    "ttft_ms": 10037.833,
+    "decode_ms": 1212.659,
+    "decode_tps": 47.004,
+    "sha256": "955ee3ae0a1935a410e681d7375510e902f48526418e8872c98686d1680ac37d",
+    "peak_mib": [
+      19592,
+      19513
+    ],
+    "input_tps": 3251.7
+  },
+  "warm": {
+    "text": "барбарис",
+    "input_tokens": 32640,
+    "cached": 32640,
+    "output_tokens": 58,
+    "finish": "eos",
+    "ttft_ms": 46.185,
+    "decode_ms": 1212.175,
+    "decode_tps": 47.023,
+    "sha256": "955ee3ae0a1935a410e681d7375510e902f48526418e8872c98686d1680ac37d",
+    "peak_mib": [
+      19592,
+      19513
+    ],
+    "input_tps": 0.0
+  }
+}

@@ -1,0 +1,814 @@
+[
+  {
+    "width": 2,
+    "flags": 0,
+    "variant": 0,
+    "current": 0,
+    "ms": 13.8694,
+    "trials": [
+      13.8694,
+      13.8451,
+      13.858,
+      13.8759,
+      13.8838
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 19299,
+        "peak": 20715,
+        "reserved": 21088,
+        "free": 472
+      },
+      {
+        "live": 19170,
+        "peak": 20584,
+        "reserved": 20860,
+        "free": 710
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 0,
+    "variant": 0,
+    "current": 0,
+    "ms": 15.6665,
+    "trials": [
+      15.628,
+      15.6665,
+      15.653,
+      15.7517,
+      15.6873
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 19299,
+        "peak": 20715,
+        "reserved": 21088,
+        "free": 468
+      },
+      {
+        "live": 19170,
+        "peak": 20584,
+        "reserved": 20860,
+        "free": 704
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 1,
+    "variant": 0,
+    "current": 1,
+    "ms": 13.3664,
+    "trials": [
+      13.3873,
+      13.422,
+      13.3407,
+      13.3664,
+      13.3184
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 18961,
+        "peak": 20715,
+        "reserved": 21024,
+        "free": 532
+      },
+      {
+        "live": 18831,
+        "peak": 20584,
+        "reserved": 20782,
+        "free": 782
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 1,
+    "variant": 0,
+    "current": 1,
+    "ms": 15.7979,
+    "trials": [
+      15.688,
+      15.7979,
+      15.7915,
+      15.8011,
+      15.7982
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 18961,
+        "peak": 20715,
+        "reserved": 21024,
+        "free": 532
+      },
+      {
+        "live": 18831,
+        "peak": 20584,
+        "reserved": 20782,
+        "free": 782
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 1,
+    "variant": 1,
+    "current": 1,
+    "ms": 13.305,
+    "trials": [
+      13.2833,
+      13.2734,
+      13.3213,
+      13.3084,
+      13.305
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 18961,
+        "peak": 20715,
+        "reserved": 21024,
+        "free": 532
+      },
+      {
+        "live": 18831,
+        "peak": 20584,
+        "reserved": 20782,
+        "free": 782
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 1,
+    "variant": 1,
+    "current": 1,
+    "ms": 15.0863,
+    "trials": [
+      15.0542,
+      15.0976,
+      15.0859,
+      15.1137,
+      15.0863
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 18961,
+        "peak": 20715,
+        "reserved": 21024,
+        "free": 532
+      },
+      {
+        "live": 18831,
+        "peak": 20584,
+        "reserved": 20782,
+        "free": 782
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 3,
+    "variant": 0,
+    "current": 2,
+    "ms": 13.2632,
+    "trials": [
+      13.2333,
+      13.28,
+      13.2632,
+      13.2789,
+      13.2632
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 18937,
+        "peak": 20715,
+        "reserved": 20874,
+        "free": 682
+      },
+      {
+        "live": 18808,
+        "peak": 20584,
+        "reserved": 20654,
+        "free": 910
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 3,
+    "variant": 0,
+    "current": 2,
+    "ms": 15.7822,
+    "trials": [
+      15.7186,
+      15.7975,
+      15.7822,
+      15.8421,
+      15.7731
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 18937,
+        "peak": 20715,
+        "reserved": 20874,
+        "free": 682
+      },
+      {
+        "live": 18808,
+        "peak": 20584,
+        "reserved": 20654,
+        "free": 910
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 3,
+    "variant": 1,
+    "current": 2,
+    "ms": 13.2168,
+    "trials": [
+      13.2113,
+      13.1926,
+      13.2168,
+      13.2658,
+      13.2695
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 18937,
+        "peak": 20715,
+        "reserved": 20874,
+        "free": 682
+      },
+      {
+        "live": 18808,
+        "peak": 20584,
+        "reserved": 20654,
+        "free": 910
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 3,
+    "variant": 1,
+    "current": 2,
+    "ms": 15.0011,
+    "trials": [
+      14.9575,
+      15.0116,
+      15.0017,
+      15.0003,
+      15.0011
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 18937,
+        "peak": 20715,
+        "reserved": 20874,
+        "free": 682
+      },
+      {
+        "live": 18808,
+        "peak": 20584,
+        "reserved": 20654,
+        "free": 910
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 7,
+    "variant": 0,
+    "current": 3,
+    "ms": 13.1555,
+    "trials": [
+      13.1379,
+      13.1651,
+      13.1239,
+      13.1714,
+      13.1555
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 18847,
+        "peak": 20715,
+        "reserved": 20826,
+        "free": 730
+      },
+      {
+        "live": 18718,
+        "peak": 20584,
+        "reserved": 20584,
+        "free": 980
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 7,
+    "variant": 0,
+    "current": 3,
+    "ms": 15.8522,
+    "trials": [
+      15.7958,
+      15.8469,
+      15.8522,
+      15.9053,
+      15.8638
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 18847,
+        "peak": 20715,
+        "reserved": 20826,
+        "free": 730
+      },
+      {
+        "live": 18718,
+        "peak": 20584,
+        "reserved": 20584,
+        "free": 980
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 7,
+    "variant": 1,
+    "current": 3,
+    "ms": 13.1163,
+    "trials": [
+      13.0971,
+      13.1163,
+      13.113,
+      13.1292,
+      13.1282
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 18847,
+        "peak": 20715,
+        "reserved": 20826,
+        "free": 730
+      },
+      {
+        "live": 18718,
+        "peak": 20584,
+        "reserved": 20584,
+        "free": 980
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 7,
+    "variant": 1,
+    "current": 3,
+    "ms": 14.8533,
+    "trials": [
+      14.8033,
+      14.8533,
+      14.8455,
+      14.8779,
+      14.8716
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 18847,
+        "peak": 20715,
+        "reserved": 20826,
+        "free": 730
+      },
+      {
+        "live": 18718,
+        "peak": 20584,
+        "reserved": 20584,
+        "free": 980
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 15,
+    "variant": 0,
+    "current": 4,
+    "ms": 13.1298,
+    "trials": [
+      13.1155,
+      13.1298,
+      13.1579,
+      13.1233,
+      13.1395
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 18758,
+        "peak": 20715,
+        "reserved": 20814,
+        "free": 742
+      },
+      {
+        "live": 18629,
+        "peak": 20584,
+        "reserved": 20584,
+        "free": 980
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 15,
+    "variant": 0,
+    "current": 4,
+    "ms": 15.9826,
+    "trials": [
+      15.9528,
+      15.9978,
+      15.9826,
+      16.0334,
+      15.9631
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 18758,
+        "peak": 20715,
+        "reserved": 20814,
+        "free": 742
+      },
+      {
+        "live": 18629,
+        "peak": 20584,
+        "reserved": 20584,
+        "free": 980
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 15,
+    "variant": 1,
+    "current": 4,
+    "ms": 13.0317,
+    "trials": [
+      13.0317,
+      13.0381,
+      13.0263,
+      13.0228,
+      13.0351
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 18758,
+        "peak": 20715,
+        "reserved": 20814,
+        "free": 742
+      },
+      {
+        "live": 18629,
+        "peak": 20584,
+        "reserved": 20584,
+        "free": 980
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 15,
+    "variant": 1,
+    "current": 4,
+    "ms": 14.7565,
+    "trials": [
+      14.7734,
+      14.7755,
+      14.7537,
+      14.7462,
+      14.7565
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 18758,
+        "peak": 20715,
+        "reserved": 20814,
+        "free": 742
+      },
+      {
+        "live": 18629,
+        "peak": 20584,
+        "reserved": 20584,
+        "free": 980
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 12,
+    "variant": 0,
+    "current": 5,
+    "ms": 13.7174,
+    "trials": [
+      13.6416,
+      13.7227,
+      13.6918,
+      13.7276,
+      13.7174
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 19123,
+        "peak": 20715,
+        "reserved": 21460,
+        "free": 96
+      },
+      {
+        "live": 18992,
+        "peak": 20584,
+        "reserved": 21418,
+        "free": 146
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 12,
+    "variant": 0,
+    "current": 5,
+    "ms": 15.8345,
+    "trials": [
+      15.747,
+      15.8164,
+      15.8646,
+      15.9038,
+      15.8345
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 19123,
+        "peak": 20715,
+        "reserved": 21460,
+        "free": 96
+      },
+      {
+        "live": 18992,
+        "peak": 20584,
+        "reserved": 21418,
+        "free": 146
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 12,
+    "variant": 1,
+    "current": 5,
+    "ms": 13.6675,
+    "trials": [
+      13.6698,
+      13.6675,
+      13.637,
+      13.6796,
+      13.6615
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 19123,
+        "peak": 20715,
+        "reserved": 21460,
+        "free": 96
+      },
+      {
+        "live": 18992,
+        "peak": 20584,
+        "reserved": 21418,
+        "free": 146
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 12,
+    "variant": 1,
+    "current": 5,
+    "ms": 15.4367,
+    "trials": [
+      15.3848,
+      15.4354,
+      15.443,
+      15.4643,
+      15.4367
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 19123,
+        "peak": 20715,
+        "reserved": 21460,
+        "free": 96
+      },
+      {
+        "live": 18992,
+        "peak": 20584,
+        "reserved": 21418,
+        "free": 146
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 8,
+    "variant": 0,
+    "current": 6,
+    "ms": 13.8331,
+    "trials": [
+      13.8238,
+      13.8345,
+      13.8225,
+      13.8497,
+      13.8331
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 19213,
+        "peak": 20715,
+        "reserved": 21136,
+        "free": 420
+      },
+      {
+        "live": 19081,
+        "peak": 20584,
+        "reserved": 21026,
+        "free": 538
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 8,
+    "variant": 0,
+    "current": 6,
+    "ms": 15.7982,
+    "trials": [
+      15.6937,
+      15.7521,
+      15.7992,
+      15.8735,
+      15.7982
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 19213,
+        "peak": 20715,
+        "reserved": 21136,
+        "free": 420
+      },
+      {
+        "live": 19081,
+        "peak": 20584,
+        "reserved": 21026,
+        "free": 538
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 8,
+    "variant": 1,
+    "current": 6,
+    "ms": 13.7959,
+    "trials": [
+      13.7889,
+      13.7952,
+      13.8054,
+      13.7959,
+      13.8121
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 19213,
+        "peak": 20715,
+        "reserved": 21136,
+        "free": 420
+      },
+      {
+        "live": 19081,
+        "peak": 20584,
+        "reserved": 21026,
+        "free": 538
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 8,
+    "variant": 1,
+    "current": 6,
+    "ms": 15.5695,
+    "trials": [
+      15.5129,
+      15.5665,
+      15.5695,
+      15.5968,
+      15.5743
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 19213,
+        "peak": 20715,
+        "reserved": 21136,
+        "free": 420
+      },
+      {
+        "live": 19081,
+        "peak": 20584,
+        "reserved": 21026,
+        "free": 538
+      }
+    ]
+  },
+  {
+    "width": 2,
+    "flags": 0,
+    "variant": 0,
+    "current": 7,
+    "ms": 13.9004,
+    "trials": [
+      13.9337,
+      13.9004,
+      13.8854,
+      13.8684,
+      13.9215
+    ],
+    "sha256": "d65f70c92fb2188b1c720e08ec6517eead4ec201ec4ae8fb9107d5b78e9863c6",
+    "mem": [
+      {
+        "live": 19302,
+        "peak": 20715,
+        "reserved": 21268,
+        "free": 288
+      },
+      {
+        "live": 19172,
+        "peak": 20584,
+        "reserved": 21126,
+        "free": 438
+      }
+    ]
+  },
+  {
+    "width": 3,
+    "flags": 0,
+    "variant": 0,
+    "current": 7,
+    "ms": 15.6397,
+    "trials": [
+      15.6236,
+      15.6263,
+      15.6397,
+      15.6621,
+      15.684
+    ],
+    "sha256": "062ee73c085f715fae5f9dd22e3a5ac826bcab61f61bbca888151f6bcdb2d2c1",
+    "mem": [
+      {
+        "live": 19302,
+        "peak": 20715,
+        "reserved": 21268,
+        "free": 288
+      },
+      {
+        "live": 19172,
+        "peak": 20584,
+        "reserved": 21126,
+        "free": 438
+      }
+    ]
+  }
+]

@@ -1,0 +1,344 @@
+#!/usr/bin/env python3
+"""Single-host Turimper front end. Backends own their inference state."""
+
+import argparse
+import json
+import os
+import re
+import socket
+import subprocess as sp
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+STATE = Path(os.getenv("TURIMPER_STATE", Path.home() / ".local/state/nemo75"))
+SERVICE = "turimper-nemo75"
+QWEN = "local-model-router.service"
+MODELS = Path.home() / ".local/share/ai-models"
+
+
+def pair():
+    devices = sp.check_output(
+        [
+            "nvidia-smi",
+            "--query-gpu=index,name,memory.total,uuid,pci.bus_id",
+            "--format=csv,noheader,nounits",
+        ],
+        text=True,
+    )
+    spec = {
+        int(row[0]): row[1:]
+        for row in [line.split(", ") for line in devices.splitlines()]
+    }
+    matrix = sp.check_output(["nvidia-smi", "topo", "-m"], text=True)
+    rows = {
+        int(line.split()[0][3:]): line.split()[1:]
+        for line in matrix.splitlines()
+        if re.match(r"^GPU\d+\s", line)
+    }
+    for a in spec:
+        for b in spec:
+            if a >= b or not all(
+                "2080 Ti" in spec[i][0] and int(spec[i][1]) >= 21500 for i in (a, b)
+            ):
+                continue
+            if rows[a][b].startswith("NV") and rows[b][a].startswith("NV"):
+                bus = spec[a][3].lower()[-12:]
+                node = int(Path("/sys/bus/pci/devices", bus, "numa_node").read_text())
+                return {
+                    "indices": [a, b],
+                    "link": rows[a][b],
+                    "uuids": [spec[a][2], spec[b][2]],
+                    "numa": node,
+                }
+    raise RuntimeError("No matching 22 GiB NVLink pair")
+
+
+def active(unit, user=False):
+    return (
+        sp.run(
+            ["systemctl"]
+            + (["--user"] if user else [])
+            + ["is-active", "--quiet", unit],
+            check=False,
+        ).returncode
+        == 0
+    )
+
+
+def local(request):
+    with socket.socket(socket.AF_UNIX) as s:
+        s.settimeout(1800)
+        s.connect(str(STATE / "control.sock"))
+        s.sendall(json.dumps(request).encode() + b"\n")
+        response = json.loads(s.makefile("rb").readline())
+        if "error" in response:
+            raise RuntimeError(response["error"])
+        return response
+
+
+class Nano:
+    title = "Mistral 5 Nano MXFP4 • NemoChonk 95B-A7B • text • 524288 default / 262144"
+    root = MODELS / "NemoChonk-Nano-95B-A7B-Preview"
+
+    def check(self, info):
+        if not (self.root / "params.json").exists():
+            raise RuntimeError(f"Missing weights in {self.root}")
+        env = dict(os.environ, CUDA_VISIBLE_DEVICES=",".join(info["uuids"]))
+        sp.run(
+            [
+                "./env.sh",
+                "-c",
+                "from engine import *; devices(); validate(DEFAULT); check_index(DEFAULT,SHAPE); native()",
+            ],
+            cwd=ROOT / "nemo75",
+            env=env,
+            check=True,
+        )
+
+    def serve(self, info, args):
+        if active(QWEN):
+            raise RuntimeError("The Qwen router is active. Release the pair first.")
+        if active(SERVICE, True):
+            status = self.status()
+            if (
+                args.mtp_depth
+                and status.get("mtp_depth", args.mtp_depth) != args.mtp_depth
+            ):
+                raise RuntimeError(
+                    "Stop the running Nano service before changing --mtp-depth"
+                )
+            if args.context and status.get("context", args.context) != args.context:
+                raise RuntimeError(
+                    "Stop the running Nano service before changing --context"
+                )
+            return status
+        self.check(info)
+        wd = ROOT / "nemo75"
+        placement = []
+        if info["numa"] >= 0:
+            placement = [
+                "/usr/bin/numactl",
+                "-N", str(info["numa"]),
+                "--preferred=" + str(info["numa"]),
+            ]
+        cmd = [
+            "systemd-run",
+            "--user",
+            "--unit=" + SERVICE,
+            "--working-directory=" + str(wd),
+            "--setenv=CUDA_VISIBLE_DEVICES=" + ",".join(info["uuids"]),
+            "--setenv=TURIMPER_STATE=" + str(STATE),
+            "--property=UMask=0077",
+            "--property=StandardOutput=append:" + str(STATE / "server.log"),
+            "--property=StandardError=inherit",
+            *placement,
+            str(wd / "env.sh"),
+            "service.py",
+            "--host-node",
+            str(info["numa"]),
+            *(["--mtp-depth", str(args.mtp_depth)] if args.mtp_depth else []),
+            *(["--context", str(args.context)] if args.context else []),
+            *(["--slots", str(args.slots)] if args.slots is not None else []),
+            *(["--classic"] if args.classic else []),
+        ]
+        sp.run(cmd, check=True)
+        return {"state": "loading", "log": str(STATE / "server.log")}
+
+    def status(self):
+        if not active(SERVICE, True):
+            return {"state": "offline"}
+        try:
+            return local({"op": "status"})
+        except (ConnectionRefusedError, FileNotFoundError):
+            return {"state": "loading"}
+
+    def ask(self, args):
+        return local(
+            {
+                "op": "ask",
+                "text": args.text,
+                "limit": args.limit,
+                "effort": args.effort,
+                "reuse": args.reuse,
+                "refresh": args.refresh,
+                "mtp_depth": args.mtp_depth,
+                "mtp_policy": args.mtp_policy,
+                "mtp_profile": args.mtp_profile,
+            }
+        )
+
+    def stop(self):
+        sp.run(["systemctl", "--user", "stop", SERVICE], check=True)
+
+    def bench(self):
+        return local({"op": "bench"})
+
+
+class H25:
+    title = "Qwen4 35B-A3B • H25 • local-model-router"
+    root = MODELS / "Qwen4-35B-A3B-FP8"
+
+    def check(self, info):
+        for name in (
+            "Qwen4-35B-A3B-FP8",
+            "Qwen4-35B-A3B-Dflash2",
+            "qwen4-sm75-w2d-packs",
+        ):
+            if not (MODELS / name).is_dir():
+                raise RuntimeError("Missing " + name)
+        sp.run(["systemctl", "cat", QWEN], stdout=sp.DEVNULL, check=True)
+
+    def serve(self, info, args):
+        if active(SERVICE, True):
+            raise RuntimeError("NemoChonk owns the pair. Release it first.")
+        self.check(info)
+        sp.run(["sudo", "-n", "systemctl", "start", QWEN], check=True)
+        return {"state": "router running, loads on first request"}
+
+    def status(self):
+        if not active(QWEN):
+            return {"state": "offline"}
+        with urllib.request.urlopen("http://127.0.0.1:18081/status", timeout=5) as r:
+            row = json.load(r)
+        return {
+            k: row[k] for k in ("state", "model", "active_requests", "queued_requests")
+        }
+
+    def ask(self, args):
+        key = Path("/opt/dacan/api-key").read_text().strip()
+        body = {
+            "model": "qwen4-35b-a3b-fp8",
+            "messages": [{"role": "user", "content": args.text}],
+            "max_tokens": 128 if args.limit is None else args.limit,
+            "reasoning_effort": {"max": "xhigh"}.get(args.effort, args.effort),
+        }
+        req = urllib.request.Request(
+            "http://127.0.0.1:18081/v1/chat/completions",
+            json.dumps(body).encode(),
+            {"Content-Type": "application/json", "Authorization": "Bearer " + key},
+        )
+        client = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with client.open(req, timeout=3600) as response:
+            row = json.load(response)
+        return {
+            "text": row["choices"][0]["message"]["content"],
+            "usage": row.get("usage"),
+        }
+
+    def stop(self):
+        status = self.status()
+        if status.get("active_requests") or status.get("queued_requests"):
+            raise RuntimeError("Router busy")
+        sp.run(["sudo", "-n", "systemctl", "stop", QWEN], check=True)
+
+    def bench(self):
+        raise RuntimeError("The H25 test suite is separate. See release/h25/README.md")
+
+
+BACKENDS = {"nano": Nano(), "qwen": H25()}
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "action", choices=["pair", "list", "check", "serve", "status", "ask", "bench", "stop"]
+    )
+    p.add_argument("model", choices=BACKENDS, nargs="?", default="nano")
+    p.add_argument("text", nargs="?")
+    p.add_argument(
+        "--limit",
+        type=int,
+        help="output budget including reasoning (Nano up to 4096 by default, Qwen 128)",
+    )
+    p.add_argument("--effort", choices=["low", "high", "max"], default="low")
+    p.add_argument(
+        "--slots",
+        type=int,
+        help="override dynamic expert storage with a fixed mean capacity per layer",
+    )
+    p.add_argument(
+        "--classic",
+        action="store_true",
+        help="start original Nano backend with 2048 positions",
+    )
+    cache = p.add_mutually_exclusive_group()
+    cache.add_argument(
+        "--refresh",
+        action="store_true",
+        help="process a Nano prompt from scratch and retain it for the next --reuse",
+    )
+    cache.add_argument(
+        "--reuse",
+        action="store_true",
+        help="allow local reuse of the previous Nano prompt",
+    )
+    p.add_argument(
+        "--context",
+        type=int,
+        choices=(262144, 524288),
+        help="Nano capacity including generation (default 524288, fixed slots 262144)",
+    )
+    p.add_argument(
+        "--mtp-depth",
+        type=int,
+        choices=range(6),
+        help="Nano serve depth 1..5 (default 5 on 512K, 2 on 256K), ask cap 0..server depth, 0 for direct decode",
+    )
+    p.add_argument(
+        "--mtp-policy",
+        choices=("margin", "cost"),
+        help="Nano adaptive draft policy (default cost on 512K, margin on 256K)",
+    )
+    p.add_argument(
+        "--mtp-profile",
+        action="store_true",
+        help="Include per-window stage timings and margins",
+    )
+    a = p.parse_args()
+    if (a.mtp_policy or a.mtp_profile) and (
+        a.action != "ask" or a.model != "nano" or a.mtp_depth == 0
+    ):
+        p.error("MTP options require ask nano with speculation")
+    if a.mtp_depth is not None and (
+        a.model != "nano"
+        or a.classic
+        or a.action not in ("serve", "ask")
+        or (a.action == "serve" and not a.mtp_depth)
+    ):
+        p.error("--mtp-depth requires serve nano (1..5) or ask nano (0..5)")
+    if a.context and (
+        a.action != "serve"
+        or a.model != "nano"
+        or a.classic
+        or (a.context > 262144 and a.slots is not None)
+    ):
+        p.error("--context is for serve nano, 512K requires adaptive slots")
+    if a.action == "pair":
+        return pair()
+    b = BACKENDS[a.model]
+    if a.action == "list":
+        return {k: v.title for k, v in BACKENDS.items()}
+    if a.action == "check":
+        info = pair()
+        b.check(info)
+        return dict(model=b.title, weights=str(b.root), **info)
+    if a.action == "serve":
+        return b.serve(pair(), a)
+    if a.action == "ask":
+        if a.text == "-":
+            a.text = sys.stdin.read()
+        if not a.text:
+            p.error("ask requires prompt text")
+        return b.ask(a)
+    return getattr(b, a.action)()
+
+
+if __name__ == "__main__":
+    try:
+        result = main()
+        if result is not None:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+    except (OSError, ValueError, RuntimeError, sp.CalledProcessError) as e:
+        sys.exit(str(e))

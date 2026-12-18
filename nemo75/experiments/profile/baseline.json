@@ -1,0 +1,66 @@
+{
+  "prefill": {
+    "input_tokens": 1337,
+    "cached": 0,
+    "output_tokens": 1,
+    "finish": "length",
+    "ttft_ms": 25337.484,
+    "decode_ms": 0.001,
+    "decode_tps": 0.0,
+    "sha256": "1b9334feece6ca2121e24cd36a7251aa37a2eed10a0a3533009030b9d65358b4",
+    "wall": 25.444489128999976,
+    "input_tps": 52.77,
+    "3": {
+      "index": 3.0,
+      "utilization.gpu": 60.51,
+      "utilization.memory": 42.27,
+      "memory.used": 21224.0,
+      "clocks.sm": 1950.0,
+      "clocks.mem": 6800.0,
+      "temperature.gpu": 35.53,
+      "power.draw": 158.03
+    },
+    "4": {
+      "index": 4.0,
+      "utilization.gpu": 60.7,
+      "utilization.memory": 42.31,
+      "memory.used": 21226.0,
+      "clocks.sm": 1935.0,
+      "clocks.mem": 6800.0,
+      "temperature.gpu": 39.66,
+      "power.draw": 173.66
+    }
+  },
+  "decode": {
+    "input_tokens": 38,
+    "cached": 0,
+    "output_tokens": 640,
+    "finish": "length",
+    "ttft_ms": 629.029,
+    "decode_ms": 14187.26,
+    "decode_tps": 45.04,
+    "sha256": "43bcc5e069606eef9205ed71a7cb9f4568050516a307f4dbd7851cf9c9317f94",
+    "wall": 14.925206743000217,
+    "input_tps": 60.41,
+    "3": {
+      "index": 3.0,
+      "utilization.gpu": 66.06,
+      "utilization.memory": 43.92,
+      "memory.used": 21224.0,
+      "clocks.sm": 1950.0,
+      "clocks.mem": 6800.0,
+      "temperature.gpu": 38.51,
+      "power.draw": 160.52
+    },
+    "4": {
+      "index": 4.0,
+      "utilization.gpu": 66.16,
+      "utilization.memory": 43.43,
+      "memory.used": 21226.0,
+      "clocks.sm": 1920.29,
+      "clocks.mem": 6800.0,
+      "temperature.gpu": 43.18,
+      "power.draw": 176.07
+    }
+  }
+}

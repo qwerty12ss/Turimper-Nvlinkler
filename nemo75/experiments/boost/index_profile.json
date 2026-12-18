@@ -1,0 +1,26 @@
+{
+  "5": {
+    "at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::float16_copy_kernel_cuda": 0.061823999999999844,
+    "cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_f16_128x128_tn_align2>": 0.1342070000000001,
+    "at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda": 0.006399999999999637,
+    "at::native::": 0.08582299999999987,
+    "at::native::vectorized_elementwise_kernel<4, at::native::float16_copy_kernel_cuda": 0.04099200000000019,
+    "at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda": 0.04543899999999985,
+    "turing_fp16_s1688gemm_fp16_128x256_ldg8_f2f_tn": 0.17894200000000002,
+    "idx75::score<16, 32>": 21.878214000000003,
+    "wide_radix::select<8, false>": 20.841135,
+    "nano_attention::attend": 4.0284830000000005
+  },
+  "64": {
+    "at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::float16_copy_kernel_cuda": 0.06111999999999989,
+    "cutlass::Kernel2<cutlass_75_tensorop_s1688gemm_f16_128x128_tn_align2>": 0.1341120000000001,
+    "at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda": 0.005790999999999713,
+    "at::native::": 0.08435199999999986,
+    "at::native::vectorized_elementwise_kernel<4, at::native::float16_copy_kernel_cuda": 0.04102500000000009,
+    "at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda": 0.045567999999999755,
+    "turing_fp16_s1688gemm_fp16_128x256_ldg8_f2f_tn": 0.17395299999999997,
+    "idx75::score<16, 32>": 20.457073999999988,
+    "wide_radix::select<8, false>": 20.332433000000005,
+    "nano_attention::attend": 3.9468830000000015
+  }
+}

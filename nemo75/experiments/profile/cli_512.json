@@ -1,0 +1,154 @@
+{
+  "input_hash": "ad5018ad086a182f68193187bfbb39f2edd2b6f7d4e9fb9f4a7367dd139e86c9",
+  "clues": [
+    15142,
+    287329,
+    504316
+  ],
+  "initial": {
+    "state": "ready",
+    "model": "NemoChonk-Nano-95B-A7B-Preview",
+    "context": 524288,
+    "kv_capacity": {
+      "5": 2048,
+      "12": 2048,
+      "21": 2048,
+      "30": 2048,
+      "39": 2048,
+      "48": 2048,
+      "57": 2048,
+      "64": 2048
+    },
+    "mean_expert_slots": 344,
+    "lossless_dense_mask": 31,
+    "peer_index_rows": 0,
+    "auto_slots": true,
+    "mtp": true,
+    "free_MiB": [
+      2088,
+      2190
+    ]
+  },
+  "cold": {
+    "text": "барбарис, самоцвет, черника",
+    "input_tokens": 523264,
+    "cached": 0,
+    "output_tokens": 218,
+    "visible_tokens": 10,
+    "reasoning_tokens": 205,
+    "finish": "eos",
+    "ttft_ms": 163367.209,
+    "decode_ms": 2007.645,
+    "decode_tps": 108.087,
+    "sha256": "4ccc71a7c5443a54c8275ae271ddeb370af01cfd3a63b542f46680a269eae988",
+    "windows": 98,
+    "proposals": 154,
+    "accepted": 119,
+    "wall_ms": 165560.184,
+    "prefill_tps": 3202.99
+  },
+  "full": {
+    "state": "ready",
+    "model": "NemoChonk-Nano-95B-A7B-Preview",
+    "context": 524288,
+    "kv_capacity": {
+      "5": 524288,
+      "12": 524288,
+      "21": 524288,
+      "30": 524288,
+      "39": 524288,
+      "48": 524288,
+      "57": 524288,
+      "64": 524288
+    },
+    "mean_expert_slots": 272,
+    "lossless_dense_mask": 31,
+    "peer_index_rows": 98304,
+    "auto_slots": true,
+    "mtp": true,
+    "free_MiB": [
+      1664,
+      2402
+    ]
+  },
+  "in_order": true,
+  "warm": {
+    "text": "барбарис, самоцвет, черника",
+    "input_tokens": 523264,
+    "cached": 523264,
+    "output_tokens": 218,
+    "visible_tokens": 10,
+    "reasoning_tokens": 205,
+    "finish": "eos",
+    "ttft_ms": 3.397,
+    "decode_ms": 1797.053,
+    "decode_tps": 120.753,
+    "sha256": "4ccc71a7c5443a54c8275ae271ddeb370af01cfd3a63b542f46680a269eae988",
+    "windows": 98,
+    "proposals": 154,
+    "accepted": 119,
+    "wall_ms": 1973.414,
+    "prefill_tps": 0.0
+  },
+  "last": {
+    "text": "",
+    "input_tokens": 524287,
+    "cached": 523263,
+    "output_tokens": 1,
+    "visible_tokens": 0,
+    "reasoning_tokens": 0,
+    "finish": "length",
+    "ttft_ms": 982.56,
+    "decode_ms": 0.021,
+    "decode_tps": 0.0,
+    "sha256": "1b9334feece6ca2121e24cd36a7251aa37a2eed10a0a3533009030b9d65358b4",
+    "windows": 0,
+    "proposals": 0,
+    "accepted": 0,
+    "wall_ms": 1172.672,
+    "prefill_tps": 1042.18
+  },
+  "overflow": "524287 input + 2 output exceeds 1..524288 tokens",
+  "reset": {
+    "text": "56",
+    "input_tokens": 31,
+    "cached": 0,
+    "output_tokens": 48,
+    "visible_tokens": 1,
+    "reasoning_tokens": 44,
+    "finish": "eos",
+    "ttft_ms": 660.334,
+    "decode_ms": 311.355,
+    "decode_tps": 150.953,
+    "sha256": "28e214d1f0a6bceb924a73a2fe30d1930a4fef7c793e39ba861ffef00dd722ba",
+    "windows": 21,
+    "proposals": 32,
+    "accepted": 26,
+    "wall_ms": 1080.952,
+    "prefill_tps": 46.95
+  },
+  "final": {
+    "state": "ready",
+    "model": "NemoChonk-Nano-95B-A7B-Preview",
+    "context": 524288,
+    "kv_capacity": {
+      "5": 2048,
+      "12": 2048,
+      "21": 2048,
+      "30": 2048,
+      "39": 2048,
+      "48": 2048,
+      "57": 2048,
+      "64": 2048
+    },
+    "mean_expert_slots": 344,
+    "lossless_dense_mask": 31,
+    "peer_index_rows": 0,
+    "auto_slots": true,
+    "mtp": true,
+    "free_MiB": [
+      1628,
+      1726
+    ]
+  }
+}

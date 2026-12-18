@@ -1,0 +1,75 @@
+--- experiments/draft/branch.cu	2026-12-18 03:26:29.212145483 +0300
++++ decode/draft.cu	2026-12-18 04:03:15.269115388 +0300
+@@ -1,7 +1,7 @@
+ // The MTP layer only produces proposals. Verification always runs all layers
+ // and the full 262144-way head with the target arithmetic.
+ #define DRAFT_ONLY
+-#include "../../sm75.cu"
++#include "../sm75.cu"
+ namespace mtp {
+ struct Args {
+     const half *embedding,*head0,*head1;
+@@ -98,14 +98,14 @@
+ }
+ // Conservative proxy for uncertainty. The runner-up within the winning
+ // block is not tracked, so this is not an exact probability or a target logit.
+-__global__ void margin(const float* bests,const int* ids,int count,float* top,const int* winner,float* save) {
++__global__ void margin(const float* bests,const int* ids,int count,float* top,const int* winner) {
+     float other=-INFINITY;
+-    int id=V;
+     for(int j=threadIdx.x;j<count;j+=32)
+-        if(ids[j]!=*winner && bests[j]>other){other=bests[j];id=ids[j];}
+-    best(other,id);
+-    if(!threadIdx.x){*top-=other;if(save)*save=float(id);}
++        if(ids[j]!=*winner)other=fmaxf(other,bests[j]);
++    for(int s=16;s;s/=2)other=fmaxf(other,__shfl_xor_sync(~0u,other,s));
++    if(!threadIdx.x)*top-=other;
+ }
++#include "tp_draft.cuh"
+ static void projection(int d,int j){
+     auto s=d?peer:main;
+     auto u=p[d];
+@@ -134,7 +134,7 @@
+         norm<<<1,512,0,main>>>(w->wide,a.norm_e,u->joined);
+         copy<<<12,256,0,main>>>(u->h,a.hidden+j*D);
+         norm<<<1,512,0,main>>>(u->h,a.norm_h,u->joined+D);
+-        mat<2*D><<<D/4,128,0,main>>>(a.mix,u->joined,u->x);
++        both<0,2*D,D>(a.mix,u->joined,u->x);
+         norm<<<1,512,0,main>>>(u->x,a.attn_norm,w->x);
+         mat<D><<<128,128,0,main>>>(a.qkv+4096*D,w->x,w->mix);
+         auto tmp=nano_decode::temp[0];
+@@ -155,7 +155,7 @@
+         embed<<<12,256,0,main>>>(a.embedding,a.tokens+j,w->wide);
+         norm<<<1,512,0,main>>>(w->wide,a.norm_e,u->joined);
+         norm<<<1,512,0,main>>>(u->h,a.norm_h,u->joined+D);
+-        mat<2*D><<<D/4,128,0,main>>>(a.mix,u->joined,u->x);
++        both<0,2*D,D>(a.mix,u->joined,u->x);
+         norm<<<1,512,0,main>>>(u->x,a.shortcut,w->x);
+         mat<D><<<E/4,128,0,main>>>(a.router,w->x,w->logits);
+         route<<<1,E,0,main>>>(w->logits,a.bias,&w->input,u->stats);
+@@ -174,12 +174,12 @@
+         CK(cudaEventRecord(done_b,peer));
+         CK(cudaSetDevice(0));
+         norm<<<1,512,0,main>>>(u->x,a.attn_norm,w->x);
+-        mat<D><<<4608/4,128,0,main>>>(a.qkv,w->x,w->mix);
++        both<1,D,4608>(a.qkv,w->x,w->mix);
+         nano_decode::apply(a.index,w->x,w->mix,&u->pos,w->y,0,main,true);
+-        mat<4096><<<D/4,128,0,main>>>(a.o,w->y,w->a);
++        both<2,4096,D>(a.o,w->y,w->a);
+         norm<<<1,512,0,main>>>(u->x,a.ffn_norm,w->x,w->a);
+-        mat<D,true><<<4096/4,128,0,main>>>(a.w1,w->x,w->hidden);
+-        mat<4096><<<D/4,128,0,main>>>(a.w2,w->hidden,w->b);
++        both<3,D,4096,true>(a.w1,w->x,w->hidden);
++        both<4,4096,D>(a.w2,w->hidden,w->b);
+         CK(cudaStreamWaitEvent(main,done_a));
+         CK(cudaStreamWaitEvent(main,done_b));
+         merge<<<1,L,0,main>>>(w->partial,w->other,a.ln,w->x);
+@@ -197,7 +197,7 @@
+         CK(cudaStreamWaitEvent(main,done_b));
+         int size=mode?mode*16:512;
+         maximum<true><<<1,size<32?32:size,0,main>>>(u->best,u->winners,0,a.result+j,a.tokens+j+1,size);
+-        margin<<<1,32,0,main>>>(u->best,u->winners,size,a.result+j,a.tokens+j+1,j==0?a.result+4:nullptr);
++        margin<<<1,32,0,main>>>(u->best,u->winners,size,a.result+j,a.tokens+j+1);
+         addpos<<<1,1,0,main>>>(&u->pos);
+     }
+     CK(cudaGetLastError());

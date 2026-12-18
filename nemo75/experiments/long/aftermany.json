@@ -1,0 +1,828 @@
+[
+  {
+    "device": 0,
+    "windows": 26,
+    "proposals": 43,
+    "accepted": 32,
+    "kernels": [
+      [
+        "verify75::matw<3, 3072, false, false>",
+        3.66945,
+        32.04
+      ],
+      [
+        "verify75::matw<2, 3072, false, false>",
+        1.90307,
+        16.96
+      ],
+      [
+        "verify75::fast<false, true, true>",
+        1.54246,
+        29.08
+      ],
+      [
+        "verify75::fast<true, true, true>",
+        1.41541,
+        29.08
+      ],
+      [
+        "verify75::matw<3, 3072, true, false>",
+        0.69791,
+        20.92
+      ],
+      [
+        "many_query::score<3, 16>",
+        0.51195,
+        2.62
+      ],
+      [
+        "project16<3, 2048>",
+        0.48312,
+        18.31
+      ],
+      [
+        "verify75::matw<2, 3072, true, false>",
+        0.3586,
+        11.08
+      ],
+      [
+        "mat<3072, false, false>",
+        0.35085,
+        11.35
+      ],
+      [
+        "send_words",
+        0.34166,
+        109.12
+      ],
+      [
+        "mtp::head",
+        0.31438,
+        1.65
+      ],
+      [
+        "verify75::matw<3, 1536, false, false>",
+        0.28563,
+        20.92
+      ],
+      [
+        "project16<2, 2048>",
+        0.24784,
+        9.69
+      ],
+      [
+        "nano_decode::score",
+        0.24487,
+        1.81
+      ],
+      [
+        "readwide",
+        0.22368,
+        51.92
+      ],
+      [
+        "many_query::score<2, 16>",
+        0.21606,
+        1.38
+      ],
+      [
+        "mat<6144, false, false>",
+        0.21082,
+        2.81
+      ],
+      [
+        "project16<3, 6144>",
+        0.1964,
+        2.62
+      ],
+      [
+        "join_rows",
+        0.18191,
+        40.0
+      ],
+      [
+        "mat<4096, false, false>",
+        0.17883,
+        3.62
+      ],
+      [
+        "verify75::matw<3, 768, false, false>",
+        0.17862,
+        9.15
+      ],
+      [
+        "verify75::shortcut<3>",
+        0.17495,
+        9.15
+      ],
+      [
+        "verify75::matw<2, 1536, false, false>",
+        0.1479,
+        11.08
+      ],
+      [
+        "verify75::matw<3, 4096, false, false>",
+        0.1453,
+        5.23
+      ],
+      [
+        "nano_attention::attend",
+        0.11699,
+        5.81
+      ],
+      [
+        "route",
+        0.11613,
+        16.19
+      ],
+      [
+        "verify75::replace",
+        0.11552,
+        29.08
+      ],
+      [
+        "verify75::stage<16>",
+        0.11384,
+        29.08
+      ],
+      [
+        "nano_attention::reduce_splits",
+        0.10984,
+        5.81
+      ],
+      [
+        "project16<2, 6144>",
+        0.10112,
+        1.38
+      ],
+      [
+        "verify75::recurrence<3>",
+        0.10044,
+        10.46
+      ],
+      [
+        "writewide",
+        0.08939,
+        37.38
+      ],
+      [
+        "verify75::shortcut<2>",
+        0.08875,
+        4.85
+      ],
+      [
+        "verify75::matw<2, 768, false, false>",
+        0.0823,
+        4.85
+      ],
+      [
+        "mat<3072, true, false>",
+        0.08036,
+        1.65
+      ],
+      [
+        "verify75::matw<2, 4096, false, false>",
+        0.07988,
+        2.77
+      ],
+      [
+        "mtp::pick",
+        0.06527,
+        2.0
+      ],
+      [
+        "merge",
+        0.06301,
+        16.19
+      ],
+      [
+        "nano_decode::ln<3072, 3072>",
+        0.05944,
+        5.81
+      ],
+      [
+        "verify75::commit",
+        0.05881,
+        1.0
+      ],
+      [
+        "mtp::norm",
+        0.05714,
+        13.38
+      ],
+      [
+        "parallel_select::histogram<24>",
+        0.05162,
+        5.81
+      ],
+      [
+        "expert<false, true>",
+        0.05124,
+        1.65
+      ],
+      [
+        "verify75::convolution<3>",
+        0.04929,
+        10.46
+      ],
+      [
+        "parallel_select::count_emit<true>",
+        0.04624,
+        5.81
+      ],
+      [
+        "expert<true, true>",
+        0.04306,
+        1.65
+      ],
+      [
+        "gate_norm",
+        0.04069,
+        16.62
+      ],
+      [
+        "verify75::recurrence<2>",
+        0.04031,
+        5.54
+      ],
+      [
+        "verify75::matw<1, 3072, true, false>",
+        0.03957,
+        1.23
+      ],
+      [
+        "parallel_select::count_emit<false>",
+        0.0361,
+        5.81
+      ],
+      [
+        "l2",
+        0.03163,
+        16.62
+      ],
+      [
+        "parallel_select::histogram<16>",
+        0.0305,
+        5.81
+      ],
+      [
+        "project16<1, 2048>",
+        0.02702,
+        1.08
+      ],
+      [
+        "parallel_select::histogram<8>",
+        0.02627,
+        5.81
+      ],
+      [
+        "parallel_select::histogram<0>",
+        0.02619,
+        5.81
+      ],
+      [
+        "mat<3072, false, true>",
+        0.02583,
+        2.19
+      ],
+      [
+        "verify75::convolution<2>",
+        0.02415,
+        5.54
+      ],
+      [
+        "mat<768, false, false>",
+        0.02317,
+        2.19
+      ],
+      [
+        "parallel_select::scan",
+        0.01439,
+        5.81
+      ],
+      [
+        "mat<1536, false, false>",
+        0.01354,
+        1.23
+      ],
+      [
+        "project16<1, 6144>",
+        0.0111,
+        0.15
+      ],
+      [
+        "parallel_select::threshold<24>",
+        0.01063,
+        5.81
+      ],
+      [
+        "parallel_select::threshold<8>",
+        0.01062,
+        5.81
+      ],
+      [
+        "parallel_select::threshold<16>",
+        0.01058,
+        5.81
+      ],
+      [
+        "parallel_select::threshold<0>",
+        0.01057,
+        5.81
+      ],
+      [
+        "memset32",
+        0.0088,
+        5.81
+      ],
+      [
+        "verify75::store_multi",
+        0.0086,
+        4.0
+      ],
+      [
+        "embed",
+        0.0086,
+        2.85
+      ],
+      [
+        "nano_decode::unpack",
+        0.00854,
+        5.81
+      ],
+      [
+        "nano_decode::ln<128, 132>",
+        0.00849,
+        4.0
+      ],
+      [
+        "nano_decode::ln<128, 128>",
+        0.00589,
+        2.96
+      ],
+      [
+        "mtp::margin",
+        0.0039,
+        1.65
+      ],
+      [
+        "mtp::maximum<false>",
+        0.00379,
+        1.65
+      ],
+      [
+        "nano_decode::save",
+        0.00359,
+        1.81
+      ],
+      [
+        "verify75::input_window",
+        0.00342,
+        1.0
+      ],
+      [
+        "mtp::maximum<true>",
+        0.00313,
+        1.65
+      ],
+      [
+        "mtp::store",
+        0.00312,
+        1.15
+      ],
+      [
+        "delta",
+        0.00298,
+        0.62
+      ],
+      [
+        "addpos",
+        0.00261,
+        1.69
+      ],
+      [
+        "mtp::start",
+        0.00254,
+        1.0
+      ],
+      [
+        "mtp::copy",
+        0.00246,
+        1.15
+      ],
+      [
+        "conv",
+        0.00218,
+        0.62
+      ],
+      [
+        "Memcpy DtoH ",
+        0.00183,
+        2.0
+      ],
+      [
+        "verify75::position",
+        0.00157,
+        1.0
+      ],
+      [
+        "Memcpy HtoD ",
+        0.00058,
+        1.0
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        5e-05,
+        0.04
+      ]
+    ]
+  },
+  {
+    "device": 1,
+    "windows": 26,
+    "proposals": 43,
+    "accepted": 32,
+    "kernels": [
+      [
+        "verify75::matw<3, 3072, false, false>",
+        3.66508,
+        32.04
+      ],
+      [
+        "verify75::matw<2, 3072, false, false>",
+        1.88631,
+        16.96
+      ],
+      [
+        "verify75::fast<false, true, true>",
+        1.59352,
+        29.08
+      ],
+      [
+        "verify75::fast<true, true, true>",
+        1.34923,
+        29.08
+      ],
+      [
+        "verify75::matw<3, 3072, true, false>",
+        0.70422,
+        20.92
+      ],
+      [
+        "many_query::score<3, 16>",
+        0.51988,
+        2.62
+      ],
+      [
+        "project16<3, 2048>",
+        0.48653,
+        18.31
+      ],
+      [
+        "verify75::matw<2, 3072, true, false>",
+        0.36353,
+        11.08
+      ],
+      [
+        "mtp::head",
+        0.31429,
+        1.65
+      ],
+      [
+        "send_words",
+        0.30944,
+        106.42
+      ],
+      [
+        "verify75::matw<3, 1536, false, false>",
+        0.2783,
+        20.92
+      ],
+      [
+        "project16<2, 2048>",
+        0.24826,
+        9.69
+      ],
+      [
+        "readwide",
+        0.23045,
+        52.96
+      ],
+      [
+        "many_query::score<2, 16>",
+        0.22329,
+        1.38
+      ],
+      [
+        "mat<3072, false, false>",
+        0.20627,
+        2.42
+      ],
+      [
+        "project16<3, 6144>",
+        0.19696,
+        2.62
+      ],
+      [
+        "verify75::shortcut<3>",
+        0.17618,
+        9.15
+      ],
+      [
+        "join_rows",
+        0.161,
+        40.0
+      ],
+      [
+        "verify75::matw<3, 768, false, false>",
+        0.15764,
+        9.15
+      ],
+      [
+        "verify75::matw<3, 4096, false, false>",
+        0.14591,
+        5.23
+      ],
+      [
+        "verify75::matw<2, 1536, false, false>",
+        0.13564,
+        11.08
+      ],
+      [
+        "verify75::stage<16>",
+        0.13286,
+        29.08
+      ],
+      [
+        "verify75::replace",
+        0.12606,
+        29.08
+      ],
+      [
+        "route",
+        0.10794,
+        14.54
+      ],
+      [
+        "verify75::recurrence<3>",
+        0.10606,
+        10.46
+      ],
+      [
+        "project16<2, 6144>",
+        0.1012,
+        1.38
+      ],
+      [
+        "nano_attention::attend",
+        0.09527,
+        4.15
+      ],
+      [
+        "nano_attention::reduce_splits",
+        0.08943,
+        4.15
+      ],
+      [
+        "verify75::shortcut<2>",
+        0.0888,
+        4.85
+      ],
+      [
+        "writewide",
+        0.08593,
+        37.38
+      ],
+      [
+        "verify75::matw<2, 4096, false, false>",
+        0.08002,
+        2.77
+      ],
+      [
+        "verify75::matw<2, 768, false, false>",
+        0.06538,
+        4.85
+      ],
+      [
+        "verify75::commit",
+        0.0616,
+        1.0
+      ],
+      [
+        "merge",
+        0.0572,
+        14.54
+      ],
+      [
+        "l2",
+        0.0455,
+        16.62
+      ],
+      [
+        "expert<false, true>",
+        0.04523,
+        1.65
+      ],
+      [
+        "verify75::recurrence<2>",
+        0.04468,
+        5.54
+      ],
+      [
+        "nano_decode::ln<3072, 3072>",
+        0.04376,
+        4.15
+      ],
+      [
+        "verify75::convolution<3>",
+        0.04339,
+        10.46
+      ],
+      [
+        "parallel_select::histogram<24>",
+        0.0413,
+        4.15
+      ],
+      [
+        "parallel_select::count_emit<true>",
+        0.03979,
+        4.15
+      ],
+      [
+        "gate_norm",
+        0.03978,
+        16.62
+      ],
+      [
+        "verify75::matw<1, 3072, true, false>",
+        0.03947,
+        1.23
+      ],
+      [
+        "expert<true, true>",
+        0.03776,
+        1.65
+      ],
+      [
+        "parallel_select::count_emit<false>",
+        0.03045,
+        4.15
+      ],
+      [
+        "project16<1, 2048>",
+        0.02705,
+        1.08
+      ],
+      [
+        "parallel_select::histogram<16>",
+        0.02634,
+        4.15
+      ],
+      [
+        "parallel_select::histogram<8>",
+        0.02107,
+        4.15
+      ],
+      [
+        "parallel_select::histogram<0>",
+        0.02102,
+        4.15
+      ],
+      [
+        "nano_decode::score",
+        0.02094,
+        0.15
+      ],
+      [
+        "verify75::convolution<2>",
+        0.02003,
+        5.54
+      ],
+      [
+        "mat<1536, false, false>",
+        0.01352,
+        1.23
+      ],
+      [
+        "mtp::copy",
+        0.01303,
+        4.96
+      ],
+      [
+        "at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >",
+        0.01114,
+        1.04
+      ],
+      [
+        "project16<1, 6144>",
+        0.01108,
+        0.15
+      ],
+      [
+        "parallel_select::scan",
+        0.0104,
+        4.15
+      ],
+      [
+        "verify75::store_multi",
+        0.0089,
+        4.0
+      ],
+      [
+        "mat<4096, false, false>",
+        0.0087,
+        0.31
+      ],
+      [
+        "nano_decode::ln<128, 132>",
+        0.00842,
+        4.0
+      ],
+      [
+        "parallel_select::threshold<24>",
+        0.00799,
+        4.15
+      ],
+      [
+        "parallel_select::threshold<0>",
+        0.00772,
+        4.15
+      ],
+      [
+        "parallel_select::threshold<16>",
+        0.00772,
+        4.15
+      ],
+      [
+        "parallel_select::threshold<8>",
+        0.00771,
+        4.15
+      ],
+      [
+        "memset32",
+        0.00671,
+        4.15
+      ],
+      [
+        "nano_decode::unpack",
+        0.00655,
+        4.15
+      ],
+      [
+        "mtp::maximum<false>",
+        0.00616,
+        1.65
+      ],
+      [
+        "mat<3072, false, true>",
+        0.00606,
+        0.54
+      ],
+      [
+        "mat<768, false, false>",
+        0.00569,
+        0.54
+      ],
+      [
+        "delta",
+        0.00306,
+        0.62
+      ],
+      [
+        "conv",
+        0.00189,
+        0.62
+      ],
+      [
+        "verify75::position",
+        0.00178,
+        1.0
+      ],
+      [
+        "Memcpy DtoH ",
+        0.00106,
+        1.04
+      ],
+      [
+        "Memset ",
+        0.00061,
+        1.04
+      ],
+      [
+        "nano_decode::ln<128, 128>",
+        0.00032,
+        0.15
+      ],
+      [
+        "nano_decode::save",
+        0.00032,
+        0.15
+      ],
+      [
+        "addpos",
+        7e-05,
+        0.04
+      ]
+    ]
+  }
+]

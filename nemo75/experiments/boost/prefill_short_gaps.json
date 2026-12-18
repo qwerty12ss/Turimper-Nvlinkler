@@ -1,0 +1,380 @@
+[
+  {
+    "gpu": 0,
+    "total_gap_ms": 293.65135199999906,
+    "edges": [
+      [
+        "Memcpy PtoP ",
+        "Memcpy HtoD ",
+        139.68703200000002
+      ],
+      [
+        "Memcpy HtoD ",
+        "Memcpy HtoD ",
+        78.0408579999995
+      ],
+      [
+        "Memcpy HtoD ",
+        "Memcpy PtoP ",
+        44.44253599999985
+      ],
+      [
+        "combine",
+        "Memcpy PtoP ",
+        9.916834999999963
+      ],
+      [
+        "Memcpy DtoH ",
+        "Memcpy HtoD ",
+        5.264254999999863
+      ],
+      [
+        "Memcpy PtoP ",
+        "Memcpy PtoP ",
+        3.311783999999883
+      ],
+      [
+        "Memcpy DtoH ",
+        "Memcpy PtoP ",
+        2.066610000000059
+      ],
+      [
+        "send_words",
+        "send_words",
+        1.7645589999991937
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memset ",
+        1.4733659999999218
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy DtoD ",
+        1.3167249999998096
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        "Memset ",
+        0.7042200000000012
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        0.5326660000000012
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "Memcpy DtoD ",
+        0.4846689999999944
+      ],
+      [
+        "Memcpy DtoH ",
+        "Memcpy DtoH ",
+        0.46220499999984166
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        0.43932500000000074
+      ],
+      [
+        "turing_s1688gemm_fp16_128x256_ldg8_tn",
+        "merge",
+        0.2713580000000074
+      ],
+      [
+        "addpos",
+        "Memcpy DtoH ",
+        0.25417499999981374
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        0.2532460000000047
+      ],
+      [
+        "Memset ",
+        "at::native::",
+        0.23510199999999895
+      ],
+      [
+        "compact75::gemv<1, 1536, false, 32, 1>",
+        "writewide",
+        0.19830400000023654
+      ],
+      [
+        "Memset ",
+        "Memcpy DtoH ",
+        0.19078300000005402
+      ],
+      [
+        "Memcpy HtoD ",
+        "at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda",
+        0.17190299999998387
+      ],
+      [
+        "compact75::gemv<1, 2048, false, 16, 1>",
+        "merge",
+        0.17148600000003353
+      ],
+      [
+        "compact75::gemv<1, 3072, false, 32, 1>",
+        "conv",
+        0.12015899999998508
+      ]
+    ]
+  },
+  {
+    "gpu": 1,
+    "total_gap_ms": 395.33190500000296,
+    "edges": [
+      [
+        "Memcpy PtoP ",
+        "Memcpy HtoD ",
+        119.29140700000009
+      ],
+      [
+        "compact75::gather<0>",
+        "Memcpy HtoD ",
+        82.85604199999999
+      ],
+      [
+        "Memcpy HtoD ",
+        "Memcpy PtoP ",
+        82.27268100000006
+      ],
+      [
+        "combine",
+        "Memcpy PtoP ",
+        53.003367
+      ],
+      [
+        "Memcpy HtoD ",
+        "Memcpy HtoD ",
+        20.814299000000226
+      ],
+      [
+        "Memcpy PtoP ",
+        "send_words",
+        11.443712999999988
+      ],
+      [
+        "Memcpy DtoH ",
+        "Memcpy HtoD ",
+        5.334337000000078
+      ],
+      [
+        "Memcpy PtoP ",
+        "readwide",
+        4.153631999999983
+      ],
+      [
+        "Memcpy PtoP ",
+        "Memcpy PtoP ",
+        3.5668180000006675
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy DtoD ",
+        2.6789149999994546
+      ],
+      [
+        "Memcpy DtoH ",
+        "Memcpy PtoP ",
+        2.228257000000216
+      ],
+      [
+        "send_words",
+        "send_words",
+        1.591045000000857
+      ],
+      [
+        "Memcpy DtoH ",
+        "Memcpy DtoH ",
+        1.0800980000004639
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        0.746657000000001
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        0.583935999999998
+      ],
+      [
+        "Memset ",
+        "at::native::",
+        0.4268799999999992
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy DtoH ",
+        0.37459199999994597
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        0.24809599999999957
+      ],
+      [
+        "Memcpy HtoD ",
+        "readwide",
+        0.2379199999999255
+      ],
+      [
+        "compact75::gemv<1, 1536, false, 32, 1>",
+        "writewide",
+        0.21507200000039303
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "Memcpy DtoD ",
+        0.16070400000014343
+      ],
+      [
+        "compact75::gemv<1, 2048, false, 16, 1>",
+        "merge",
+        0.12726400000136345
+      ],
+      [
+        "addpos",
+        "Memset ",
+        0.12012900000018999
+      ],
+      [
+        "Memcpy HtoD ",
+        "compact75::gather<0>",
+        0.11161600000000181
+      ]
+    ]
+  },
+  {
+    "gpu": -1,
+    "total_gap_ms": 53.86854799999765,
+    "edges": [
+      [
+        "Memcpy PtoP ",
+        "Memcpy HtoD ",
+        14.545131000000051
+      ],
+      [
+        "Memcpy HtoD ",
+        "Memcpy HtoD ",
+        13.460556999999627
+      ],
+      [
+        "Memcpy PtoP ",
+        "Memcpy PtoP ",
+        6.878602000000553
+      ],
+      [
+        "Memcpy DtoH ",
+        "Memcpy HtoD ",
+        4.55301500000008
+      ],
+      [
+        "Memcpy DtoH ",
+        "Memcpy PtoP ",
+        4.2948670000002735
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy DtoD ",
+        2.652319999999432
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        1.136625
+      ],
+      [
+        "Memcpy DtoH ",
+        "Memcpy DtoH ",
+        1.1081380000000356
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        0.5329730000000054
+      ],
+      [
+        "Memcpy HtoD ",
+        "readwide",
+        0.2379199999999255
+      ],
+      [
+        "Memset ",
+        "at::native::",
+        0.21251599999999962
+      ],
+      [
+        "Memset ",
+        "Memcpy DtoH ",
+        0.19078300000005402
+      ],
+      [
+        "Memcpy HtoD ",
+        "at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda",
+        0.17190299999998387
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "Memcpy DtoD ",
+        0.16070400000014343
+      ],
+      [
+        "Memset ",
+        "at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::detail::radix::policy_hub<long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long>::Policy1000, ",
+        0.14691299999976748
+      ],
+      [
+        "at::native::",
+        "Memcpy DtoH ",
+        0.14272000000000118
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >",
+        0.13972600000000057
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memset ",
+        0.13397799999988638
+      ],
+      [
+        "at_cuda_detail::cub::detail::radix_sort::DeviceRadixSortOnesweepKernel<at_cuda_detail::cub::detail::radix::policy_hub<long, at::cuda::cub::detail::OpaqueType<8>, unsigned long long>::Policy1000, ",
+        "Memset ",
+        0.13354100000076874
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<int>, std::array<char*, 3ul> >",
+        "Memcpy DtoH ",
+        0.129379999999961
+      ],
+      [
+        "send_words",
+        "writewide",
+        0.12206599999987519
+      ],
+      [
+        "at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda",
+        "Memcpy HtoD ",
+        0.11593500000000131
+      ],
+      [
+        "Memcpy DtoH ",
+        "at::native::",
+        0.11087599999999838
+      ],
+      [
+        "addpos",
+        "Memset ",
+        0.110375
+      ]
+    ]
+  }
+]

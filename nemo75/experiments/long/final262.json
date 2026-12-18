@@ -1,0 +1,431 @@
+{
+  "cold": {
+    "text": "барбарис",
+    "input_tokens": 261632,
+    "cached": 0,
+    "output_tokens": 149,
+    "visible_tokens": 3,
+    "reasoning_tokens": 143,
+    "finish": "eos",
+    "ttft_ms": 63938.559,
+    "decode_ms": 1354.686,
+    "decode_tps": 109.25,
+    "sha256": "afc8c6b66b0056aeb727ec6d803fb20ea8fc170489d4f10f62324e797dbbbb27",
+    "windows": 72,
+    "proposals": 112,
+    "accepted": 76,
+    "mem": [
+      {
+        "live": 20184,
+        "peak": 20245,
+        "reserved": 20316,
+        "free": 1254
+      },
+      {
+        "live": 19753,
+        "peak": 19813,
+        "reserved": 19904,
+        "free": 1672
+      }
+    ],
+    "stats": [
+      1605,
+      51520,
+      1602
+    ],
+    "correct": true,
+    "prefill_tps": 4091.928,
+    "slots": 320,
+    "kv_capacity": 262144,
+    "signature": {
+      "ids": "8572c5487a6c02b2d677f3bc63819114064f2cffcb5beb88f25fdd1adc948bef",
+      "logits": "d4f0bb64892961aa643a290a82f83a608cd3302b869898afadbab18edc954ea5",
+      "gdp": "c24d68a707635a05ca4c1293e34833b35c09281627915d299a756a11a6af7bdd",
+      "kv": "e4def78728fc44f20b7c130b465f0a81d633b1f511cb288ed0c41edce993bafd",
+      "keys": "591c0abf113892040668f980e88bbb5a95ded779b0489ad801ae356d3be716c3",
+      "draft": "22ec685ab7b9aad95926f8fcefe7a25bfdbf72bfc9daea73079b371405ba3a31"
+    },
+    "different": []
+  },
+  "exact": {
+    "text": "барбарис",
+    "input_tokens": 261632,
+    "cached": 261632,
+    "output_tokens": 149,
+    "visible_tokens": 3,
+    "reasoning_tokens": 143,
+    "finish": "eos",
+    "ttft_ms": 1.589,
+    "decode_ms": 1201.376,
+    "decode_tps": 123.192,
+    "sha256": "afc8c6b66b0056aeb727ec6d803fb20ea8fc170489d4f10f62324e797dbbbb27",
+    "windows": 72,
+    "proposals": 112,
+    "accepted": 76,
+    "mem": [
+      {
+        "live": 20184,
+        "peak": 20184,
+        "reserved": 20316,
+        "free": 1254
+      },
+      {
+        "live": 19753,
+        "peak": 19753,
+        "reserved": 19904,
+        "free": 1672
+      }
+    ],
+    "stats": [
+      17,
+      51520,
+      17
+    ],
+    "correct": true,
+    "prefill_tps": 0.0,
+    "slots": 320,
+    "kv_capacity": 262144,
+    "signature": {
+      "ids": "8572c5487a6c02b2d677f3bc63819114064f2cffcb5beb88f25fdd1adc948bef",
+      "logits": "d4f0bb64892961aa643a290a82f83a608cd3302b869898afadbab18edc954ea5",
+      "gdp": "c24d68a707635a05ca4c1293e34833b35c09281627915d299a756a11a6af7bdd",
+      "kv": "e4def78728fc44f20b7c130b465f0a81d633b1f511cb288ed0c41edce993bafd",
+      "keys": "591c0abf113892040668f980e88bbb5a95ded779b0489ad801ae356d3be716c3",
+      "draft": "22ec685ab7b9aad95926f8fcefe7a25bfdbf72bfc9daea73079b371405ba3a31"
+    },
+    "different": []
+  },
+  "direct": {
+    "text": "барбарис",
+    "input_tokens": 261632,
+    "cached": 261632,
+    "output_tokens": 149,
+    "visible_tokens": 3,
+    "reasoning_tokens": 143,
+    "finish": "eos",
+    "ttft_ms": 1.553,
+    "decode_ms": 1920.357,
+    "decode_tps": 77.069,
+    "sha256": "afc8c6b66b0056aeb727ec6d803fb20ea8fc170489d4f10f62324e797dbbbb27",
+    "mem": [
+      {
+        "live": 20184,
+        "peak": 20184,
+        "reserved": 20316,
+        "free": 1254
+      },
+      {
+        "live": 19753,
+        "peak": 19753,
+        "reserved": 19904,
+        "free": 1672
+      }
+    ],
+    "stats": [
+      0,
+      41440,
+      0
+    ],
+    "correct": true,
+    "prefill_tps": 0.0,
+    "slots": 320,
+    "kv_capacity": 262144,
+    "signature": {
+      "ids": "8572c5487a6c02b2d677f3bc63819114064f2cffcb5beb88f25fdd1adc948bef",
+      "logits": "d4f0bb64892961aa643a290a82f83a608cd3302b869898afadbab18edc954ea5",
+      "gdp": "c24d68a707635a05ca4c1293e34833b35c09281627915d299a756a11a6af7bdd",
+      "kv": "e4def78728fc44f20b7c130b465f0a81d633b1f511cb288ed0c41edce993bafd",
+      "keys": "591c0abf113892040668f980e88bbb5a95ded779b0489ad801ae356d3be716c3",
+      "draft": "22ec685ab7b9aad95926f8fcefe7a25bfdbf72bfc9daea73079b371405ba3a31"
+    },
+    "different": []
+  },
+  "extend": {
+    "text": "барбарис",
+    "input_tokens": 261636,
+    "cached": 261631,
+    "output_tokens": 250,
+    "visible_tokens": 3,
+    "reasoning_tokens": 244,
+    "finish": "eos",
+    "ttft_ms": 152.442,
+    "decode_ms": 2142.449,
+    "decode_tps": 116.222,
+    "sha256": "906f06ea49ee320852e80dda7b1ee57d00eda4a87a3f4e0ba7f7d8c10b01be61",
+    "windows": 125,
+    "proposals": 189,
+    "accepted": 124,
+    "mem": [
+      {
+        "live": 20184,
+        "peak": 20600,
+        "reserved": 20746,
+        "free": 824
+      },
+      {
+        "live": 19753,
+        "peak": 20167,
+        "reserved": 20334,
+        "free": 1242
+      }
+    ],
+    "stats": [
+      1149,
+      87920,
+      1149
+    ],
+    "correct": true,
+    "prefill_tps": 32.799,
+    "slots": 320,
+    "kv_capacity": 262144,
+    "signature": {
+      "ids": "8781e3903e641582f80a996c2cc60994d430514418629b3980ad2876631b6417",
+      "logits": "905612faba4f1349c4504b7aaf70805d614cf9cb6b1aa2dca5fc5e46be1845c0",
+      "gdp": "bb41f3c085b5cceae64577797a5ec9f5f942ded73ef55b0e1ef8028cdb90a414",
+      "kv": "732178a61250179bc5444db2f9d82f4aa43639134d01e78b7a00b3ab881e586b",
+      "keys": "e99dc8352789d68f3e349a52a15eaef5ced9901a977d51d8c6739e4271881f75",
+      "draft": "0f1fbb5dc44026d6ba4f5a84dba34f4325dfc22ec395646543fbe622b68e23f4"
+    },
+    "different": []
+  },
+  "repeat_extend": {
+    "text": "барбарис",
+    "input_tokens": 261636,
+    "cached": 261636,
+    "output_tokens": 250,
+    "visible_tokens": 3,
+    "reasoning_tokens": 244,
+    "finish": "eos",
+    "ttft_ms": 1.676,
+    "decode_ms": 2060.153,
+    "decode_tps": 120.865,
+    "sha256": "906f06ea49ee320852e80dda7b1ee57d00eda4a87a3f4e0ba7f7d8c10b01be61",
+    "windows": 125,
+    "proposals": 189,
+    "accepted": 124,
+    "mem": [
+      {
+        "live": 20184,
+        "peak": 20184,
+        "reserved": 20746,
+        "free": 824
+      },
+      {
+        "live": 19753,
+        "peak": 19753,
+        "reserved": 20334,
+        "free": 1242
+      }
+    ],
+    "stats": [
+      18,
+      87920,
+      18
+    ],
+    "correct": true,
+    "prefill_tps": 0.0,
+    "slots": 320,
+    "kv_capacity": 262144,
+    "signature": {
+      "ids": "8781e3903e641582f80a996c2cc60994d430514418629b3980ad2876631b6417",
+      "logits": "905612faba4f1349c4504b7aaf70805d614cf9cb6b1aa2dca5fc5e46be1845c0",
+      "gdp": "bb41f3c085b5cceae64577797a5ec9f5f942ded73ef55b0e1ef8028cdb90a414",
+      "kv": "732178a61250179bc5444db2f9d82f4aa43639134d01e78b7a00b3ab881e586b",
+      "keys": "e99dc8352789d68f3e349a52a15eaef5ced9901a977d51d8c6739e4271881f75",
+      "draft": "0f1fbb5dc44026d6ba4f5a84dba34f4325dfc22ec395646543fbe622b68e23f4"
+    },
+    "different": []
+  },
+  "edit": {
+    "text": "ландыш",
+    "input_tokens": 261636,
+    "cached": 163840,
+    "output_tokens": 161,
+    "visible_tokens": 2,
+    "reasoning_tokens": 156,
+    "finish": "eos",
+    "ttft_ms": 29528.424,
+    "decode_ms": 1320.708,
+    "decode_tps": 121.147,
+    "sha256": "5a17ce5098f39d0b511cd0198043a18a392039aded58e0907f9861c038cbfc15",
+    "windows": 76,
+    "proposals": 120,
+    "accepted": 84,
+    "mem": [
+      {
+        "live": 20184,
+        "peak": 20341,
+        "reserved": 20316,
+        "free": 1254
+      },
+      {
+        "live": 19753,
+        "peak": 19909,
+        "reserved": 19904,
+        "free": 1672
+      }
+    ],
+    "stats": [
+      819,
+      54880,
+      819
+    ],
+    "correct": true,
+    "prefill_tps": 3311.928,
+    "slots": 320,
+    "kv_capacity": 262144,
+    "signature": {
+      "ids": "264a234a6d551ad4f7be3b0c1d71a4e689a122ca9c84a4347b6d502afa9c53d8",
+      "logits": "00043df63c85168111e0c6c92ee80fdad19be566ee3d8a47102e8ccbdf6adc6f",
+      "gdp": "2a05a25dee6b6a6a9e3b58c2f8936871dd8bfedb409bc3bee58317f51d171245",
+      "kv": "2364282c28b126f33223ea997be63dabc227c47609c0cd2806ea2e6976656fa1",
+      "keys": "88958cd4f2f4479da374d3397c0b359236676515e79d778390f5d33ad0869015",
+      "draft": "c4e490da4b8fce9095ee3de16fe9ebead0f2abf954d30ecf8db78ebcb6daff83"
+    },
+    "different": []
+  },
+  "repeat_edit": {
+    "text": "ландыш",
+    "input_tokens": 261636,
+    "cached": 261636,
+    "output_tokens": 161,
+    "visible_tokens": 2,
+    "reasoning_tokens": 156,
+    "finish": "eos",
+    "ttft_ms": 1.854,
+    "decode_ms": 1277.501,
+    "decode_tps": 125.244,
+    "sha256": "5a17ce5098f39d0b511cd0198043a18a392039aded58e0907f9861c038cbfc15",
+    "windows": 76,
+    "proposals": 120,
+    "accepted": 84,
+    "mem": [
+      {
+        "live": 20184,
+        "peak": 20184,
+        "reserved": 20316,
+        "free": 1254
+      },
+      {
+        "live": 19753,
+        "peak": 19753,
+        "reserved": 19904,
+        "free": 1672
+      }
+    ],
+    "stats": [
+      0,
+      54880,
+      0
+    ],
+    "correct": true,
+    "prefill_tps": 0.0,
+    "slots": 320,
+    "kv_capacity": 262144,
+    "signature": {
+      "ids": "264a234a6d551ad4f7be3b0c1d71a4e689a122ca9c84a4347b6d502afa9c53d8",
+      "logits": "00043df63c85168111e0c6c92ee80fdad19be566ee3d8a47102e8ccbdf6adc6f",
+      "gdp": "2a05a25dee6b6a6a9e3b58c2f8936871dd8bfedb409bc3bee58317f51d171245",
+      "kv": "2364282c28b126f33223ea997be63dabc227c47609c0cd2806ea2e6976656fa1",
+      "keys": "88958cd4f2f4479da374d3397c0b359236676515e79d778390f5d33ad0869015",
+      "draft": "c4e490da4b8fce9095ee3de16fe9ebead0f2abf954d30ecf8db78ebcb6daff83"
+    },
+    "different": []
+  },
+  "fresh_extend": {
+    "text": "барбарис",
+    "input_tokens": 261636,
+    "cached": 0,
+    "output_tokens": 250,
+    "visible_tokens": 3,
+    "reasoning_tokens": 244,
+    "finish": "eos",
+    "ttft_ms": 64405.808,
+    "decode_ms": 2241.876,
+    "decode_tps": 111.068,
+    "sha256": "906f06ea49ee320852e80dda7b1ee57d00eda4a87a3f4e0ba7f7d8c10b01be61",
+    "windows": 125,
+    "proposals": 189,
+    "accepted": 124,
+    "mem": [
+      {
+        "live": 20184,
+        "peak": 20341,
+        "reserved": 20316,
+        "free": 1254
+      },
+      {
+        "live": 19753,
+        "peak": 19909,
+        "reserved": 19904,
+        "free": 1672
+      }
+    ],
+    "stats": [
+      2183,
+      87920,
+      2125
+    ],
+    "correct": true,
+    "prefill_tps": 4062.304,
+    "slots": 320,
+    "kv_capacity": 262144,
+    "signature": {
+      "ids": "8781e3903e641582f80a996c2cc60994d430514418629b3980ad2876631b6417",
+      "logits": "905612faba4f1349c4504b7aaf70805d614cf9cb6b1aa2dca5fc5e46be1845c0",
+      "gdp": "bb41f3c085b5cceae64577797a5ec9f5f942ded73ef55b0e1ef8028cdb90a414",
+      "kv": "732178a61250179bc5444db2f9d82f4aa43639134d01e78b7a00b3ab881e586b",
+      "keys": "e99dc8352789d68f3e349a52a15eaef5ced9901a977d51d8c6739e4271881f75",
+      "draft": "0f1fbb5dc44026d6ba4f5a84dba34f4325dfc22ec395646543fbe622b68e23f4"
+    },
+    "different": []
+  },
+  "fresh_edit": {
+    "text": "ландыш",
+    "input_tokens": 261636,
+    "cached": 0,
+    "output_tokens": 161,
+    "visible_tokens": 2,
+    "reasoning_tokens": 156,
+    "finish": "eos",
+    "ttft_ms": 64618.642,
+    "decode_ms": 1410.543,
+    "decode_tps": 113.431,
+    "sha256": "5a17ce5098f39d0b511cd0198043a18a392039aded58e0907f9861c038cbfc15",
+    "windows": 76,
+    "proposals": 120,
+    "accepted": 84,
+    "mem": [
+      {
+        "live": 20184,
+        "peak": 20341,
+        "reserved": 20316,
+        "free": 1254
+      },
+      {
+        "live": 19753,
+        "peak": 19909,
+        "reserved": 19904,
+        "free": 1672
+      }
+    ],
+    "stats": [
+      1656,
+      54880,
+      1654
+    ],
+    "correct": true,
+    "prefill_tps": 4048.924,
+    "slots": 320,
+    "kv_capacity": 262144,
+    "signature": {
+      "ids": "264a234a6d551ad4f7be3b0c1d71a4e689a122ca9c84a4347b6d502afa9c53d8",
+      "logits": "00043df63c85168111e0c6c92ee80fdad19be566ee3d8a47102e8ccbdf6adc6f",
+      "gdp": "2a05a25dee6b6a6a9e3b58c2f8936871dd8bfedb409bc3bee58317f51d171245",
+      "kv": "2364282c28b126f33223ea997be63dabc227c47609c0cd2806ea2e6976656fa1",
+      "keys": "88958cd4f2f4479da374d3397c0b359236676515e79d778390f5d33ad0869015",
+      "draft": "c4e490da4b8fce9095ee3de16fe9ebead0f2abf954d30ecf8db78ebcb6daff83"
+    },
+    "different": []
+  }
+}

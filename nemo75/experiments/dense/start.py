@@ -1,0 +1,16 @@
+run('experiments/profile/elastic_support.py')
+run('experiments/profile/generalization.py')
+run('experiments/long/consistency.py')
+session.auto_slots=(320,312,336)
+session.wave_order=0
+m.gather_blocks=0
+m.share_limit=1536
+run('experiments/dense/measure.py')
+run("experiments/dense/reversible.py")
+session.ask(fixed_input(session,here,3,3840),64,reuse=False)
+m.place(m.prior)
+run('experiments/profile/deferred.py')
+session.defer_growth=True
+run('experiments/draft/history_test.py')
+hints_results=paired_history(session,'hint_ab')
+run('experiments/dense/follow.py')

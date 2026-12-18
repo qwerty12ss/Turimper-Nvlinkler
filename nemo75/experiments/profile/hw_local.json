@@ -1,0 +1,40 @@
+{
+  "3": {
+    "samples": 5607,
+    "duration": 25.419363429,
+    "max_gap_ms": 6.223198,
+    "Compute Warps in Flight [Avg Warps per Cycle]": 10.603,
+    "Compute Warps in Flight [Throughput %]": 16.566,
+    "DRAM Read Bandwidth [Throughput %]": 9.19,
+    "DRAM Write Bandwidth [Throughput %]": 4.012,
+    "GR Active [Throughput %]": 34.836,
+    "NVLink RX Requests User Data [Throughput %]": 2.249,
+    "NVLink RX Responses User Data [Throughput %]": 1.391,
+    "NVLink TX Requests User Data [Throughput %]": 2.561,
+    "NVLink TX Responses User Data [Throughput %]": 1.543,
+    "PCIe RX Throughput [Throughput %]": 53.752,
+    "PCIe TX Throughput [Throughput %]": 6.513,
+    "SM Issue [Throughput %]": 9.424,
+    "SMs Active [Throughput %]": 32.973,
+    "Tensor Active / FP16 Active [Throughput %]": 12.466
+  },
+  "4": {
+    "samples": 5603,
+    "duration": 25.596773517,
+    "max_gap_ms": 6.002635,
+    "Compute Warps in Flight [Avg Warps per Cycle]": 10.684,
+    "Compute Warps in Flight [Throughput %]": 16.691,
+    "DRAM Read Bandwidth [Throughput %]": 9.238,
+    "DRAM Write Bandwidth [Throughput %]": 4.087,
+    "GR Active [Throughput %]": 35.293,
+    "NVLink RX Requests User Data [Throughput %]": 2.37,
+    "NVLink RX Responses User Data [Throughput %]": 1.453,
+    "NVLink TX Requests User Data [Throughput %]": 2.456,
+    "NVLink TX Responses User Data [Throughput %]": 1.526,
+    "PCIe RX Throughput [Throughput %]": 50.34,
+    "PCIe TX Throughput [Throughput %]": 5.945,
+    "SM Issue [Throughput %]": 9.577,
+    "SMs Active [Throughput %]": 33.422,
+    "Tensor Active / FP16 Active [Throughput %]": 12.653
+  }
+}

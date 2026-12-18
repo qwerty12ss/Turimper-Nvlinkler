@@ -1,0 +1,413 @@
+{
+  "cold": {
+    "text": "Барбарис",
+    "input_tokens": 3584,
+    "cached": 0,
+    "output_tokens": 160,
+    "finish": "eos",
+    "ttft_ms": 1095.28,
+    "decode_ms": 1328.509,
+    "decode_tps": 119.683,
+    "sha256": "26c4d8fc271603e8723d2eb51d38736d34a602dc3a4f89398144eeea3eb4ed6f",
+    "windows": 84,
+    "proposals": 116,
+    "accepted": 75,
+    "mem": [
+      {
+        "live": 18910,
+        "peak": 19860,
+        "reserved": 20546,
+        "free": 1026
+      },
+      {
+        "live": 18778,
+        "peak": 19714,
+        "reserved": 20410,
+        "free": 1166
+      }
+    ],
+    "stats": [
+      1210,
+      56000,
+      1210
+    ],
+    "correct": true,
+    "prefill_tps": 3272.223,
+    "slots": 328,
+    "kv_capacity": 16384,
+    "signature": {
+      "ids": "ad055c11b612c4dc937ca1c08918b70e50b851d0cbfabe0b09f8fcf2eb2d8695",
+      "logits": "b0f398dcac12ddd0b3bbd1d1455d9aff27b1bff3193bc8e7a50a805cd7dd0238",
+      "gdp": "0524ab898219244748ad4f3afb1ba5f4b8992cb2e85af5a633341910bd6821f0",
+      "kv": "55f3cf8792b548fec535b696403b97190fdc5b9f748b8a13612dcde5f208bd1c",
+      "keys": "94eb4e575ee876b701481b979ade2ed5a952b007f0acc86eb913fc8822da59bd",
+      "draft": "6b3382e6dd0132939cbedaee6f325da6a73fe866759da28ce36331d6e9716923"
+    },
+    "different": []
+  },
+  "exact": {
+    "text": "Барбарис",
+    "input_tokens": 3584,
+    "cached": 3584,
+    "output_tokens": 160,
+    "finish": "eos",
+    "ttft_ms": 1.547,
+    "decode_ms": 1224.55,
+    "decode_tps": 129.844,
+    "sha256": "26c4d8fc271603e8723d2eb51d38736d34a602dc3a4f89398144eeea3eb4ed6f",
+    "windows": 84,
+    "proposals": 116,
+    "accepted": 75,
+    "mem": [
+      {
+        "live": 18910,
+        "peak": 18910,
+        "reserved": 20546,
+        "free": 1026
+      },
+      {
+        "live": 18778,
+        "peak": 18778,
+        "reserved": 20410,
+        "free": 1166
+      }
+    ],
+    "stats": [
+      15,
+      56000,
+      15
+    ],
+    "correct": true,
+    "prefill_tps": 0.0,
+    "slots": 328,
+    "kv_capacity": 16384,
+    "signature": {
+      "ids": "ad055c11b612c4dc937ca1c08918b70e50b851d0cbfabe0b09f8fcf2eb2d8695",
+      "logits": "b0f398dcac12ddd0b3bbd1d1455d9aff27b1bff3193bc8e7a50a805cd7dd0238",
+      "gdp": "0524ab898219244748ad4f3afb1ba5f4b8992cb2e85af5a633341910bd6821f0",
+      "kv": "55f3cf8792b548fec535b696403b97190fdc5b9f748b8a13612dcde5f208bd1c",
+      "keys": "94eb4e575ee876b701481b979ade2ed5a952b007f0acc86eb913fc8822da59bd",
+      "draft": "6b3382e6dd0132939cbedaee6f325da6a73fe866759da28ce36331d6e9716923"
+    },
+    "different": []
+  },
+  "direct": {
+    "text": "Барбарис",
+    "input_tokens": 3584,
+    "cached": 3584,
+    "output_tokens": 160,
+    "finish": "eos",
+    "ttft_ms": 1.219,
+    "decode_ms": 1856.577,
+    "decode_tps": 85.642,
+    "sha256": "26c4d8fc271603e8723d2eb51d38736d34a602dc3a4f89398144eeea3eb4ed6f",
+    "mem": [
+      {
+        "live": 18910,
+        "peak": 18910,
+        "reserved": 20546,
+        "free": 1026
+      },
+      {
+        "live": 18778,
+        "peak": 18778,
+        "reserved": 20410,
+        "free": 1166
+      }
+    ],
+    "stats": [
+      0,
+      44520,
+      0
+    ],
+    "correct": true,
+    "prefill_tps": 0.0,
+    "slots": 328,
+    "kv_capacity": 16384,
+    "signature": {
+      "ids": "ad055c11b612c4dc937ca1c08918b70e50b851d0cbfabe0b09f8fcf2eb2d8695",
+      "logits": "b0f398dcac12ddd0b3bbd1d1455d9aff27b1bff3193bc8e7a50a805cd7dd0238",
+      "gdp": "0524ab898219244748ad4f3afb1ba5f4b8992cb2e85af5a633341910bd6821f0",
+      "kv": "55f3cf8792b548fec535b696403b97190fdc5b9f748b8a13612dcde5f208bd1c",
+      "keys": "94eb4e575ee876b701481b979ade2ed5a952b007f0acc86eb913fc8822da59bd",
+      "draft": "6b3382e6dd0132939cbedaee6f325da6a73fe866759da28ce36331d6e9716923"
+    },
+    "different": []
+  },
+  "extend": {
+    "text": "Барбарис",
+    "input_tokens": 3588,
+    "cached": 3583,
+    "output_tokens": 153,
+    "finish": "eos",
+    "ttft_ms": 185.778,
+    "decode_ms": 1151.657,
+    "decode_tps": 131.984,
+    "sha256": "e6584c5ddb896ff814a924a21c670c0997d3edf72f1306e84baa12266a3b15c4",
+    "windows": 77,
+    "proposals": 114,
+    "accepted": 75,
+    "mem": [
+      {
+        "live": 18925,
+        "peak": 19324,
+        "reserved": 20562,
+        "free": 1010
+      },
+      {
+        "live": 18793,
+        "peak": 19192,
+        "reserved": 20426,
+        "free": 1150
+      }
+    ],
+    "stats": [
+      171,
+      53480,
+      171
+    ],
+    "correct": true,
+    "prefill_tps": 26.914,
+    "slots": 328,
+    "kv_capacity": 16384,
+    "signature": {
+      "ids": "fa3f7d89e617dbccf867f5dfcefdc8f64496205e86069b1b6f35fa73b31d0970",
+      "logits": "32a6e575e65514b81796d9f77901b6e7ca0d214cb24abd847686d5ceb7dfe5b1",
+      "gdp": "17b40122ee10720a571596b063015c8a21f646bac0c7881da4bd8e1877705a46",
+      "kv": "d9275895d2d8c8ed3e891d4970ca69228a18e7ae2ee34de9700fc01709238c34",
+      "keys": "d2b390862cc0567598ce1d431240a7c5b844dd2150350765a1cf45b86bc8d62b",
+      "draft": "e4360033509e4b09224afa24fb04a5c64dcf3e7b583ba1b23e88df040eb5a576"
+    },
+    "different": []
+  },
+  "repeat_extend": {
+    "text": "Барбарис",
+    "input_tokens": 3588,
+    "cached": 3588,
+    "output_tokens": 153,
+    "finish": "eos",
+    "ttft_ms": 1.511,
+    "decode_ms": 1137.817,
+    "decode_tps": 133.589,
+    "sha256": "e6584c5ddb896ff814a924a21c670c0997d3edf72f1306e84baa12266a3b15c4",
+    "windows": 77,
+    "proposals": 114,
+    "accepted": 75,
+    "mem": [
+      {
+        "live": 18925,
+        "peak": 18925,
+        "reserved": 20562,
+        "free": 1010
+      },
+      {
+        "live": 18793,
+        "peak": 18793,
+        "reserved": 20426,
+        "free": 1150
+      }
+    ],
+    "stats": [
+      0,
+      53480,
+      0
+    ],
+    "correct": true,
+    "prefill_tps": 0.0,
+    "slots": 328,
+    "kv_capacity": 16384,
+    "signature": {
+      "ids": "fa3f7d89e617dbccf867f5dfcefdc8f64496205e86069b1b6f35fa73b31d0970",
+      "logits": "32a6e575e65514b81796d9f77901b6e7ca0d214cb24abd847686d5ceb7dfe5b1",
+      "gdp": "17b40122ee10720a571596b063015c8a21f646bac0c7881da4bd8e1877705a46",
+      "kv": "d9275895d2d8c8ed3e891d4970ca69228a18e7ae2ee34de9700fc01709238c34",
+      "keys": "d2b390862cc0567598ce1d431240a7c5b844dd2150350765a1cf45b86bc8d62b",
+      "draft": "e4360033509e4b09224afa24fb04a5c64dcf3e7b583ba1b23e88df040eb5a576"
+    },
+    "different": []
+  },
+  "edit": {
+    "text": "Ландыш",
+    "input_tokens": 3588,
+    "cached": 2048,
+    "output_tokens": 164,
+    "finish": "eos",
+    "ttft_ms": 660.951,
+    "decode_ms": 1248.487,
+    "decode_tps": 130.558,
+    "sha256": "6b777253e0b947846aaeea3e226bfc973cf66db422aa1a43230f92d3b821790b",
+    "windows": 84,
+    "proposals": 120,
+    "accepted": 79,
+    "mem": [
+      {
+        "live": 18925,
+        "peak": 19629,
+        "reserved": 20562,
+        "free": 1010
+      },
+      {
+        "live": 18793,
+        "peak": 19488,
+        "reserved": 20426,
+        "free": 1150
+      }
+    ],
+    "stats": [
+      190,
+      57120,
+      190
+    ],
+    "correct": true,
+    "prefill_tps": 2329.976,
+    "slots": 328,
+    "kv_capacity": 16384,
+    "signature": {
+      "ids": "8e54f9cd1882cf60e145ad2cb4301aa2ea64e2e376d9e8940978f783fb5188ae",
+      "logits": "1827934b24fbfc01adf627130f286c6ead13ff21c4c36907efa267b337b19ffd",
+      "gdp": "da369c62169fc72506cfd93a5a7ea353985d35b23bfb1e4abbad5e5585ed8d57",
+      "kv": "36f8ea96ccc5ad55f4c2e4e1436ac4db8c0531669a801dd954feec9efeeb2bdd",
+      "keys": "35c5931b3d3bb17556172c2837058b5741810eaa5b19010a300c5cc2057fd6c4",
+      "draft": "bc20fe8ea143e0b712bcd8e5929263e5a9279e11fb8bbee8b72fcb7f4db84fe6"
+    },
+    "different": []
+  },
+  "repeat_edit": {
+    "text": "Ландыш",
+    "input_tokens": 3588,
+    "cached": 3588,
+    "output_tokens": 164,
+    "finish": "eos",
+    "ttft_ms": 3.022,
+    "decode_ms": 1241.548,
+    "decode_tps": 131.288,
+    "sha256": "6b777253e0b947846aaeea3e226bfc973cf66db422aa1a43230f92d3b821790b",
+    "windows": 84,
+    "proposals": 120,
+    "accepted": 79,
+    "mem": [
+      {
+        "live": 18925,
+        "peak": 18925,
+        "reserved": 20562,
+        "free": 1010
+      },
+      {
+        "live": 18793,
+        "peak": 18793,
+        "reserved": 20426,
+        "free": 1150
+      }
+    ],
+    "stats": [
+      0,
+      57120,
+      0
+    ],
+    "correct": true,
+    "prefill_tps": 0.0,
+    "slots": 328,
+    "kv_capacity": 16384,
+    "signature": {
+      "ids": "8e54f9cd1882cf60e145ad2cb4301aa2ea64e2e376d9e8940978f783fb5188ae",
+      "logits": "1827934b24fbfc01adf627130f286c6ead13ff21c4c36907efa267b337b19ffd",
+      "gdp": "da369c62169fc72506cfd93a5a7ea353985d35b23bfb1e4abbad5e5585ed8d57",
+      "kv": "36f8ea96ccc5ad55f4c2e4e1436ac4db8c0531669a801dd954feec9efeeb2bdd",
+      "keys": "35c5931b3d3bb17556172c2837058b5741810eaa5b19010a300c5cc2057fd6c4",
+      "draft": "bc20fe8ea143e0b712bcd8e5929263e5a9279e11fb8bbee8b72fcb7f4db84fe6"
+    },
+    "different": []
+  },
+  "fresh_extend": {
+    "text": "Барбарис",
+    "input_tokens": 3588,
+    "cached": 0,
+    "output_tokens": 153,
+    "finish": "eos",
+    "ttft_ms": 1099.842,
+    "decode_ms": 1241.55,
+    "decode_tps": 122.428,
+    "sha256": "e6584c5ddb896ff814a924a21c670c0997d3edf72f1306e84baa12266a3b15c4",
+    "windows": 77,
+    "proposals": 114,
+    "accepted": 75,
+    "mem": [
+      {
+        "live": 18925,
+        "peak": 19876,
+        "reserved": 20562,
+        "free": 1010
+      },
+      {
+        "live": 18793,
+        "peak": 19727,
+        "reserved": 20426,
+        "free": 1150
+      }
+    ],
+    "stats": [
+      1173,
+      53480,
+      1173
+    ],
+    "correct": true,
+    "prefill_tps": 3262.287,
+    "slots": 328,
+    "kv_capacity": 16384,
+    "signature": {
+      "ids": "fa3f7d89e617dbccf867f5dfcefdc8f64496205e86069b1b6f35fa73b31d0970",
+      "logits": "32a6e575e65514b81796d9f77901b6e7ca0d214cb24abd847686d5ceb7dfe5b1",
+      "gdp": "17b40122ee10720a571596b063015c8a21f646bac0c7881da4bd8e1877705a46",
+      "kv": "d9275895d2d8c8ed3e891d4970ca69228a18e7ae2ee34de9700fc01709238c34",
+      "keys": "d2b390862cc0567598ce1d431240a7c5b844dd2150350765a1cf45b86bc8d62b",
+      "draft": "e4360033509e4b09224afa24fb04a5c64dcf3e7b583ba1b23e88df040eb5a576"
+    },
+    "different": []
+  },
+  "fresh_edit": {
+    "text": "Ландыш",
+    "input_tokens": 3588,
+    "cached": 0,
+    "output_tokens": 164,
+    "finish": "eos",
+    "ttft_ms": 1097.653,
+    "decode_ms": 1336.578,
+    "decode_tps": 121.953,
+    "sha256": "6b777253e0b947846aaeea3e226bfc973cf66db422aa1a43230f92d3b821790b",
+    "windows": 84,
+    "proposals": 120,
+    "accepted": 79,
+    "mem": [
+      {
+        "live": 18925,
+        "peak": 19876,
+        "reserved": 20562,
+        "free": 1010
+      },
+      {
+        "live": 18793,
+        "peak": 19727,
+        "reserved": 20426,
+        "free": 1150
+      }
+    ],
+    "stats": [
+      1186,
+      57120,
+      1185
+    ],
+    "correct": true,
+    "prefill_tps": 3268.793,
+    "slots": 328,
+    "kv_capacity": 16384,
+    "signature": {
+      "ids": "8e54f9cd1882cf60e145ad2cb4301aa2ea64e2e376d9e8940978f783fb5188ae",
+      "logits": "1827934b24fbfc01adf627130f286c6ead13ff21c4c36907efa267b337b19ffd",
+      "gdp": "da369c62169fc72506cfd93a5a7ea353985d35b23bfb1e4abbad5e5585ed8d57",
+      "kv": "36f8ea96ccc5ad55f4c2e4e1436ac4db8c0531669a801dd954feec9efeeb2bdd",
+      "keys": "35c5931b3d3bb17556172c2837058b5741810eaa5b19010a300c5cc2057fd6c4",
+      "draft": "bc20fe8ea143e0b712bcd8e5929263e5a9279e11fb8bbee8b72fcb7f4db84fe6"
+    },
+    "different": []
+  }
+}

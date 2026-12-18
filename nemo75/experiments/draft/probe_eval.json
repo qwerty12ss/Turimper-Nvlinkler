@@ -1,0 +1,58 @@
+[
+  {
+    "split": "eval",
+    "id": 0,
+    "sha256": "ac4e04cfb3978a3055efe027c68d94ee66bbd99e948b1d7fbf9c29ed88ba62f7",
+    "output": 384,
+    "measurements": 348
+  },
+  {
+    "split": "eval",
+    "id": 1,
+    "sha256": "c3037b4c077b2a700164b266a443728ce7b323018044a5c4853bee73dae7598f",
+    "output": 384,
+    "measurements": 293
+  },
+  {
+    "split": "eval",
+    "id": 2,
+    "sha256": "5f9b19295087e433b6501175b71498b5961d286e695a195f403a2af9bb5203e0",
+    "output": 384,
+    "measurements": 291
+  },
+  {
+    "split": "eval",
+    "id": 3,
+    "sha256": "c1013074f79cbeca522264ceb205d75842205ede0d759cd061773a9e62119903",
+    "output": 384,
+    "measurements": 288
+  },
+  {
+    "split": "eval",
+    "id": 4,
+    "sha256": "0f5c468f40e07109d8cd77ba7fc5df433d3ece9d62ede6d8f4fec43060436916",
+    "output": 384,
+    "measurements": 319
+  },
+  {
+    "split": "eval",
+    "id": 5,
+    "sha256": "f6d57a1123eb2c0cda9b71b9b1efaf654913d5f6a54fdd020dd50424f07b3d2e",
+    "output": 384,
+    "measurements": 299
+  },
+  {
+    "split": "eval",
+    "id": 6,
+    "sha256": "16ab72b705aacc537dca56baa157d134d30f02a3d8e2cfbdbbaebcde28a33960",
+    "output": 384,
+    "measurements": 325
+  },
+  {
+    "split": "eval",
+    "id": 7,
+    "sha256": "61ef73091b4845800923cbb71ea20acfe202458c18b970880a31577d4afbb8cc",
+    "output": 308,
+    "measurements": 244
+  }
+]

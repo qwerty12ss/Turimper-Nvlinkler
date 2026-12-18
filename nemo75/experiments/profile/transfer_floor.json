@@ -1,0 +1,362 @@
+[
+  {
+    "slots": 304,
+    "model": "doc8",
+    "samples": 17,
+    "missing_mean": 1490.71,
+    "worst": 1794,
+    "single_use": 442.94,
+    "bytes_per_rank": 2344677617,
+    "extra_vram_mib": -1680,
+    "12": {
+      "mean_ms": 195.39,
+      "worst_ms": 235.14,
+      "above_128ms": 17
+    },
+    "16": {
+      "mean_ms": 146.54,
+      "worst_ms": 176.36,
+      "above_128ms": 15
+    }
+  },
+  {
+    "slots": 304,
+    "model": "initial",
+    "samples": 17,
+    "missing_mean": 1271.94,
+    "worst": 1570,
+    "single_use": 455.59,
+    "bytes_per_rank": 2000590487,
+    "extra_vram_mib": -1680,
+    "12": {
+      "mean_ms": 166.72,
+      "worst_ms": 205.78,
+      "above_128ms": 16
+    },
+    "16": {
+      "mean_ms": 125.04,
+      "worst_ms": 154.34,
+      "above_128ms": 7
+    }
+  },
+  {
+    "slots": 320,
+    "model": "doc8",
+    "samples": 17,
+    "missing_mean": 1292.29,
+    "worst": 1546,
+    "single_use": 390.12,
+    "bytes_per_rank": 2032602895,
+    "extra_vram_mib": -1008,
+    "12": {
+      "mean_ms": 169.38,
+      "worst_ms": 202.64,
+      "above_128ms": 17
+    },
+    "16": {
+      "mean_ms": 127.04,
+      "worst_ms": 151.98,
+      "above_128ms": 10
+    }
+  },
+  {
+    "slots": 320,
+    "model": "initial",
+    "samples": 17,
+    "missing_mean": 1069.82,
+    "worst": 1338,
+    "single_use": 405.94,
+    "bytes_per_rank": 1682686916,
+    "extra_vram_mib": -1008,
+    "12": {
+      "mean_ms": 140.22,
+      "worst_ms": 175.37,
+      "above_128ms": 11
+    },
+    "16": {
+      "mean_ms": 105.17,
+      "worst_ms": 131.53,
+      "above_128ms": 2
+    }
+  },
+  {
+    "slots": 328,
+    "model": "doc8",
+    "samples": 17,
+    "missing_mean": 1190.24,
+    "worst": 1423,
+    "single_use": 363.76,
+    "bytes_per_rank": 1872078246,
+    "extra_vram_mib": -672,
+    "12": {
+      "mean_ms": 156.01,
+      "worst_ms": 186.52,
+      "above_128ms": 16
+    },
+    "16": {
+      "mean_ms": 117.0,
+      "worst_ms": 139.89,
+      "above_128ms": 2
+    }
+  },
+  {
+    "slots": 328,
+    "model": "initial",
+    "samples": 17,
+    "missing_mean": 977.53,
+    "worst": 1246,
+    "single_use": 380.18,
+    "bytes_per_rank": 1537520821,
+    "extra_vram_mib": -672,
+    "12": {
+      "mean_ms": 128.13,
+      "worst_ms": 163.32,
+      "above_128ms": 8
+    },
+    "16": {
+      "mean_ms": 96.1,
+      "worst_ms": 122.49,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 344,
+    "model": "doc8",
+    "samples": 17,
+    "missing_mean": 1003.18,
+    "worst": 1192,
+    "single_use": 315.35,
+    "bytes_per_rank": 1577860156,
+    "extra_vram_mib": 0,
+    "12": {
+      "mean_ms": 131.49,
+      "worst_ms": 156.24,
+      "above_128ms": 10
+    },
+    "16": {
+      "mean_ms": 98.62,
+      "worst_ms": 117.18,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 344,
+    "model": "initial",
+    "samples": 17,
+    "missing_mean": 802.12,
+    "worst": 1063,
+    "single_use": 326.65,
+    "bytes_per_rank": 1261621971,
+    "extra_vram_mib": 0,
+    "12": {
+      "mean_ms": 105.14,
+      "worst_ms": 139.33,
+      "above_128ms": 3
+    },
+    "16": {
+      "mean_ms": 78.85,
+      "worst_ms": 104.5,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 352,
+    "model": "doc8",
+    "samples": 17,
+    "missing_mean": 911.12,
+    "worst": 1074,
+    "single_use": 293.47,
+    "bytes_per_rank": 1433064147,
+    "extra_vram_mib": 336,
+    "12": {
+      "mean_ms": 119.42,
+      "worst_ms": 140.77,
+      "above_128ms": 3
+    },
+    "16": {
+      "mean_ms": 89.57,
+      "worst_ms": 105.58,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 352,
+    "model": "initial",
+    "samples": 17,
+    "missing_mean": 722.88,
+    "worst": 977,
+    "single_use": 298.94,
+    "bytes_per_rank": 1136995629,
+    "extra_vram_mib": 336,
+    "12": {
+      "mean_ms": 94.75,
+      "worst_ms": 128.06,
+      "above_128ms": 1
+    },
+    "16": {
+      "mean_ms": 71.06,
+      "worst_ms": 96.04,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 368,
+    "model": "doc8",
+    "samples": 17,
+    "missing_mean": 745.0,
+    "worst": 854,
+    "single_use": 248.71,
+    "bytes_per_rank": 1171783680,
+    "extra_vram_mib": 1008,
+    "12": {
+      "mean_ms": 97.65,
+      "worst_ms": 111.94,
+      "above_128ms": 0
+    },
+    "16": {
+      "mean_ms": 73.24,
+      "worst_ms": 83.95,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 368,
+    "model": "initial",
+    "samples": 17,
+    "missing_mean": 577.0,
+    "worst": 803,
+    "single_use": 248.71,
+    "bytes_per_rank": 907542528,
+    "extra_vram_mib": 1008,
+    "12": {
+      "mean_ms": 75.63,
+      "worst_ms": 105.25,
+      "above_128ms": 0
+    },
+    "16": {
+      "mean_ms": 56.72,
+      "worst_ms": 78.94,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 384,
+    "model": "doc8",
+    "samples": 17,
+    "missing_mean": 593.59,
+    "worst": 668,
+    "single_use": 205.41,
+    "bytes_per_rank": 933633566,
+    "extra_vram_mib": 1680,
+    "12": {
+      "mean_ms": 77.8,
+      "worst_ms": 87.56,
+      "above_128ms": 0
+    },
+    "16": {
+      "mean_ms": 58.35,
+      "worst_ms": 65.67,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 384,
+    "model": "initial",
+    "samples": 17,
+    "missing_mean": 450.35,
+    "worst": 650,
+    "single_use": 201.53,
+    "bytes_per_rank": 708343928,
+    "extra_vram_mib": 1680,
+    "12": {
+      "mean_ms": 59.03,
+      "worst_ms": 85.2,
+      "above_128ms": 0
+    },
+    "16": {
+      "mean_ms": 44.27,
+      "worst_ms": 63.9,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 400,
+    "model": "doc8",
+    "samples": 17,
+    "missing_mean": 466.71,
+    "worst": 517,
+    "single_use": 168.41,
+    "bytes_per_rank": 734064881,
+    "extra_vram_mib": 2352,
+    "12": {
+      "mean_ms": 61.17,
+      "worst_ms": 67.76,
+      "above_128ms": 0
+    },
+    "16": {
+      "mean_ms": 45.88,
+      "worst_ms": 50.82,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 400,
+    "model": "initial",
+    "samples": 17,
+    "missing_mean": 346.06,
+    "worst": 492,
+    "single_use": 160.41,
+    "bytes_per_rank": 544303465,
+    "extra_vram_mib": 2352,
+    "12": {
+      "mean_ms": 45.36,
+      "worst_ms": 64.49,
+      "above_128ms": 0
+    },
+    "16": {
+      "mean_ms": 34.02,
+      "worst_ms": 48.37,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 416,
+    "model": "doc8",
+    "samples": 17,
+    "missing_mean": 350.82,
+    "worst": 399,
+    "single_use": 131.88,
+    "bytes_per_rank": 551797700,
+    "extra_vram_mib": 3024,
+    "12": {
+      "mean_ms": 45.98,
+      "worst_ms": 52.3,
+      "above_128ms": 0
+    },
+    "16": {
+      "mean_ms": 34.49,
+      "worst_ms": 39.22,
+      "above_128ms": 0
+    }
+  },
+  {
+    "slots": 416,
+    "model": "initial",
+    "samples": 17,
+    "missing_mean": 249.0,
+    "worst": 362,
+    "single_use": 120.53,
+    "bytes_per_rank": 391643136,
+    "extra_vram_mib": 3024,
+    "12": {
+      "mean_ms": 32.64,
+      "worst_ms": 47.45,
+      "above_128ms": 0
+    },
+    "16": {
+      "mean_ms": 24.48,
+      "worst_ms": 35.59,
+      "above_128ms": 0
+    }
+  }
+]

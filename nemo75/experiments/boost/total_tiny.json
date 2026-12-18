@@ -1,0 +1,204 @@
+{
+  "cold_tps": 949.63,
+  "cold_ttft_ms": [
+    852.47,
+    406.598,
+    439.837,
+    457.73
+  ],
+  "runs": [
+    {
+      "depth": 0,
+      "policy": null,
+      "cases": 4,
+      "ids": 1916,
+      "decode_tps": 86.705,
+      "min_tps": 86.314,
+      "max_tps": 87.393,
+      "median_ttft_ms": 448.784,
+      "hit_pct": 98.886,
+      "windows": 0,
+      "acceptance_pct": 0.0,
+      "window_ms": 0.0,
+      "lookup_windows": 0,
+      "lookup_proposed": 0,
+      "lookup_accepted": 0,
+      "visible": 200,
+      "tokens_per_window": null,
+      "proposed": [],
+      "accepted": []
+    },
+    {
+      "depth": 1,
+      "policy": "cost",
+      "cases": 4,
+      "ids": 1916,
+      "decode_tps": 133.992,
+      "min_tps": 121.074,
+      "max_tps": 140.985,
+      "median_ttft_ms": 1.515,
+      "hit_pct": 99.939,
+      "windows": 1156,
+      "acceptance_pct": 65.311,
+      "window_ms": 12.3338,
+      "lookup_windows": 0,
+      "lookup_proposed": 0,
+      "lookup_accepted": 0,
+      "visible": 200,
+      "tokens_per_window": 1.6531,
+      "proposed": [
+        1156
+      ],
+      "accepted": [
+        755
+      ]
+    },
+    {
+      "depth": 2,
+      "policy": "cost",
+      "cases": 4,
+      "ids": 1916,
+      "decode_tps": 142.32,
+      "min_tps": 124.511,
+      "max_tps": 153.463,
+      "median_ttft_ms": 1.453,
+      "hit_pct": 99.837,
+      "windows": 1003,
+      "acceptance_pct": 57.972,
+      "window_ms": 13.394,
+      "lookup_windows": 8,
+      "lookup_proposed": 16,
+      "lookup_accepted": 15,
+      "visible": 200,
+      "tokens_per_window": 1.9063,
+      "proposed": [
+        1003,
+        565
+      ],
+      "accepted": [
+        636,
+        273
+      ]
+    },
+    {
+      "depth": 3,
+      "policy": "cost",
+      "cases": 4,
+      "ids": 1916,
+      "decode_tps": 143.05,
+      "min_tps": 124.15,
+      "max_tps": 155.205,
+      "median_ttft_ms": 1.445,
+      "hit_pct": 99.894,
+      "windows": 990,
+      "acceptance_pct": 58.071,
+      "window_ms": 13.4887,
+      "lookup_windows": 6,
+      "lookup_proposed": 18,
+      "lookup_accepted": 16,
+      "visible": 200,
+      "tokens_per_window": 1.9303,
+      "proposed": [
+        990,
+        527,
+        69
+      ],
+      "accepted": [
+        623,
+        253,
+        45
+      ]
+    },
+    {
+      "depth": 4,
+      "policy": "cost",
+      "cases": 4,
+      "ids": 1916,
+      "decode_tps": 142.743,
+      "min_tps": 125.119,
+      "max_tps": 155.18,
+      "median_ttft_ms": 1.563,
+      "hit_pct": 99.881,
+      "windows": 994,
+      "acceptance_pct": 58.296,
+      "window_ms": 13.4636,
+      "lookup_windows": 7,
+      "lookup_proposed": 24,
+      "lookup_accepted": 17,
+      "visible": 200,
+      "tokens_per_window": 1.9225,
+      "proposed": [
+        994,
+        494,
+        82,
+        3
+      ],
+      "accepted": [
+        626,
+        241,
+        49,
+        1
+      ]
+    },
+    {
+      "depth": 5,
+      "policy": "cost",
+      "cases": 4,
+      "ids": 1916,
+      "decode_tps": 143.217,
+      "min_tps": 125.168,
+      "max_tps": 154.623,
+      "median_ttft_ms": 1.425,
+      "hit_pct": 99.936,
+      "windows": 989,
+      "acceptance_pct": 57.806,
+      "window_ms": 13.4868,
+      "lookup_windows": 6,
+      "lookup_proposed": 24,
+      "lookup_accepted": 17,
+      "visible": 200,
+      "tokens_per_window": 1.9323,
+      "proposed": [
+        989,
+        528,
+        72,
+        3,
+        3
+      ],
+      "accepted": [
+        623,
+        253,
+        44,
+        1,
+        1
+      ]
+    },
+    {
+      "depth": 2,
+      "policy": "margin",
+      "cases": 4,
+      "ids": 1916,
+      "decode_tps": 142.155,
+      "min_tps": 124.277,
+      "max_tps": 156.172,
+      "median_ttft_ms": 1.45,
+      "hit_pct": 99.885,
+      "windows": 1025,
+      "acceptance_pct": 61.4,
+      "window_ms": 13.1107,
+      "lookup_windows": 0,
+      "lookup_proposed": 0,
+      "lookup_accepted": 0,
+      "visible": 200,
+      "tokens_per_window": 1.8644,
+      "proposed": [
+        1025,
+        418
+      ],
+      "accepted": [
+        651,
+        235
+      ]
+    }
+  ]
+}

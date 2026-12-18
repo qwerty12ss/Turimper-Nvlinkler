@@ -1,0 +1,202 @@
+[
+  {
+    "size": 1024,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 0.8825284100003046,
+    "tps": 1160.302590145111,
+    "missing": 3830,
+    "offloaded": 6272,
+    "coverage": 0.61065
+  },
+  {
+    "size": 1024,
+    "trial": 0,
+    "mode": "ahead",
+    "seconds": 0.8607774029997017,
+    "tps": 1189.6223070348826,
+    "missing": 3830,
+    "offloaded": 6272,
+    "coverage": 0.61065
+  },
+  {
+    "size": 1337,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 0.9405523570003425,
+    "tps": 1421.5051294582138,
+    "missing": 4016,
+    "offloaded": 6272,
+    "coverage": 0.64031
+  },
+  {
+    "size": 1337,
+    "trial": 0,
+    "mode": "ahead",
+    "seconds": 0.9186204109992104,
+    "tps": 1455.443384439614,
+    "missing": 4016,
+    "offloaded": 6272,
+    "coverage": 0.64031
+  },
+  {
+    "size": 2048,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 1.0649531039998692,
+    "tps": 1923.089375774289,
+    "missing": 4297,
+    "offloaded": 6272,
+    "coverage": 0.68511
+  },
+  {
+    "size": 2048,
+    "trial": 0,
+    "mode": "ahead",
+    "seconds": 1.0577311039996857,
+    "tps": 1936.2198882643509,
+    "missing": 4297,
+    "offloaded": 6272,
+    "coverage": 0.68511
+  },
+  {
+    "size": 3072,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 1.211310456999854,
+    "tps": 2536.096326294961,
+    "missing": 4589,
+    "offloaded": 6272,
+    "coverage": 0.73166
+  },
+  {
+    "size": 3072,
+    "trial": 0,
+    "mode": "ahead",
+    "seconds": 1.143314231999284,
+    "tps": 2686.925356144717,
+    "missing": 4589,
+    "offloaded": 6272,
+    "coverage": 0.73166
+  },
+  {
+    "size": 4095,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 1.452368530000058,
+    "tps": 2819.5323125046207,
+    "missing": 4791,
+    "offloaded": 6272,
+    "coverage": 0.76387
+  },
+  {
+    "size": 4095,
+    "trial": 0,
+    "mode": "ahead",
+    "seconds": 1.3707552739997482,
+    "tps": 2987.4041542449336,
+    "missing": 4791,
+    "offloaded": 6272,
+    "coverage": 0.76387
+  },
+  {
+    "size": 1024,
+    "trial": 1,
+    "mode": "ahead",
+    "seconds": 0.8057599579997259,
+    "tps": 1270.8499471009309,
+    "missing": 3558,
+    "offloaded": 6272,
+    "coverage": 0.56728
+  },
+  {
+    "size": 1024,
+    "trial": 1,
+    "mode": "divide",
+    "seconds": 0.7972886620000281,
+    "tps": 1284.352893506924,
+    "missing": 3558,
+    "offloaded": 6272,
+    "coverage": 0.56728
+  },
+  {
+    "size": 1337,
+    "trial": 1,
+    "mode": "ahead",
+    "seconds": 0.8742499660002068,
+    "tps": 1529.3108973362932,
+    "missing": 3783,
+    "offloaded": 6272,
+    "coverage": 0.60316
+  },
+  {
+    "size": 1337,
+    "trial": 1,
+    "mode": "divide",
+    "seconds": 0.9214666690004378,
+    "tps": 1450.9477607587396,
+    "missing": 3783,
+    "offloaded": 6272,
+    "coverage": 0.60316
+  },
+  {
+    "size": 2048,
+    "trial": 1,
+    "mode": "ahead",
+    "seconds": 0.9643456550002156,
+    "tps": 2123.719839853006,
+    "missing": 4010,
+    "offloaded": 6272,
+    "coverage": 0.63935
+  },
+  {
+    "size": 2048,
+    "trial": 1,
+    "mode": "divide",
+    "seconds": 0.9891263299996353,
+    "tps": 2070.5140869121897,
+    "missing": 4010,
+    "offloaded": 6272,
+    "coverage": 0.63935
+  },
+  {
+    "size": 3072,
+    "trial": 1,
+    "mode": "ahead",
+    "seconds": 1.112388509000084,
+    "tps": 2761.6250753627373,
+    "missing": 4329,
+    "offloaded": 6272,
+    "coverage": 0.69021
+  },
+  {
+    "size": 3072,
+    "trial": 1,
+    "mode": "divide",
+    "seconds": 1.1643652089996976,
+    "tps": 2638.34746714834,
+    "missing": 4329,
+    "offloaded": 6272,
+    "coverage": 0.69021
+  },
+  {
+    "size": 4095,
+    "trial": 1,
+    "mode": "ahead",
+    "seconds": 1.302178423999976,
+    "tps": 3144.730341500479,
+    "missing": 4533,
+    "offloaded": 6272,
+    "coverage": 0.72274
+  },
+  {
+    "size": 4095,
+    "trial": 1,
+    "mode": "divide",
+    "seconds": 1.3966531320002105,
+    "tps": 2932.0093201204254,
+    "missing": 4533,
+    "offloaded": 6272,
+    "coverage": 0.72274
+  }
+]

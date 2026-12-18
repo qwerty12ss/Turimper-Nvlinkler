@@ -1,0 +1,201 @@
+{
+  "cold_tps": 3522.27,
+  "cold_ttft_ms": [
+    148704.214
+  ],
+  "runs": [
+    {
+      "depth": 0,
+      "policy": null,
+      "cases": 1,
+      "ids": 512,
+      "decode_tps": 69.187,
+      "min_tps": 69.187,
+      "max_tps": 69.187,
+      "median_ttft_ms": 148704.214,
+      "hit_pct": 97.28,
+      "windows": 0,
+      "acceptance_pct": 0.0,
+      "window_ms": 0.0,
+      "lookup_windows": 0,
+      "lookup_proposed": 0,
+      "lookup_accepted": 0,
+      "visible": 0,
+      "tokens_per_window": null,
+      "proposed": [],
+      "accepted": []
+    },
+    {
+      "depth": 1,
+      "policy": "cost",
+      "cases": 1,
+      "ids": 512,
+      "decode_tps": 102.175,
+      "min_tps": 102.175,
+      "max_tps": 102.175,
+      "median_ttft_ms": 2.902,
+      "hit_pct": 98.133,
+      "windows": 322,
+      "acceptance_pct": 58.696,
+      "window_ms": 15.5302,
+      "lookup_windows": 0,
+      "lookup_proposed": 0,
+      "lookup_accepted": 0,
+      "visible": 0,
+      "tokens_per_window": 1.587,
+      "proposed": [
+        322
+      ],
+      "accepted": [
+        189
+      ]
+    },
+    {
+      "depth": 2,
+      "policy": "cost",
+      "cases": 1,
+      "ids": 512,
+      "decode_tps": 105.719,
+      "min_tps": 105.719,
+      "max_tps": 105.719,
+      "median_ttft_ms": 3.292,
+      "hit_pct": 98.269,
+      "windows": 303,
+      "acceptance_pct": 57.983,
+      "window_ms": 15.902,
+      "lookup_windows": 3,
+      "lookup_proposed": 6,
+      "lookup_accepted": 4,
+      "visible": 0,
+      "tokens_per_window": 1.6832,
+      "proposed": [
+        303,
+        54
+      ],
+      "accepted": [
+        175,
+        32
+      ]
+    },
+    {
+      "depth": 3,
+      "policy": "cost",
+      "cases": 1,
+      "ids": 512,
+      "decode_tps": 105.704,
+      "min_tps": 105.704,
+      "max_tps": 105.704,
+      "median_ttft_ms": 2.925,
+      "hit_pct": 98.268,
+      "windows": 302,
+      "acceptance_pct": 57.459,
+      "window_ms": 15.957,
+      "lookup_windows": 3,
+      "lookup_proposed": 9,
+      "lookup_accepted": 4,
+      "visible": 0,
+      "tokens_per_window": 1.6887,
+      "proposed": [
+        302,
+        55,
+        5
+      ],
+      "accepted": [
+        175,
+        32,
+        1
+      ]
+    },
+    {
+      "depth": 4,
+      "policy": "cost",
+      "cases": 1,
+      "ids": 512,
+      "decode_tps": 105.586,
+      "min_tps": 105.586,
+      "max_tps": 105.586,
+      "median_ttft_ms": 2.726,
+      "hit_pct": 98.237,
+      "windows": 302,
+      "acceptance_pct": 57.3,
+      "window_ms": 15.9751,
+      "lookup_windows": 3,
+      "lookup_proposed": 9,
+      "lookup_accepted": 4,
+      "visible": 0,
+      "tokens_per_window": 1.6887,
+      "proposed": [
+        302,
+        55,
+        5,
+        1
+      ],
+      "accepted": [
+        175,
+        32,
+        1,
+        0
+      ]
+    },
+    {
+      "depth": 5,
+      "policy": "cost",
+      "cases": 1,
+      "ids": 512,
+      "decode_tps": 105.972,
+      "min_tps": 105.972,
+      "max_tps": 105.972,
+      "median_ttft_ms": 2.803,
+      "hit_pct": 98.248,
+      "windows": 302,
+      "acceptance_pct": 57.459,
+      "window_ms": 15.9165,
+      "lookup_windows": 3,
+      "lookup_proposed": 9,
+      "lookup_accepted": 4,
+      "visible": 0,
+      "tokens_per_window": 1.6887,
+      "proposed": [
+        302,
+        54,
+        5,
+        1,
+        0
+      ],
+      "accepted": [
+        175,
+        32,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "depth": 2,
+      "policy": "margin",
+      "cases": 1,
+      "ids": 512,
+      "decode_tps": 105.315,
+      "min_tps": 105.315,
+      "max_tps": 105.315,
+      "median_ttft_ms": 2.85,
+      "hit_pct": 98.228,
+      "windows": 296,
+      "acceptance_pct": 53.367,
+      "window_ms": 16.3411,
+      "lookup_windows": 0,
+      "lookup_proposed": 0,
+      "lookup_accepted": 0,
+      "visible": 0,
+      "tokens_per_window": 1.723,
+      "proposed": [
+        296,
+        105
+      ],
+      "accepted": [
+        169,
+        45
+      ]
+    }
+  ]
+}

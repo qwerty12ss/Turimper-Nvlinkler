@@ -1,0 +1,66 @@
+[
+  {
+    "depth": 2,
+    "tps": 90.625,
+    "n": 192,
+    "proposal_ms": 1.474,
+    "target_ms": 17.413,
+    "commit_ms": 0.1,
+    "mean_accepted": 1.720721,
+    "windows": 111,
+    "cache": [
+      1877,
+      94080,
+      1877
+    ],
+    "identical": true
+  },
+  {
+    "depth": 2,
+    "tps": 95.156,
+    "n": 192,
+    "proposal_ms": 1.491,
+    "target_ms": 18.481,
+    "commit_ms": 0.1,
+    "mean_accepted": 1.9100000000000001,
+    "windows": 100,
+    "cache": [
+      2572,
+      84840,
+      2565
+    ],
+    "identical": true
+  },
+  {
+    "depth": 2,
+    "tps": 105.021,
+    "n": 192,
+    "proposal_ms": 1.493,
+    "target_ms": 16.776,
+    "commit_ms": 0.1,
+    "mean_accepted": 1.929293,
+    "windows": 99,
+    "cache": [
+      1233,
+      84000,
+      1233
+    ],
+    "identical": true
+  },
+  {
+    "depth": 2,
+    "tps": 118.063,
+    "n": 192,
+    "proposal_ms": 1.528,
+    "target_ms": 17.631,
+    "commit_ms": 0.099,
+    "mean_accepted": 2.27381,
+    "windows": 84,
+    "cache": [
+      1655,
+      71400,
+      1653
+    ],
+    "identical": true
+  }
+]

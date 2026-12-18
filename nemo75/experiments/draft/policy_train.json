@@ -1,0 +1,92 @@
+[
+  {
+    "id": 0,
+    "input": 3840,
+    "output": 223,
+    "miss": 1281,
+    "windows": 87,
+    "proposals": 159,
+    "accepted": 135
+  },
+  {
+    "id": 1,
+    "input": 3840,
+    "output": 384,
+    "miss": 4206,
+    "windows": 184,
+    "proposals": 290,
+    "accepted": 199
+  },
+  {
+    "id": 2,
+    "input": 3840,
+    "output": 279,
+    "miss": 1810,
+    "windows": 132,
+    "proposals": 205,
+    "accepted": 146
+  },
+  {
+    "id": 3,
+    "input": 3840,
+    "output": 384,
+    "miss": 2013,
+    "windows": 241,
+    "proposals": 321,
+    "accepted": 141
+  },
+  {
+    "id": 4,
+    "input": 3840,
+    "output": 384,
+    "miss": 4679,
+    "windows": 195,
+    "proposals": 299,
+    "accepted": 187
+  },
+  {
+    "id": 5,
+    "input": 3840,
+    "output": 124,
+    "miss": 1782,
+    "windows": 60,
+    "proposals": 99,
+    "accepted": 63
+  },
+  {
+    "id": 6,
+    "input": 3840,
+    "output": 384,
+    "miss": 2591,
+    "windows": 249,
+    "proposals": 330,
+    "accepted": 133
+  },
+  {
+    "id": 7,
+    "input": 3840,
+    "output": 384,
+    "miss": 3838,
+    "windows": 191,
+    "proposals": 284,
+    "accepted": 191
+  },
+  {
+    "id": 8,
+    "input": 3840,
+    "output": 384,
+    "miss": 2039,
+    "windows": 150,
+    "proposals": 281,
+    "accepted": 233
+  },
+  {
+    "id": 9,
+    "input": 3840,
+    "output": 384,
+    "miss": 3924,
+    "windows": 199,
+    "proposals": 316,
+    "accepted": 184
+  }
+]

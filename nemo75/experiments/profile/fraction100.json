@@ -1,0 +1,12 @@
+[
+  {
+    "size": 1337,
+    "trial": 0,
+    "mode": "divide",
+    "seconds": 0.9319416640000782,
+    "tps": 1434.6391535510186,
+    "missing": 3936,
+    "offloaded": 6272,
+    "coverage": 0.62755
+  }
+]

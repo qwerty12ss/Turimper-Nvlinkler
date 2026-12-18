@@ -1,0 +1,95 @@
+[
+  {
+    "id": 7,
+    "n": 3840,
+    "limit": 256,
+    "prompt_hash": "cd05664d7819411adf41ff68aac01a1b0f0ca3300b67297eef94d1e4892f6f24",
+    "runs": [
+      {
+        "input_tokens": 3840,
+        "cached": 3840,
+        "prefix_reuse_pct": 100.0,
+        "output_tokens": 256,
+        "visible_tokens": 0,
+        "reasoning_tokens": 255,
+        "finish": "length",
+        "ttft_ms": 2.516,
+        "decode_ms": 1973.578,
+        "decode_tps": 129.207,
+        "sha256": "12f23630f54d39c213b3e8d14ba96a5a49b064bd0a8e6a48a5c7702c0e2af648",
+        "mtp_depth": 5,
+        "mtp_generated": 270,
+        "mtp_proposed_at": [
+          100,
+          62,
+          39,
+          27,
+          22
+        ],
+        "mtp_accepted_at": [
+          81,
+          44,
+          19,
+          7,
+          3
+        ],
+        "windows": 100,
+        "proposals": 250,
+        "accepted": 154,
+        "mtp_acceptance_pct": 61.6,
+        "mtp_window_ms": 19.6169,
+        "mtp_tokens_per_window": 2.54,
+        "expert_requests": 98280,
+        "expert_hits": 97886,
+        "expert_loads": 377,
+        "expert_promotions": 376,
+        "expert_hit_pct": 99.599,
+        "trial": 0
+      }
+    ],
+    "direct": {
+      "input_tokens": 3840,
+      "cached": 0,
+      "prefix_reuse_pct": 0.0,
+      "output_tokens": 256,
+      "visible_tokens": 0,
+      "reasoning_tokens": 255,
+      "finish": "length",
+      "ttft_ms": 1277.177,
+      "decode_ms": 3072.655,
+      "decode_tps": 82.99,
+      "sha256": "12f23630f54d39c213b3e8d14ba96a5a49b064bd0a8e6a48a5c7702c0e2af648",
+      "expert_requests": 71400,
+      "expert_hits": 69820,
+      "expert_loads": 1580,
+      "expert_promotions": 1575,
+      "expert_hit_pct": 97.787,
+      "mtp_depth": 0
+    },
+    "status": {
+      "state": "ready",
+      "mtp_depth": 5,
+      "model": "NemoChonk-Nano-95B-A7B-Preview",
+      "context": 524288,
+      "kv_capacity": {
+        "5": 16384,
+        "12": 16384,
+        "21": 16384,
+        "30": 16384,
+        "39": 16384,
+        "48": 16384,
+        "57": 16384,
+        "64": 16384
+      },
+      "mean_expert_slots": 328,
+      "lossless_dense_mask": 31,
+      "peer_index_rows": 0,
+      "auto_slots": true,
+      "mtp": true,
+      "free_MiB": [
+        1114,
+        1208
+      ]
+    }
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "size": 0,
+    "sink": 0,
+    "trial": 0,
+    "n": 261376,
+    "output": 768,
+    "sha256": "99a683f87428cfe09293eeda3c6caf5e74568847f953c1bac0e01d0f1d45ba09",
+    "tps": 123.661,
+    "seconds": 6.202420631998393,
+    "windows": 358,
+    "proposals": 573,
+    "accepted": 409
+  },
+  {
+    "size": 512,
+    "sink": 32,
+    "trial": 0,
+    "n": 261376,
+    "output": 768,
+    "sha256": "99a683f87428cfe09293eeda3c6caf5e74568847f953c1bac0e01d0f1d45ba09",
+    "tps": 125.165,
+    "seconds": 6.127918342001067,
+    "windows": 361,
+    "proposals": 573,
+    "accepted": 406
+  },
+  {
+    "size": 1536,
+    "sink": 64,
+    "trial": 0,
+    "n": 261376,
+    "output": 768,
+    "sha256": "99a683f87428cfe09293eeda3c6caf5e74568847f953c1bac0e01d0f1d45ba09",
+    "tps": 124.872,
+    "seconds": 6.1422977470028854,
+    "windows": 362,
+    "proposals": 572,
+    "accepted": 405
+  },
+  {
+    "size": 4096,
+    "sink": 128,
+    "trial": 0,
+    "n": 261376,
+    "output": 768,
+    "sha256": "99a683f87428cfe09293eeda3c6caf5e74568847f953c1bac0e01d0f1d45ba09",
+    "tps": 124.668,
+    "seconds": 6.152341922002961,
+    "windows": 361,
+    "proposals": 571,
+    "accepted": 406
+  },
+  {
+    "size": 16384,
+    "sink": 256,
+    "trial": 0,
+    "n": 261376,
+    "output": 768,
+    "sha256": "99a683f87428cfe09293eeda3c6caf5e74568847f953c1bac0e01d0f1d45ba09",
+    "tps": 125.286,
+    "seconds": 6.121989675000805,
+    "windows": 361,
+    "proposals": 570,
+    "accepted": 406
+  }
+]

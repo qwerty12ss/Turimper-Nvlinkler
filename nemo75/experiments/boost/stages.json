@@ -1,0 +1,422 @@
+[
+  {
+    "n": 520192,
+    "task": 3,
+    "cap": 1,
+    "count": 296,
+    "draft_ms": 0.7352,
+    "verify_ms": 14.6085,
+    "commit_ms": 0.0841,
+    "other_ms": 0.0649,
+    "window_ms": 15.4927,
+    "by_width": [
+      {
+        "proposed": 1,
+        "count": 296,
+        "accepted": 215,
+        "median_us": [
+          750.66,
+          14353.01,
+          83.71
+        ]
+      }
+    ]
+  },
+  {
+    "n": 520192,
+    "task": 3,
+    "cap": 2,
+    "count": 249,
+    "draft_ms": 1.1179,
+    "verify_ms": 15.5804,
+    "commit_ms": 0.0855,
+    "other_ms": 0.0691,
+    "window_ms": 16.8529,
+    "by_width": [
+      {
+        "proposed": 1,
+        "count": 143,
+        "accepted": 79,
+        "median_us": [
+          780.74,
+          14223.46,
+          84.0
+        ]
+      },
+      {
+        "proposed": 2,
+        "count": 106,
+        "accepted": 182,
+        "median_us": [
+          1382.07,
+          16791.28,
+          85.99
+        ]
+      }
+    ]
+  },
+  {
+    "n": 520192,
+    "task": 3,
+    "cap": 3,
+    "count": 243,
+    "draft_ms": 1.2081,
+    "verify_ms": 15.907,
+    "commit_ms": 0.086,
+    "other_ms": 0.0683,
+    "window_ms": 17.2694,
+    "by_width": [
+      {
+        "proposed": 1,
+        "count": 156,
+        "accepted": 86,
+        "median_us": [
+          773.7,
+          14233.35,
+          84.16
+        ]
+      },
+      {
+        "proposed": 2,
+        "count": 40,
+        "accepted": 67,
+        "median_us": [
+          1388.88,
+          16586.97,
+          86.25
+        ]
+      },
+      {
+        "proposed": 3,
+        "count": 47,
+        "accepted": 115,
+        "median_us": [
+          2006.23,
+          19690.4,
+          87.88
+        ]
+      }
+    ]
+  },
+  {
+    "n": 520192,
+    "task": 3,
+    "cap": 4,
+    "count": 276,
+    "draft_ms": 0.9293,
+    "verify_ms": 15.2165,
+    "commit_ms": 0.0852,
+    "other_ms": 0.0679,
+    "window_ms": 16.2989,
+    "by_width": [
+      {
+        "proposed": 1,
+        "count": 252,
+        "accepted": 174,
+        "median_us": [
+          764.81,
+          14337.3,
+          84.2
+        ]
+      },
+      {
+        "proposed": 2,
+        "count": 8,
+        "accepted": 13,
+        "median_us": [
+          1963.92,
+          18684.68,
+          86.94
+        ]
+      },
+      {
+        "proposed": 3,
+        "count": 12,
+        "accepted": 32,
+        "median_us": [
+          2034.83,
+          19892.03,
+          88.72
+        ]
+      },
+      {
+        "proposed": 4,
+        "count": 4,
+        "accepted": 16,
+        "median_us": [
+          2607.12,
+          26939.69,
+          90.84
+        ]
+      }
+    ]
+  },
+  {
+    "n": 520192,
+    "task": 3,
+    "cap": 5,
+    "count": 240,
+    "draft_ms": 1.2482,
+    "verify_ms": 15.9744,
+    "commit_ms": 0.0878,
+    "other_ms": 0.0747,
+    "window_ms": 17.3851,
+    "by_width": [
+      {
+        "proposed": 1,
+        "count": 151,
+        "accepted": 86,
+        "median_us": [
+          777.41,
+          14247.14,
+          84.43
+        ]
+      },
+      {
+        "proposed": 2,
+        "count": 49,
+        "accepted": 78,
+        "median_us": [
+          1476.06,
+          16678.85,
+          86.23
+        ]
+      },
+      {
+        "proposed": 3,
+        "count": 32,
+        "accepted": 76,
+        "median_us": [
+          2011.57,
+          19302.07,
+          87.89
+        ]
+      },
+      {
+        "proposed": 4,
+        "count": 8,
+        "accepted": 31,
+        "median_us": [
+          2689.06,
+          22555.99,
+          88.9
+        ]
+      }
+    ]
+  },
+  {
+    "n": 3840,
+    "task": 1,
+    "cap": 1,
+    "count": 296,
+    "draft_ms": 0.754,
+    "verify_ms": 12.0806,
+    "commit_ms": 0.084,
+    "other_ms": 0.0658,
+    "window_ms": 12.9844,
+    "by_width": [
+      {
+        "proposed": 1,
+        "count": 296,
+        "accepted": 215,
+        "median_us": [
+          773.55,
+          12058.65,
+          83.41
+        ]
+      }
+    ]
+  },
+  {
+    "n": 3840,
+    "task": 1,
+    "cap": 2,
+    "count": 232,
+    "draft_ms": 1.2861,
+    "verify_ms": 13.1932,
+    "commit_ms": 0.0855,
+    "other_ms": 0.0694,
+    "window_ms": 14.6342,
+    "by_width": [
+      {
+        "proposed": 1,
+        "count": 57,
+        "accepted": 30,
+        "median_us": [
+          798.15,
+          12173.52,
+          84.09
+        ]
+      },
+      {
+        "proposed": 2,
+        "count": 175,
+        "accepted": 249,
+        "median_us": [
+          1433.99,
+          13415.44,
+          85.36
+        ]
+      }
+    ]
+  },
+  {
+    "n": 3840,
+    "task": 1,
+    "cap": 3,
+    "count": 224,
+    "draft_ms": 1.4492,
+    "verify_ms": 13.4484,
+    "commit_ms": 0.0864,
+    "other_ms": 0.0716,
+    "window_ms": 15.0556,
+    "by_width": [
+      {
+        "proposed": 1,
+        "count": 75,
+        "accepted": 39,
+        "median_us": [
+          798.33,
+          12116.03,
+          84.16
+        ]
+      },
+      {
+        "proposed": 2,
+        "count": 81,
+        "accepted": 84,
+        "median_us": [
+          1437.38,
+          13352.06,
+          85.77
+        ]
+      },
+      {
+        "proposed": 3,
+        "count": 68,
+        "accepted": 164,
+        "median_us": [
+          2056.46,
+          14894.07,
+          87.17
+        ]
+      }
+    ]
+  },
+  {
+    "n": 3840,
+    "task": 1,
+    "cap": 4,
+    "count": 217,
+    "draft_ms": 1.5118,
+    "verify_ms": 13.5299,
+    "commit_ms": 0.0904,
+    "other_ms": 0.0815,
+    "window_ms": 15.2136,
+    "by_width": [
+      {
+        "proposed": 1,
+        "count": 57,
+        "accepted": 28,
+        "median_us": [
+          870.09,
+          12134.68,
+          84.76
+        ]
+      },
+      {
+        "proposed": 2,
+        "count": 102,
+        "accepted": 115,
+        "median_us": [
+          1513.14,
+          13340.35,
+          85.95
+        ]
+      },
+      {
+        "proposed": 3,
+        "count": 50,
+        "accepted": 125,
+        "median_us": [
+          2089.61,
+          14922.49,
+          87.19
+        ]
+      },
+      {
+        "proposed": 4,
+        "count": 8,
+        "accepted": 26,
+        "median_us": [
+          2795.7,
+          16623.83,
+          88.98
+        ]
+      }
+    ]
+  },
+  {
+    "n": 3840,
+    "task": 1,
+    "cap": 5,
+    "count": 216,
+    "draft_ms": 1.4995,
+    "verify_ms": 13.5013,
+    "commit_ms": 0.0872,
+    "other_ms": 0.0727,
+    "window_ms": 15.1607,
+    "by_width": [
+      {
+        "proposed": 1,
+        "count": 57,
+        "accepted": 28,
+        "median_us": [
+          799.92,
+          12122.72,
+          83.92
+        ]
+      },
+      {
+        "proposed": 2,
+        "count": 103,
+        "accepted": 118,
+        "median_us": [
+          1498.29,
+          13316.23,
+          85.74
+        ]
+      },
+      {
+        "proposed": 3,
+        "count": 49,
+        "accepted": 123,
+        "median_us": [
+          2073.97,
+          14891.13,
+          87.19
+        ]
+      },
+      {
+        "proposed": 4,
+        "count": 5,
+        "accepted": 18,
+        "median_us": [
+          2729.58,
+          16334.37,
+          89.79
+        ]
+      },
+      {
+        "proposed": 5,
+        "count": 2,
+        "accepted": 8,
+        "median_us": [
+          1049.88,
+          18701.29,
+          86.53
+        ]
+      }
+    ]
+  }
+]

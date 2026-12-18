@@ -1,0 +1,8 @@
+load("decisions")
+transport(15)
+short=prompt(3840,1)
+check_picks(short)
+compare_windows(short,"choose_short")
+long=prompt(520192,3)
+check_picks(long,False)
+compare_windows(long,"choose_long")

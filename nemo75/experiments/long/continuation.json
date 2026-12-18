@@ -1,0 +1,375 @@
+{
+  "cold": {
+    "text": "барбарис",
+    "input_tokens": 261632,
+    "cached": 0,
+    "output_tokens": 149,
+    "finish": "eos",
+    "ttft_ms": 106126.932,
+    "decode_ms": 1502.438,
+    "decode_tps": 98.507,
+    "sha256": "308f7ba34cfbf3389aa177ede611a784271add44f211e3a532e437b377c416d5",
+    "windows": 73,
+    "proposals": 120,
+    "accepted": 75,
+    "text_digest": "0ff2854ce2c765c0fd011016a37e5b8157a2a767b2772bf8aa9d6c1e7c9577bc",
+    "prefill_tps": 2465.27,
+    "capacity": [
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144
+    ],
+    "positions": 262144,
+    "mem": [
+      {
+        "live": 20134,
+        "peak": 20553,
+        "reserved": 20290,
+        "free": 1274
+      },
+      {
+        "live": 19638,
+        "peak": 20056,
+        "reserved": 19792,
+        "free": 1776
+      }
+    ],
+    "hits": [
+      1604,
+      54040,
+      1593
+    ],
+    "correct": true
+  },
+  "same": {
+    "text": "барбарис",
+    "input_tokens": 261632,
+    "cached": 261632,
+    "output_tokens": 149,
+    "finish": "eos",
+    "ttft_ms": 2.028,
+    "decode_ms": 1354.25,
+    "decode_tps": 109.286,
+    "sha256": "308f7ba34cfbf3389aa177ede611a784271add44f211e3a532e437b377c416d5",
+    "windows": 73,
+    "proposals": 120,
+    "accepted": 75,
+    "text_digest": "0ff2854ce2c765c0fd011016a37e5b8157a2a767b2772bf8aa9d6c1e7c9577bc",
+    "prefill_tps": 0.0,
+    "capacity": [
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144
+    ],
+    "positions": 262144,
+    "mem": [
+      {
+        "live": 20134,
+        "peak": 20134,
+        "reserved": 20290,
+        "free": 1274
+      },
+      {
+        "live": 19638,
+        "peak": 19638,
+        "reserved": 19792,
+        "free": 1776
+      }
+    ],
+    "hits": [
+      112,
+      54040,
+      112
+    ],
+    "correct": true
+  },
+  "direct": {
+    "text": "барбарис",
+    "input_tokens": 261632,
+    "cached": 261632,
+    "output_tokens": 149,
+    "finish": "eos",
+    "ttft_ms": 1.908,
+    "decode_ms": 2092.671,
+    "decode_tps": 70.723,
+    "sha256": "308f7ba34cfbf3389aa177ede611a784271add44f211e3a532e437b377c416d5",
+    "text_digest": "0ff2854ce2c765c0fd011016a37e5b8157a2a767b2772bf8aa9d6c1e7c9577bc",
+    "prefill_tps": 0.0,
+    "capacity": [
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144
+    ],
+    "positions": 262144,
+    "mem": [
+      {
+        "live": 20134,
+        "peak": 20134,
+        "reserved": 20290,
+        "free": 1274
+      },
+      {
+        "live": 19638,
+        "peak": 19638,
+        "reserved": 19792,
+        "free": 1776
+      }
+    ],
+    "hits": [
+      0,
+      41440,
+      0
+    ],
+    "correct": true
+  },
+  "extend": {
+    "text": "барбарис",
+    "input_tokens": 261636,
+    "cached": 261631,
+    "output_tokens": 307,
+    "finish": "eos",
+    "ttft_ms": 486.014,
+    "decode_ms": 2975.924,
+    "decode_tps": 102.825,
+    "sha256": "8e3ad8de8c95c1605fc5846d064c232f56470cdfd870350351a13f7557337dd0",
+    "windows": 151,
+    "proposals": 252,
+    "accepted": 155,
+    "text_digest": "cc001abd9822324432d678f14d69b9ed2a9eb384a91b1b9030b9fcb716e31482",
+    "prefill_tps": 10.29,
+    "capacity": [
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144
+    ],
+    "positions": 262132,
+    "mem": [
+      {
+        "live": 20134,
+        "peak": 20134,
+        "reserved": 20290,
+        "free": 1266
+      },
+      {
+        "live": 19638,
+        "peak": 19638,
+        "reserved": 19860,
+        "free": 1706
+      }
+    ],
+    "hits": [
+      2001,
+      112840,
+      1948
+    ],
+    "correct": true
+  },
+  "edit": {
+    "text": "ландыш",
+    "input_tokens": 261636,
+    "cached": 163840,
+    "output_tokens": 161,
+    "finish": "eos",
+    "ttft_ms": 45963.099,
+    "decode_ms": 1443.368,
+    "decode_tps": 110.852,
+    "sha256": "5a17ce5098f39d0b511cd0198043a18a392039aded58e0907f9861c038cbfc15",
+    "windows": 76,
+    "proposals": 127,
+    "accepted": 84,
+    "text_digest": "2e268e16ae0c63bd61e3a4a55eacde15f395e2e7f612a9912ac7d430fb0404b6",
+    "prefill_tps": 2127.71,
+    "capacity": [
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144
+    ],
+    "positions": 262132,
+    "mem": [
+      {
+        "live": 20134,
+        "peak": 20553,
+        "reserved": 20290,
+        "free": 1266
+      },
+      {
+        "live": 19638,
+        "peak": 20056,
+        "reserved": 19792,
+        "free": 1774
+      }
+    ],
+    "hits": [
+      445,
+      56840,
+      445
+    ],
+    "correct": true
+  },
+  "repeat_edit": {
+    "text": "ландыш",
+    "input_tokens": 261636,
+    "cached": 261636,
+    "output_tokens": 161,
+    "finish": "eos",
+    "ttft_ms": 1.959,
+    "decode_ms": 1419.472,
+    "decode_tps": 112.718,
+    "sha256": "5a17ce5098f39d0b511cd0198043a18a392039aded58e0907f9861c038cbfc15",
+    "windows": 76,
+    "proposals": 127,
+    "accepted": 84,
+    "text_digest": "2e268e16ae0c63bd61e3a4a55eacde15f395e2e7f612a9912ac7d430fb0404b6",
+    "prefill_tps": 0.0,
+    "capacity": [
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144
+    ],
+    "positions": 262132,
+    "mem": [
+      {
+        "live": 20134,
+        "peak": 20134,
+        "reserved": 20290,
+        "free": 1266
+      },
+      {
+        "live": 19638,
+        "peak": 19638,
+        "reserved": 19792,
+        "free": 1774
+      }
+    ],
+    "hits": [
+      0,
+      56840,
+      0
+    ],
+    "correct": true
+  },
+  "fresh_extend": {
+    "text": "барбарис",
+    "input_tokens": 261636,
+    "cached": 0,
+    "output_tokens": 183,
+    "finish": "eos",
+    "ttft_ms": 104855.906,
+    "decode_ms": 1684.148,
+    "decode_tps": 108.067,
+    "sha256": "7822fe78dd865e1c5afb2635a50fe69785ff30694f074e4fc1d9f520713a78cc",
+    "windows": 89,
+    "proposals": 150,
+    "accepted": 93,
+    "text_digest": "cc001abd9822324432d678f14d69b9ed2a9eb384a91b1b9030b9fcb716e31482",
+    "prefill_tps": 2495.2,
+    "capacity": [
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144
+    ],
+    "positions": 262132,
+    "mem": [
+      {
+        "live": 19999,
+        "peak": 20447,
+        "reserved": 20148,
+        "free": 1408
+      },
+      {
+        "live": 19501,
+        "peak": 19950,
+        "reserved": 19648,
+        "free": 1918
+      }
+    ],
+    "hits": [
+      349,
+      66920,
+      346
+    ],
+    "correct": true
+  },
+  "fresh_edit": {
+    "text": "ландыш",
+    "input_tokens": 261636,
+    "cached": 0,
+    "output_tokens": 161,
+    "finish": "eos",
+    "ttft_ms": 104721.42,
+    "decode_ms": 1425.538,
+    "decode_tps": 112.238,
+    "sha256": "5a17ce5098f39d0b511cd0198043a18a392039aded58e0907f9861c038cbfc15",
+    "windows": 76,
+    "proposals": 127,
+    "accepted": 84,
+    "text_digest": "2e268e16ae0c63bd61e3a4a55eacde15f395e2e7f612a9912ac7d430fb0404b6",
+    "prefill_tps": 2498.4,
+    "capacity": [
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144,
+      262144
+    ],
+    "positions": 262132,
+    "mem": [
+      {
+        "live": 19999,
+        "peak": 20447,
+        "reserved": 20148,
+        "free": 1408
+      },
+      {
+        "live": 19501,
+        "peak": 19950,
+        "reserved": 19648,
+        "free": 1918
+      }
+    ],
+    "hits": [
+      179,
+      56840,
+      179
+    ],
+    "correct": true
+  }
+}

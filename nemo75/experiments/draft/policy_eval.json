@@ -1,0 +1,74 @@
+[
+  {
+    "id": 0,
+    "input": 3840,
+    "output": 384,
+    "miss": 2638,
+    "windows": 253,
+    "proposals": 355,
+    "accepted": 129
+  },
+  {
+    "id": 1,
+    "input": 3840,
+    "output": 384,
+    "miss": 4501,
+    "windows": 187,
+    "proposals": 304,
+    "accepted": 196
+  },
+  {
+    "id": 2,
+    "input": 3840,
+    "output": 384,
+    "miss": 3373,
+    "windows": 170,
+    "proposals": 296,
+    "accepted": 212
+  },
+  {
+    "id": 3,
+    "input": 3840,
+    "output": 384,
+    "miss": 2182,
+    "windows": 162,
+    "proposals": 286,
+    "accepted": 220
+  },
+  {
+    "id": 4,
+    "input": 3840,
+    "output": 384,
+    "miss": 2265,
+    "windows": 213,
+    "proposals": 307,
+    "accepted": 169
+  },
+  {
+    "id": 5,
+    "input": 3840,
+    "output": 384,
+    "miss": 3801,
+    "windows": 189,
+    "proposals": 291,
+    "accepted": 193
+  },
+  {
+    "id": 6,
+    "input": 3840,
+    "output": 384,
+    "miss": 2818,
+    "windows": 221,
+    "proposals": 318,
+    "accepted": 162
+  },
+  {
+    "id": 7,
+    "input": 3840,
+    "output": 308,
+    "miss": 3396,
+    "windows": 155,
+    "proposals": 248,
+    "accepted": 152
+  }
+]

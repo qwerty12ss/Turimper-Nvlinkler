@@ -1,0 +1,380 @@
+[
+  {
+    "gpu": 0,
+    "total_gap_ms": 3.557868941176561,
+    "edges": [
+      [
+        "send_words",
+        "send_words",
+        1.179150529411766
+      ],
+      [
+        "join_rows",
+        "send_words",
+        0.5408298823529419
+      ],
+      [
+        "send_words",
+        "Memcpy DtoH ",
+        0.2229218823529458
+      ],
+      [
+        "addpos",
+        "Memcpy DtoH ",
+        0.11329405882353487
+      ],
+      [
+        "mat<6144, false, false>",
+        "mtp::norm",
+        0.06671211764704965
+      ],
+      [
+        "compact75::gemv<2, 2048, false, 16, 2>",
+        "writewide",
+        0.06595552941176507
+      ],
+      [
+        "Memcpy DtoH ",
+        "embed",
+        0.062331823529409976
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy HtoD ",
+        0.054981294117647045
+      ],
+      [
+        "verify75::commit",
+        "Memcpy HtoD ",
+        0.05096070588235242
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy DtoD ",
+        0.04977847058823537
+      ],
+      [
+        "writewide",
+        "send_words",
+        0.047824470588235815
+      ],
+      [
+        "Memcpy DtoH ",
+        "verify75::input_window",
+        0.04679294117647292
+      ],
+      [
+        "compact75::gemv<4, 2048, false, 16, 2>",
+        "writewide",
+        0.04658217647059277
+      ],
+      [
+        "Memcpy DtoH ",
+        "verify75::commit",
+        0.044470235294121
+      ],
+      [
+        "compact75::gemv<3, 2048, false, 16, 2>",
+        "writewide",
+        0.04302499999999845
+      ],
+      [
+        "route",
+        "readwide",
+        0.038963058823523355
+      ],
+      [
+        "mat<3072, true, false>",
+        "mat<4096, false, false>",
+        0.038947411764699506
+      ],
+      [
+        "compact75::gemv<2, 3072, false, 32, 2>",
+        "verify75::convolution<2>",
+        0.034058999999998105
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "Memcpy DtoD ",
+        0.030089176470588213
+      ],
+      [
+        "compact75::gemv<6, 2048, false, 16, 2>",
+        "writewide",
+        0.02820499999999918
+      ],
+      [
+        "compact75::gemv<2, 1536, false, 32, 2>",
+        "writewide",
+        0.027408647058826105
+      ],
+      [
+        "expert<true, true>",
+        "nano_decode::ln<3072, 3072>",
+        0.02723741176470588
+      ],
+      [
+        "mat<4096, false, false>",
+        "mtp::norm",
+        0.025223470588240697
+      ],
+      [
+        "mat<4096, false, false>",
+        "merge",
+        0.024604117647054415
+      ]
+    ]
+  },
+  {
+    "gpu": 1,
+    "total_gap_ms": 4.140103470588035,
+    "edges": [
+      [
+        "send_words",
+        "send_words",
+        1.1916197647058855
+      ],
+      [
+        "join_rows",
+        "send_words",
+        0.6040212941176404
+      ],
+      [
+        "mtp::copy",
+        "mtp::copy",
+        0.5874690588235305
+      ],
+      [
+        "mtp::maximum<false>",
+        "mtp::copy",
+        0.27258917647058906
+      ],
+      [
+        "mtp::maximum<false>",
+        "send_words",
+        0.18223241176470265
+      ],
+      [
+        "Memcpy DtoH ",
+        "verify75::commit",
+        0.1260120588235246
+      ],
+      [
+        "verify75::commit",
+        "mtp::copy",
+        0.08643199999999876
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "Memcpy DtoD ",
+        0.0676404705882353
+      ],
+      [
+        "compact75::gemv<2, 2048, false, 16, 2>",
+        "writewide",
+        0.0462907058823467
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy DtoD ",
+        0.04484894117647053
+      ],
+      [
+        "at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >",
+        "Memcpy DtoH ",
+        0.04215711764706151
+      ],
+      [
+        "compact75::gemv<2, 3072, false, 32, 2>",
+        "Memset ",
+        0.04051582352940921
+      ],
+      [
+        "route",
+        "readwide",
+        0.04036488235293084
+      ],
+      [
+        "compact75::gemv<2, 1536, false, 32, 2>",
+        "writewide",
+        0.03638423529410862
+      ],
+      [
+        "compact75::gemv<4, 3072, false, 32, 2>",
+        "Memset ",
+        0.033204705882355696
+      ],
+      [
+        "compact75::gemv<3, 2048, false, 16, 2>",
+        "writewide",
+        0.03254947058823457
+      ],
+      [
+        "compact75::gemv<4, 2048, false, 16, 2>",
+        "writewide",
+        0.03244988235293782
+      ],
+      [
+        "compact75::gemv<3, 3072, false, 32, 2>",
+        "Memset ",
+        0.031883117647057695
+      ],
+      [
+        "writewide",
+        "readwide",
+        0.026204470588205107
+      ],
+      [
+        "compact75::gemv<2, 3072, false, 32, 2>",
+        "verify75::convolution<2>",
+        0.022034882352938222
+      ],
+      [
+        "compact75::gemv<3, 1536, false, 32, 2>",
+        "writewide",
+        0.021620647058832054
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy HtoD ",
+        0.020513882352941167
+      ],
+      [
+        "compact75::gemv<4, 1536, false, 32, 2>",
+        "writewide",
+        0.019346999999995146
+      ],
+      [
+        "verify75::panel_expert<false, 4, true>",
+        "verify75::panel_expert<true, 2, true>",
+        0.01875564705882082
+      ]
+    ]
+  },
+  {
+    "gpu": -1,
+    "total_gap_ms": 1.3873371176469638,
+    "edges": [
+      [
+        "addpos",
+        "Memcpy DtoH ",
+        0.11329405882353487
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy DtoD ",
+        0.09619523529411764
+      ],
+      [
+        "send_words",
+        "writewide",
+        0.08772341176470852
+      ],
+      [
+        "send_words",
+        "Memset ",
+        0.08275017647059232
+      ],
+      [
+        "Memcpy DtoH ",
+        "Memcpy DtoH ",
+        0.07012070588235526
+      ],
+      [
+        "Memcpy DtoH ",
+        "embed",
+        0.062331823529409976
+      ],
+      [
+        "writewide",
+        "readwide",
+        0.05079623529408331
+      ],
+      [
+        "join_rows",
+        "writewide",
+        0.049339705882353306
+      ],
+      [
+        "Memcpy DtoH ",
+        "verify75::input_window",
+        0.04679294117647292
+      ],
+      [
+        "Memcpy DtoH ",
+        "verify75::commit",
+        0.044470235294121
+      ],
+      [
+        "at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >",
+        "Memcpy DtoH ",
+        0.04215711764706151
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        0.03513329411764702
+      ],
+      [
+        "verify75::commit",
+        "Memcpy HtoD ",
+        0.03489147058823459
+      ],
+      [
+        "route",
+        "readwide",
+        0.033255529411761096
+      ],
+      [
+        "route",
+        "send_words",
+        0.033094647058832964
+      ],
+      [
+        "mtp::copy",
+        "mtp::norm",
+        0.018232705882360974
+      ],
+      [
+        "Memcpy HtoD ",
+        "embed",
+        0.017588529411763268
+      ],
+      [
+        "Memset ",
+        "at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >",
+        0.0163143529411761
+      ],
+      [
+        "verify75::commit",
+        "Memcpy DtoH ",
+        0.013862647058822298
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy HtoD ",
+        0.012390999999999996
+      ],
+      [
+        "Memcpy HtoD ",
+        "mtp::start",
+        0.01149547058823266
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "Memcpy DtoD ",
+        0.010886117647058841
+      ],
+      [
+        "nano_attention::attend",
+        "nano_attention::reduce_splits",
+        0.009711235294114726
+      ],
+      [
+        "join_rows",
+        "verify75::convolution<2>",
+        0.008461176470592309
+      ]
+    ]
+  }
+]

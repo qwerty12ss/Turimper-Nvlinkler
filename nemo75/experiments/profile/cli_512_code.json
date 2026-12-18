@@ -1,0 +1,70 @@
+[
+  {
+    "id": 3,
+    "length": 520192,
+    "prompt_hash": "b4488772cac0d7a085405610683bad3887c6b3730f82eff11ead7f4e04265280",
+    "cold": {
+      "input_tokens": 520192,
+      "cached": 0,
+      "output_tokens": 2608,
+      "visible_tokens": 420,
+      "reasoning_tokens": 2185,
+      "finish": "eos",
+      "ttft_ms": 164177.394,
+      "decode_ms": 24629.527,
+      "decode_tps": 105.849,
+      "sha256": "99cd106eb0b88eec9fadf3764a03bca45c9965e199cc52c92e83e9ad943b3134",
+      "windows": 1204,
+      "proposals": 1965,
+      "accepted": 1403,
+      "wall_ms": 188999.538,
+      "prefill_tps": 3168.48,
+      "visible_chars": 1563,
+      "keyword": true,
+      "visible_sha256": "848673df9559e3c3a06c53984fcd668e8af589106a2e08f847d7e9196380df77"
+    },
+    "warm": {
+      "input_tokens": 520192,
+      "cached": 520192,
+      "output_tokens": 2608,
+      "visible_tokens": 420,
+      "reasoning_tokens": 2185,
+      "finish": "eos",
+      "ttft_ms": 3.179,
+      "decode_ms": 24410.638,
+      "decode_tps": 106.798,
+      "sha256": "99cd106eb0b88eec9fadf3764a03bca45c9965e199cc52c92e83e9ad943b3134",
+      "windows": 1204,
+      "proposals": 1965,
+      "accepted": 1403,
+      "wall_ms": 24593.802,
+      "prefill_tps": 0.0,
+      "visible_chars": 1563,
+      "keyword": true
+    },
+    "status": {
+      "state": "ready",
+      "model": "NemoChonk-Nano-95B-A7B-Preview",
+      "context": 524288,
+      "kv_capacity": {
+        "5": 524288,
+        "12": 524288,
+        "21": 524288,
+        "30": 524288,
+        "39": 524288,
+        "48": 524288,
+        "57": 524288,
+        "64": 524288
+      },
+      "mean_expert_slots": 272,
+      "lossless_dense_mask": 31,
+      "peer_index_rows": 98304,
+      "auto_slots": true,
+      "mtp": true,
+      "free_MiB": [
+        1664,
+        2402
+      ]
+    }
+  }
+]

@@ -1,0 +1,658 @@
+[
+  {
+    "d": 0,
+    "windows": 23,
+    "total_ms": 521.4413529999999,
+    "busy_ms": 429.3122470000036,
+    "kernels": [
+      [
+        "verify75::stage<16>",
+        4.30107
+      ],
+      [
+        "compact75::gemv<2, 3072, false, 32, 2>",
+        2.29202
+      ],
+      [
+        "verify75::panel_expert<false, 4, true>",
+        1.80562
+      ],
+      [
+        "verify75::panel_expert<true, 2, true>",
+        1.49222
+      ],
+      [
+        "compact75::gemv<3, 3072, false, 32, 2>",
+        1.27825
+      ],
+      [
+        "compact75::gemv<4, 3072, false, 32, 2>",
+        0.72407
+      ],
+      [
+        "compact75::gemv<6, 3072, false, 32, 2>",
+        0.62539
+      ],
+      [
+        "compact75::gemv<2, 3072, true, 32, 2>",
+        0.47413
+      ],
+      [
+        "many_query::score<2, 16, 1>",
+        0.44513
+      ],
+      [
+        "send_words",
+        0.39317
+      ],
+      [
+        "compact75::gemv<2, 2048, false, 16, 2>",
+        0.36764
+      ],
+      [
+        "mtp::head<true>",
+        0.33749
+      ],
+      [
+        "many_query::score<3, 16, 1>",
+        0.29507
+      ],
+      [
+        "many_query::score<2, 16, 2>",
+        0.28875
+      ],
+      [
+        "compact75::gemv<3, 3072, true, 32, 2>",
+        0.27324
+      ],
+      [
+        "compact75::gemv<5, 3072, false, 32, 2>",
+        0.25419
+      ],
+      [
+        "readwide",
+        0.25075
+      ],
+      [
+        "join_rows",
+        0.24651
+      ],
+      [
+        "many_query::score<6, 16, 1>",
+        0.21285
+      ],
+      [
+        "compact75::gemv<3, 2048, false, 16, 2>",
+        0.21255
+      ],
+      [
+        "many_query::score<4, 16, 1>",
+        0.20763
+      ],
+      [
+        "many_query::score<3, 16, 2>",
+        0.20075
+      ],
+      [
+        "compact75::gemv<2, 1536, false, 32, 2>",
+        0.19977
+      ],
+      [
+        "compact75::gemv<1, 3072, false, 32, 1>",
+        0.19621
+      ],
+      [
+        "compact75::gemv<4, 3072, true, 32, 2>",
+        0.16629
+      ],
+      [
+        "verify75::replace",
+        0.15238
+      ],
+      [
+        "many_query::score<6, 16, 2>",
+        0.14077
+      ],
+      [
+        "many_query::score<4, 16, 2>",
+        0.13828
+      ],
+      [
+        "mat<3072, false, false>",
+        0.1369
+      ],
+      [
+        "compact75::gemv<6, 3072, true, 32, 2>",
+        0.13656
+      ],
+      [
+        "compact75::gemv<4, 2048, false, 16, 2>",
+        0.13256
+      ],
+      [
+        "mat<6144, false, false>",
+        0.12395
+      ],
+      [
+        "verify75::shortcut<2>",
+        0.12336
+      ],
+      [
+        "route",
+        0.12294
+      ],
+      [
+        "compact75::gemv<3, 1536, false, 32, 2>",
+        0.12236
+      ],
+      [
+        "compact75::gemv<2, 6144, false, 16, 2>",
+        0.12121
+      ],
+      [
+        "compact75::gemv<6, 2048, false, 16, 2>",
+        0.12041
+      ],
+      [
+        "mat<4096, false, false>",
+        0.12034
+      ],
+      [
+        "nano_attention::attend",
+        0.11863
+      ],
+      [
+        "nano_attention::reduce_splits",
+        0.11771
+      ],
+      [
+        "verify75::recurrence<3>",
+        0.11534
+      ],
+      [
+        "verify75::recurrence<2>",
+        0.11133
+      ],
+      [
+        "writewide",
+        0.1056
+      ],
+      [
+        "verify75::matw<2, 768, false, false>",
+        0.10184
+      ],
+      [
+        "parallel_select::count_emit<true>",
+        0.09718
+      ],
+      [
+        "compact75::gemv<2, 4096, false, 32, 2>",
+        0.09696
+      ],
+      [
+        "many_query::score<5, 16, 1>",
+        0.08554
+      ],
+      [
+        "parallel_select::histogram<24>",
+        0.08213
+      ],
+      [
+        "compact75::gemv<4, 1536, false, 32, 2>",
+        0.08044
+      ],
+      [
+        "parallel_select::count_emit<false>",
+        0.0762
+      ],
+      [
+        "verify75::share_scores<2>",
+        0.07548
+      ],
+      [
+        "merge",
+        0.07499
+      ],
+      [
+        "gate_norm",
+        0.07486
+      ],
+      [
+        "mtp::norm",
+        0.0737
+      ],
+      [
+        "expert<false, true>",
+        0.07149
+      ],
+      [
+        "verify75::shortcut<3>",
+        0.07017
+      ],
+      [
+        "verify75::matw<3, 768, false, false>",
+        0.06809
+      ],
+      [
+        "verify75::recurrence<4>",
+        0.06792
+      ],
+      [
+        "compact75::gemv<3, 6144, false, 16, 2>",
+        0.06761
+      ],
+      [
+        "compact75::gemv<6, 1536, false, 32, 2>",
+        0.06673
+      ],
+      [
+        "verify75::recurrence<6>",
+        0.0667
+      ],
+      [
+        "nano_decode::ln<3072, 3072>",
+        0.06478
+      ],
+      [
+        "parallel_select::histogram<16>",
+        0.06037
+      ],
+      [
+        "many_query::score<5, 16, 2>",
+        0.06027
+      ],
+      [
+        "verify75::share_scores<3>",
+        0.06005
+      ],
+      [
+        "verify75::commit",
+        0.05902
+      ],
+      [
+        "parallel_select::histogram<8>",
+        0.05777
+      ],
+      [
+        "parallel_select::histogram<0>",
+        0.05701
+      ],
+      [
+        "expert<true, true>",
+        0.05688
+      ],
+      [
+        "compact75::gemv<5, 3072, true, 32, 2>",
+        0.05579
+      ],
+      [
+        "mat<3072, true, false>",
+        0.05575
+      ],
+      [
+        "nano_decode::score",
+        0.05194
+      ],
+      [
+        "compact75::gemv<3, 4096, false, 32, 2>",
+        0.05016
+      ],
+      [
+        "verify75::matw<2, 3072, false, false>",
+        0.04837
+      ],
+      [
+        "l2",
+        0.0469
+      ],
+      [
+        "verify75::convolution<2>",
+        0.04497
+      ],
+      [
+        "compact75::gemv<5, 2048, false, 16, 2>",
+        0.04264
+      ],
+      [
+        "verify75::shortcut<4>",
+        0.04035
+      ],
+      [
+        "compact75::gemv<1, 3072, true, 32, 1>",
+        0.04032
+      ],
+      [
+        "verify75::share_scores<4>",
+        0.03885
+      ]
+    ]
+  },
+  {
+    "d": 1,
+    "windows": 23,
+    "total_ms": 521.133742,
+    "busy_ms": 411.13255099999964,
+    "kernels": [
+      [
+        "verify75::stage<16>",
+        3.72715
+      ],
+      [
+        "compact75::gemv<2, 3072, false, 32, 2>",
+        2.25707
+      ],
+      [
+        "verify75::panel_expert<false, 4, true>",
+        1.84059
+      ],
+      [
+        "verify75::panel_expert<true, 2, true>",
+        1.47101
+      ],
+      [
+        "compact75::gemv<3, 3072, false, 32, 2>",
+        1.24961
+      ],
+      [
+        "compact75::gemv<4, 3072, false, 32, 2>",
+        0.69216
+      ],
+      [
+        "compact75::gemv<6, 3072, false, 32, 2>",
+        0.59728
+      ],
+      [
+        "compact75::gemv<2, 3072, true, 32, 2>",
+        0.4593
+      ],
+      [
+        "many_query::score<2, 16, 1>",
+        0.45007
+      ],
+      [
+        "compact75::gemv<2, 2048, false, 16, 2>",
+        0.35344
+      ],
+      [
+        "send_words",
+        0.35146
+      ],
+      [
+        "many_query::score<3, 16, 1>",
+        0.3074
+      ],
+      [
+        "compact75::gemv<3, 3072, true, 32, 2>",
+        0.26615
+      ],
+      [
+        "many_query::score<2, 16, 2>",
+        0.26064
+      ],
+      [
+        "readwide",
+        0.25818
+      ],
+      [
+        "compact75::gemv<5, 3072, false, 32, 2>",
+        0.25415
+      ],
+      [
+        "many_query::score<6, 16, 1>",
+        0.23063
+      ],
+      [
+        "many_query::score<4, 16, 1>",
+        0.22057
+      ],
+      [
+        "join_rows",
+        0.22
+      ],
+      [
+        "compact75::gemv<3, 2048, false, 16, 2>",
+        0.20444
+      ],
+      [
+        "compact75::gemv<1, 3072, false, 32, 1>",
+        0.19647
+      ],
+      [
+        "verify75::replace",
+        0.18807
+      ],
+      [
+        "compact75::gemv<2, 1536, false, 32, 2>",
+        0.18312
+      ],
+      [
+        "many_query::score<3, 16, 2>",
+        0.17589
+      ],
+      [
+        "mtp::head<true>",
+        0.17495
+      ],
+      [
+        "compact75::gemv<4, 3072, true, 32, 2>",
+        0.15782
+      ],
+      [
+        "many_query::score<6, 16, 2>",
+        0.13114
+      ],
+      [
+        "compact75::gemv<6, 3072, true, 32, 2>",
+        0.13034
+      ],
+      [
+        "compact75::gemv<4, 2048, false, 16, 2>",
+        0.12982
+      ],
+      [
+        "many_query::score<4, 16, 2>",
+        0.12828
+      ],
+      [
+        "verify75::shortcut<2>",
+        0.12374
+      ],
+      [
+        "mat<6144, false, false>",
+        0.12274
+      ],
+      [
+        "compact75::gemv<2, 6144, false, 16, 2>",
+        0.12195
+      ],
+      [
+        "compact75::gemv<6, 2048, false, 16, 2>",
+        0.11516
+      ],
+      [
+        "mat<4096, false, false>",
+        0.1124
+      ],
+      [
+        "route",
+        0.11189
+      ],
+      [
+        "compact75::gemv<3, 1536, false, 32, 2>",
+        0.11011
+      ],
+      [
+        "mtp::copy",
+        0.10845
+      ],
+      [
+        "verify75::recurrence<3>",
+        0.10399
+      ],
+      [
+        "many_query::score<5, 16, 1>",
+        0.10092
+      ],
+      [
+        "writewide",
+        0.09908
+      ],
+      [
+        "verify75::recurrence<2>",
+        0.09858
+      ],
+      [
+        "nano_attention::attend",
+        0.09759
+      ],
+      [
+        "compact75::gemv<2, 4096, false, 32, 2>",
+        0.0973
+      ],
+      [
+        "nano_attention::reduce_splits",
+        0.09691
+      ],
+      [
+        "parallel_select::count_emit<true>",
+        0.09292
+      ],
+      [
+        "verify75::matw<2, 768, false, false>",
+        0.08949
+      ],
+      [
+        "parallel_select::histogram<24>",
+        0.08211
+      ],
+      [
+        "mat<3072, false, false>",
+        0.07797
+      ],
+      [
+        "gate_norm",
+        0.07428
+      ],
+      [
+        "compact75::gemv<4, 1536, false, 32, 2>",
+        0.07344
+      ],
+      [
+        "verify75::share_scores<2>",
+        0.07342
+      ],
+      [
+        "parallel_select::count_emit<false>",
+        0.07129
+      ],
+      [
+        "verify75::shortcut<3>",
+        0.07074
+      ],
+      [
+        "verify75::recurrence<4>",
+        0.06867
+      ],
+      [
+        "compact75::gemv<3, 6144, false, 16, 2>",
+        0.06789
+      ],
+      [
+        "expert<false, true>",
+        0.0668
+      ],
+      [
+        "verify75::recurrence<6>",
+        0.06637
+      ],
+      [
+        "expert<true, true>",
+        0.06626
+      ],
+      [
+        "merge",
+        0.06376
+      ],
+      [
+        "verify75::commit",
+        0.06231
+      ],
+      [
+        "parallel_select::histogram<16>",
+        0.06216
+      ],
+      [
+        "verify75::matw<3, 768, false, false>",
+        0.06119
+      ],
+      [
+        "verify75::share_scores<3>",
+        0.05915
+      ],
+      [
+        "compact75::gemv<6, 1536, false, 32, 2>",
+        0.05891
+      ],
+      [
+        "compact75::gemv<5, 3072, true, 32, 2>",
+        0.05658
+      ],
+      [
+        "mat<3072, true, false>",
+        0.05591
+      ],
+      [
+        "parallel_select::histogram<8>",
+        0.05589
+      ],
+      [
+        "parallel_select::histogram<0>",
+        0.05579
+      ],
+      [
+        "many_query::score<5, 16, 2>",
+        0.05349
+      ],
+      [
+        "compact75::gemv<3, 4096, false, 32, 2>",
+        0.05037
+      ],
+      [
+        "nano_decode::score",
+        0.04989
+      ],
+      [
+        "verify75::matw<2, 3072, false, false>",
+        0.04979
+      ],
+      [
+        "l2",
+        0.04628
+      ],
+      [
+        "nano_decode::ln<3072, 3072>",
+        0.0435
+      ],
+      [
+        "verify75::shortcut<4>",
+        0.04136
+      ],
+      [
+        "compact75::gemv<5, 2048, false, 16, 2>",
+        0.03957
+      ],
+      [
+        "compact75::gemv<4, 6144, false, 16, 2>",
+        0.03871
+      ],
+      [
+        "verify75::matw<4, 768, false, false>",
+        0.03853
+      ],
+      [
+        "verify75::share_scores<4>",
+        0.03848
+      ]
+    ]
+  }
+]

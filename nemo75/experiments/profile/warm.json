@@ -1,0 +1,79 @@
+{
+  "cold": {
+    "text": "клюква",
+    "input_tokens": 3530,
+    "cached": 0,
+    "output_tokens": 45,
+    "finish": "eos",
+    "ttft_ms": 1225.778,
+    "decode_ms": 874.018,
+    "decode_tps": 50.342,
+    "sha256": "1d4373d2041fd2c0d6c29c24fdf3f0a73ef34649c178d100938d21f44166aa4f"
+  },
+  "exact": {
+    "text": "клюква",
+    "input_tokens": 3530,
+    "cached": 3530,
+    "output_tokens": 45,
+    "finish": "eos",
+    "ttft_ms": 7.757,
+    "decode_ms": 880.673,
+    "decode_tps": 49.962,
+    "sha256": "1d4373d2041fd2c0d6c29c24fdf3f0a73ef34649c178d100938d21f44166aa4f"
+  },
+  "append": {
+    "text": "клюква",
+    "input_tokens": 3534,
+    "cached": 3529,
+    "output_tokens": 52,
+    "finish": "eos",
+    "ttft_ms": 103.131,
+    "decode_ms": 1022.147,
+    "decode_tps": 49.895,
+    "sha256": "525643c460c350a626efbc9e358f87c55a065c95a0ec8156bae47c594c1d399f"
+  },
+  "edit": {
+    "text": "клюква",
+    "input_tokens": 3536,
+    "cached": 1536,
+    "output_tokens": 43,
+    "finish": "eos",
+    "ttft_ms": 925.076,
+    "decode_ms": 835.13,
+    "decode_tps": 50.292,
+    "sha256": "a928d5d8be6ccd2a8ae3fd7d7b731752f9cf167a15561f5d0d3f486431458799"
+  },
+  "append_cold": {
+    "text": "клюква",
+    "input_tokens": 3534,
+    "cached": 0,
+    "output_tokens": 52,
+    "finish": "eos",
+    "ttft_ms": 1104.49,
+    "decode_ms": 1025.637,
+    "decode_tps": 49.725,
+    "sha256": "525643c460c350a626efbc9e358f87c55a065c95a0ec8156bae47c594c1d399f"
+  },
+  "edit_cold": {
+    "text": "клюква",
+    "input_tokens": 3536,
+    "cached": 0,
+    "output_tokens": 43,
+    "finish": "eos",
+    "ttft_ms": 1112.089,
+    "decode_ms": 836.701,
+    "decode_tps": 50.197,
+    "sha256": "a928d5d8be6ccd2a8ae3fd7d7b731752f9cf167a15561f5d0d3f486431458799"
+  },
+  "fresh": {
+    "text": "клюква",
+    "input_tokens": 3530,
+    "cached": 0,
+    "output_tokens": 45,
+    "finish": "eos",
+    "ttft_ms": 1108.728,
+    "decode_ms": 875.57,
+    "decode_tps": 50.253,
+    "sha256": "1d4373d2041fd2c0d6c29c24fdf3f0a73ef34649c178d100938d21f44166aa4f"
+  }
+}

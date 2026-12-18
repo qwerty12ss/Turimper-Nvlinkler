@@ -1,0 +1,16 @@
+run('experiments/profile/elastic_support.py')
+run('experiments/profile/generalization.py')
+run('experiments/long/consistency.py')
+session.auto_slots=(320,312,336)
+m.gather_blocks=0
+session.ask(fixed_input(session,here,2,3840),32,reuse=False)
+m.place(m.prior)
+cycles=elastic_cycles(session,'tier_changes')
+s4=continuity(session,'coherent4',size=3584)
+assert not any(set(x['different'])-{'draft'} for x in s4.values())
+session.wave_order=0
+s262=continuity(session,'coherent262')
+run('experiments/draft/candidates.py')
+compare_candidates(session,'candidates')
+h4=holdout(session,here,'general4')
+run('experiments/profile/after_order.py')

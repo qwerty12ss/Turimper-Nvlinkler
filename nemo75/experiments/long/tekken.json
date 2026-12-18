@@ -1,0 +1,30 @@
+{
+  "fuzzed": 1440,
+  "hits": 1440,
+  "long": [
+    {
+      "input_tokens": 261636,
+      "incremental": true,
+      "median_ms": [
+        4.156,
+        370.153
+      ]
+    },
+    {
+      "input_tokens": 261544,
+      "incremental": true,
+      "median_ms": [
+        4.722,
+        362.522
+      ]
+    },
+    {
+      "input_tokens": 261632,
+      "incremental": false,
+      "median_ms": [
+        0.318,
+        355.811
+      ]
+    }
+  ]
+}

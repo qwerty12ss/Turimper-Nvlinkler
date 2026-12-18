@@ -1,0 +1,38 @@
+{
+  "0": {
+    "calls": 16,
+    "decode_tps": 133.689,
+    "acceptance_pct": 57.697,
+    "window_ms": 14.3133
+  },
+  "1": {
+    "calls": 16,
+    "decode_tps": 134.939,
+    "acceptance_pct": 57.084,
+    "window_ms": 14.3704
+  },
+  "2": {
+    "calls": 16,
+    "decode_tps": 134.847,
+    "acceptance_pct": 55.746,
+    "window_ms": 14.5485
+  },
+  "3": {
+    "calls": 16,
+    "decode_tps": 134.907,
+    "acceptance_pct": 58.501,
+    "window_ms": 14.2142
+  },
+  "baseline_0": {
+    "calls": 8,
+    "decode_tps": 132.291,
+    "acceptance_pct": 57.734,
+    "window_ms": 14.3842
+  },
+  "baseline_-1": {
+    "calls": 8,
+    "decode_tps": 135.117,
+    "acceptance_pct": 57.661,
+    "window_ms": 14.2414
+  }
+}

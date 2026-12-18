@@ -1,0 +1,380 @@
+[
+  {
+    "gpu": 0,
+    "total_gap_ms": 4.005613304347666,
+    "edges": [
+      [
+        "send_words",
+        "send_words",
+        1.0495634782608194
+      ],
+      [
+        "join_rows",
+        "send_words",
+        0.49354739130433717
+      ],
+      [
+        "send_words",
+        "Memcpy DtoH ",
+        0.22375826086956785
+      ],
+      [
+        "verify75::share_scores<2>",
+        "send_words",
+        0.19957304347826296
+      ],
+      [
+        "verify75::share_scores<3>",
+        "send_words",
+        0.1372583913043465
+      ],
+      [
+        "verify75::share_scores<4>",
+        "send_words",
+        0.11735034782608779
+      ],
+      [
+        "addpos",
+        "Memcpy DtoH ",
+        0.099409608695659
+      ],
+      [
+        "verify75::share_scores<6>",
+        "send_words",
+        0.08639400000000276
+      ],
+      [
+        "compact75::gemv<2, 2048, false, 16, 2>",
+        "writewide",
+        0.08109621739131621
+      ],
+      [
+        "mat<6144, false, false>",
+        "mtp::norm",
+        0.053062869565211224
+      ],
+      [
+        "Memcpy DtoH ",
+        "verify75::input_window",
+        0.05199143478261071
+      ],
+      [
+        "verify75::commit",
+        "Memcpy HtoD ",
+        0.05107317391304226
+      ],
+      [
+        "writewide",
+        "send_words",
+        0.0489041739130412
+      ],
+      [
+        "Memcpy DtoH ",
+        "embed",
+        0.04880665217391699
+      ],
+      [
+        "verify75::share_scores<5>",
+        "send_words",
+        0.048055304347823444
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy DtoD ",
+        0.04756282608695655
+      ],
+      [
+        "compact75::gemv<2, 3072, false, 32, 2>",
+        "verify75::convolution<2>",
+        0.047469826086952424
+      ],
+      [
+        "send_words",
+        "verify75::fetch_query<2>",
+        0.04637904347826076
+      ],
+      [
+        "Memcpy DtoH ",
+        "verify75::commit",
+        0.0435434347826117
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy HtoD ",
+        0.0412463913043478
+      ],
+      [
+        "compact75::gemv<3, 2048, false, 16, 2>",
+        "writewide",
+        0.039461173913042207
+      ],
+      [
+        "route",
+        "readwide",
+        0.03798239130435561
+      ],
+      [
+        "compact75::gemv<2, 1536, false, 32, 2>",
+        "writewide",
+        0.036520217391295504
+      ],
+      [
+        "mat<3072, true, false>",
+        "mat<4096, false, false>",
+        0.034434391304356
+      ]
+    ]
+  },
+  {
+    "gpu": 1,
+    "total_gap_ms": 4.782660478260884,
+    "edges": [
+      [
+        "send_words",
+        "send_words",
+        1.2778904782608598
+      ],
+      [
+        "join_rows",
+        "send_words",
+        0.5702914782608822
+      ],
+      [
+        "mtp::copy",
+        "mtp::copy",
+        0.45476526086954644
+      ],
+      [
+        "verify75::share_scores<2>",
+        "send_words",
+        0.25173191304347803
+      ],
+      [
+        "mtp::maximum<false>",
+        "mtp::copy",
+        0.20792400000000744
+      ],
+      [
+        "mtp::maximum<false>",
+        "send_words",
+        0.18538347826086568
+      ],
+      [
+        "verify75::share_scores<3>",
+        "send_words",
+        0.17296865217391458
+      ],
+      [
+        "Memcpy DtoH ",
+        "verify75::commit",
+        0.12619986956521176
+      ],
+      [
+        "verify75::share_scores<4>",
+        "send_words",
+        0.11056700000000368
+      ],
+      [
+        "verify75::commit",
+        "mtp::copy",
+        0.09133934782608696
+      ],
+      [
+        "verify75::panel_expert<true, 2, true>",
+        "merge",
+        0.07458360869564801
+      ],
+      [
+        "verify75::share_scores<6>",
+        "send_words",
+        0.06821304347826063
+      ],
+      [
+        "compact75::gemv<2, 3072, false, 32, 2>",
+        "Memset ",
+        0.053195260869565456
+      ],
+      [
+        "compact75::gemv<2, 2048, false, 16, 2>",
+        "writewide",
+        0.05122247826086616
+      ],
+      [
+        "send_words",
+        "verify75::fetch_query<2>",
+        0.050292956521737986
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "Memcpy DtoD ",
+        0.04494200000000001
+      ],
+      [
+        "verify75::share_scores<5>",
+        "send_words",
+        0.04491143478260821
+      ],
+      [
+        "at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >",
+        "Memcpy DtoH ",
+        0.044126695652171574
+      ],
+      [
+        "compact75::gemv<2, 1536, false, 32, 2>",
+        "writewide",
+        0.040566173913038794
+      ],
+      [
+        "route",
+        "readwide",
+        0.040258956521739
+      ],
+      [
+        "compact75::gemv<3, 3072, false, 32, 2>",
+        "Memset ",
+        0.032633086956522124
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "mtp::copy",
+        0.03180665217391304
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy DtoD ",
+        0.031183521739130415
+      ],
+      [
+        "compact75::gemv<2, 3072, false, 32, 2>",
+        "verify75::convolution<2>",
+        0.03060165217391366
+      ]
+    ]
+  },
+  {
+    "gpu": -1,
+    "total_gap_ms": 1.4125880869564682,
+    "edges": [
+      [
+        "addpos",
+        "Memcpy DtoH ",
+        0.099409608695659
+      ],
+      [
+        "send_words",
+        "writewide",
+        0.08558347826087793
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy DtoD ",
+        0.07990134782608695
+      ],
+      [
+        "send_words",
+        "Memset ",
+        0.07609321739130612
+      ],
+      [
+        "Memcpy DtoH ",
+        "Memcpy DtoH ",
+        0.07078573913043543
+      ],
+      [
+        "Memcpy DtoH ",
+        "verify75::input_window",
+        0.05199143478261071
+      ],
+      [
+        "join_rows",
+        "writewide",
+        0.05035652173912277
+      ],
+      [
+        "Memcpy DtoH ",
+        "embed",
+        0.04880665217391699
+      ],
+      [
+        "writewide",
+        "readwide",
+        0.047340304347842255
+      ],
+      [
+        "at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >",
+        "Memcpy DtoH ",
+        0.044126695652171574
+      ],
+      [
+        "Memcpy DtoH ",
+        "verify75::commit",
+        0.0435434347826117
+      ],
+      [
+        "verify75::commit",
+        "Memcpy HtoD ",
+        0.03576617391304155
+      ],
+      [
+        "route",
+        "readwide",
+        0.03466717391305615
+      ],
+      [
+        "route",
+        "send_words",
+        0.03130739130433556
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        0.025158565217391276
+      ],
+      [
+        "Memset ",
+        "at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >",
+        0.017389956521738224
+      ],
+      [
+        "mtp::copy",
+        "mtp::norm",
+        0.015499739130424255
+      ],
+      [
+        "Memcpy HtoD ",
+        "embed",
+        0.01488265217391302
+      ],
+      [
+        "join_rows",
+        "verify75::convolution<2>",
+        0.01463260869564922
+      ],
+      [
+        "Memcpy HtoD ",
+        "mtp::start",
+        0.013073826086958593
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy HtoD ",
+        0.011790217391304356
+      ],
+      [
+        "at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul> >",
+        "Memcpy DtoD ",
+        0.011203565217391295
+      ],
+      [
+        "Memcpy DtoD ",
+        "Memcpy DtoH ",
+        0.009846217391303862
+      ],
+      [
+        "readwide",
+        "verify75::shortcut<2>",
+        0.009809999999990784
+      ]
+    ]
+  }
+]

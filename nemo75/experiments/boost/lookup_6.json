@@ -1,0 +1,270 @@
+{
+  "greedy": {
+    "input_tokens": 3840,
+    "cached": 0,
+    "prefix_reuse_pct": 0.0,
+    "output_tokens": 512,
+    "visible_tokens": 5,
+    "reasoning_tokens": 505,
+    "finish": "length",
+    "ttft_ms": 1154.006,
+    "decode_ms": 6064.977,
+    "decode_tps": 84.254,
+    "sha256": "d2e9b07ba8d85450ef3117de4300aa1de2e50c7ab276c3782752c46fe2a84c01",
+    "expert_requests": 143080,
+    "expert_hits": 141390,
+    "expert_loads": 1690,
+    "expert_promotions": 1645,
+    "expert_hit_pct": 98.819
+  },
+  "rows": [
+    {
+      "setting": 0,
+      "input_tokens": 3840,
+      "cached": 3840,
+      "prefix_reuse_pct": 100.0,
+      "output_tokens": 512,
+      "visible_tokens": 5,
+      "reasoning_tokens": 505,
+      "finish": "length",
+      "ttft_ms": 1.668,
+      "decode_ms": 4133.915,
+      "decode_tps": 123.612,
+      "sha256": "d2e9b07ba8d85450ef3117de4300aa1de2e50c7ab276c3782752c46fe2a84c01",
+      "mtp_depth": 5,
+      "lookup": [],
+      "mtp_policy": "cost",
+      "mtp_generated": 447,
+      "mtp_proposed_at": [
+        298,
+        88,
+        6,
+        0,
+        0
+      ],
+      "mtp_accepted_at": [
+        171,
+        38,
+        4,
+        0,
+        0
+      ],
+      "windows": 298,
+      "proposals": 392,
+      "accepted": 213,
+      "mtp_acceptance_pct": 54.337,
+      "mtp_window_ms": 13.8721,
+      "mtp_tokens_per_window": 1.7148,
+      "expert_requests": 193200,
+      "expert_hits": 192270,
+      "expert_loads": 883,
+      "expert_promotions": 850,
+      "expert_hit_pct": 99.519
+    },
+    {
+      "setting": 1,
+      "input_tokens": 3840,
+      "cached": 3840,
+      "prefix_reuse_pct": 100.0,
+      "output_tokens": 512,
+      "visible_tokens": 5,
+      "reasoning_tokens": 505,
+      "finish": "length",
+      "ttft_ms": 1.355,
+      "decode_ms": 4099.703,
+      "decode_tps": 124.643,
+      "sha256": "d2e9b07ba8d85450ef3117de4300aa1de2e50c7ab276c3782752c46fe2a84c01",
+      "mtp_depth": 5,
+      "lookup": [
+        [
+          7,
+          true,
+          3,
+          3
+        ]
+      ],
+      "mtp_policy": "cost",
+      "mtp_generated": 445,
+      "mtp_proposed_at": [
+        297,
+        98,
+        5,
+        0,
+        0
+      ],
+      "mtp_accepted_at": [
+        170,
+        41,
+        3,
+        0,
+        0
+      ],
+      "windows": 297,
+      "proposals": 400,
+      "accepted": 214,
+      "mtp_acceptance_pct": 53.5,
+      "mtp_window_ms": 13.8035,
+      "mtp_tokens_per_window": 1.7205,
+      "expert_requests": 195160,
+      "expert_hits": 194672,
+      "expert_loads": 458,
+      "expert_promotions": 424,
+      "expert_hit_pct": 99.75
+    },
+    {
+      "setting": 2,
+      "input_tokens": 3840,
+      "cached": 3840,
+      "prefix_reuse_pct": 100.0,
+      "output_tokens": 512,
+      "visible_tokens": 5,
+      "reasoning_tokens": 505,
+      "finish": "length",
+      "ttft_ms": 1.444,
+      "decode_ms": 4134.09,
+      "decode_tps": 123.606,
+      "sha256": "d2e9b07ba8d85450ef3117de4300aa1de2e50c7ab276c3782752c46fe2a84c01",
+      "mtp_depth": 5,
+      "lookup": [
+        [
+          5,
+          true,
+          2,
+          2
+        ],
+        [
+          9,
+          true,
+          4,
+          2
+        ]
+      ],
+      "mtp_policy": "cost",
+      "mtp_generated": 446,
+      "mtp_proposed_at": [
+        300,
+        93,
+        5,
+        1,
+        0
+      ],
+      "mtp_accepted_at": [
+        170,
+        39,
+        2,
+        0,
+        0
+      ],
+      "windows": 300,
+      "proposals": 399,
+      "accepted": 211,
+      "mtp_acceptance_pct": 52.882,
+      "mtp_window_ms": 13.78,
+      "mtp_tokens_per_window": 1.7033,
+      "expert_requests": 195720,
+      "expert_hits": 195245,
+      "expert_loads": 444,
+      "expert_promotions": 410,
+      "expert_hit_pct": 99.757
+    },
+    {
+      "setting": 3,
+      "input_tokens": 3840,
+      "cached": 3840,
+      "prefix_reuse_pct": 100.0,
+      "output_tokens": 512,
+      "visible_tokens": 5,
+      "reasoning_tokens": 505,
+      "finish": "length",
+      "ttft_ms": 1.629,
+      "decode_ms": 4081.933,
+      "decode_tps": 125.186,
+      "sha256": "d2e9b07ba8d85450ef3117de4300aa1de2e50c7ab276c3782752c46fe2a84c01",
+      "mtp_depth": 5,
+      "lookup": [
+        [
+          5,
+          true,
+          3,
+          3
+        ],
+        [
+          9,
+          true,
+          5,
+          2
+        ]
+      ],
+      "mtp_policy": "cost",
+      "mtp_generated": 449,
+      "mtp_proposed_at": [
+        295,
+        97,
+        8,
+        1,
+        1
+      ],
+      "mtp_accepted_at": [
+        169,
+        42,
+        5,
+        0,
+        0
+      ],
+      "windows": 295,
+      "proposals": 402,
+      "accepted": 216,
+      "mtp_acceptance_pct": 53.731,
+      "mtp_window_ms": 13.8368,
+      "mtp_tokens_per_window": 1.7322,
+      "expert_requests": 195160,
+      "expert_hits": 194681,
+      "expert_loads": 448,
+      "expert_promotions": 414,
+      "expert_hit_pct": 99.755
+    },
+    {
+      "setting": 0,
+      "input_tokens": 3840,
+      "cached": 3840,
+      "prefix_reuse_pct": 100.0,
+      "output_tokens": 512,
+      "visible_tokens": 5,
+      "reasoning_tokens": 505,
+      "finish": "length",
+      "ttft_ms": 1.42,
+      "decode_ms": 4124.012,
+      "decode_tps": 123.908,
+      "sha256": "d2e9b07ba8d85450ef3117de4300aa1de2e50c7ab276c3782752c46fe2a84c01",
+      "mtp_depth": 5,
+      "lookup": [],
+      "mtp_policy": "cost",
+      "mtp_generated": 450,
+      "mtp_proposed_at": [
+        297,
+        98,
+        5,
+        0,
+        0
+      ],
+      "mtp_accepted_at": [
+        170,
+        41,
+        3,
+        0,
+        0
+      ],
+      "windows": 297,
+      "proposals": 400,
+      "accepted": 214,
+      "mtp_acceptance_pct": 53.5,
+      "mtp_window_ms": 13.8854,
+      "mtp_tokens_per_window": 1.7205,
+      "expert_requests": 195160,
+      "expert_hits": 194690,
+      "expert_loads": 439,
+      "expert_promotions": 407,
+      "expert_hit_pct": 99.759
+    }
+  ]
+}

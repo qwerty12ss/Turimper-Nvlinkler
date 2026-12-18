@@ -1,0 +1,72 @@
+[
+  {
+    "split": "train",
+    "id": 0,
+    "sha256": "263e50e870aa798f7cdba0bae6cfd63e528e1da4937a47f7914c5e9989a5dbaf",
+    "output": 223,
+    "measurements": 155
+  },
+  {
+    "split": "train",
+    "id": 1,
+    "sha256": "4d057b95a65c387aa654c795201e397c532b0d71ea2b88f1e4f896fe1e2b6947",
+    "output": 384,
+    "measurements": 297
+  },
+  {
+    "split": "train",
+    "id": 2,
+    "sha256": "59e68ec72efda18818cf339f3763137a3e4b2011fed175aef729450d2370c2ac",
+    "output": 279,
+    "measurements": 208
+  },
+  {
+    "split": "train",
+    "id": 3,
+    "sha256": "7c563da617243612b57b17b7dddcfabde62fce8fd85b2bfa098cc75b8a30d857",
+    "output": 384,
+    "measurements": 331
+  },
+  {
+    "split": "train",
+    "id": 4,
+    "sha256": "fb64bf17767c6b25eeace287d67efaf498c4c199be2c062a07266c9d883c77e9",
+    "output": 384,
+    "measurements": 306
+  },
+  {
+    "split": "train",
+    "id": 5,
+    "sha256": "bac49f6fe4cbd7f8d4bedb20a03075b02a4e7248619d53e23668e7dc514098c8",
+    "output": 124,
+    "measurements": 97
+  },
+  {
+    "split": "train",
+    "id": 6,
+    "sha256": "88580f63a63e83ce1e56a88d8f7d14068d4c678d9fd182ab616c6ecb5f8050b9",
+    "output": 384,
+    "measurements": 341
+  },
+  {
+    "split": "train",
+    "id": 7,
+    "sha256": "c99d0ab0b474a8d6305c9cefa1144bbf8f6298da4789defd4d3b392a7bfab022",
+    "output": 384,
+    "measurements": 304
+  },
+  {
+    "split": "train",
+    "id": 8,
+    "sha256": "b6103c18860284c203595939c374176c180ab77cfe2abc44890928566836527a",
+    "output": 384,
+    "measurements": 284
+  },
+  {
+    "split": "train",
+    "id": 9,
+    "sha256": "d5488409be37393890d1948424b451bc0ce77c1d6b57eb27af110ade43fef471",
+    "output": 384,
+    "measurements": 304
+  }
+]
